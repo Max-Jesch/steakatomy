@@ -1,0 +1,6 @@
+debug.html
+src/*.pkl
+src/*.npz
+src/*.npy
+__pycache__/
+.DS_Store
