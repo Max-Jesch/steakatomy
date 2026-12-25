@@ -9,6 +9,7 @@ R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.outputEncoding=THREE.LinearEn
 const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(30,1,.05,20);
 // ---------- spine stations: 1..13 thoracic, 14..19 lumbar
 const Xs=s=>s<=13?.585-.0505*(s-1):s<=19?-.021-.0655*(s-13):-.414-.05*(s-19);
+const sOf=x=>x>-.021?(.585-x)/.0505+1:13-(x+.021)/.0655;
 const YT=[[-1,.29],[1,.325],[3,.355],[5,.375],[7,.387],[9.5,.396],[12,.403],[14,.407],[17,.410],[19,.408],[21,.405]];
 const lerp=(a,b,t)=>a+(b-a)*t, clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const interp=(T,x)=>{for(let i=1;i<T.length;i++)if(x<=T[i][0])return lerp(T[i-1][1],T[i][1],clamp((x-T[i-1][0])/(T[i][0]-T[i-1][0]),0,1));return T[T.length-1][1]};
@@ -41,7 +42,7 @@ vec3 light(vec3 c,vec3 n,vec3 v,float gloss,float spec){
 const meatFS=`precision highp float;varying vec3 vP,vN,vE;uniform vec3 uF,uG,uTint;uniform float uSolid,uHov,uBand,uBandOn,uXray;uniform vec2 uRg;`+NOISE+LIT+`
 void main(){vec3 n=normalize(vN),v=normalize(-vE);if(dot(n,v)<0.)n=-n;
  float fr=pow(1.-abs(dot(n,v)),2.2);
- if(uXray>.5){gl_FragColor=vec4(.80,.16,.18,.30+.25*fr);return;}
+ if(uXray>.5){if(vP.x<uRg.x||vP.x>uRg.y)discard;gl_FragColor=vec4(.80,.16,.18,.30+.25*fr);return;}
  vec3 f=normalize(uF),a=normalize(cross(f,vec3(.31,.2,.93))),b=cross(f,a);
  float w=fbm(vP*11.)*.05;vec3 q=vec3(dot(vP,a)+w,dot(vP,b)+w*.8,dot(vP,f));
  float s1=ns(vec3(q.xy*420.,q.z*14.)),s2=ns(vec3(q.xy*150.,q.z*7.)),s3=ns(vec3(q.xy*46.,q.z*5.));
@@ -103,25 +104,36 @@ function hull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const x=(o,a,b)=>
 function resamp(P,n){const S=[0];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];S.push(S[i]+Math.hypot(b[0]-a[0],b[1]-a[1]))}const T=S[P.length],o=[];let i=0;for(let k=0;k<n;k++){const q=T*k/n;while(S[i+1]<q)i++;const a=P[i],b=P[(i+1)%P.length],t=(q-S[i])/((S[i+1]-S[i])||1);o.push([lerp(a[0],b[0],t),lerp(a[1],b[1],t)])}return o}
 const ROWS=11,tex=new Float32Array(NP*ROWS*4),dt=new THREE.DataTexture(tex,NP,ROWS,THREE.RGBAFormat,THREE.FloatType);dt.minFilter=dt.magFilter=THREE.NearestFilter;
 const FW=small.matches?800:1040,FH=FW*.75,rt=new THREE.WebGLRenderTarget(FW,FH,{depthBuffer:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter});
-const fU={uD:V(dt),uB:V(NM.concat('hull').map(()=>new THREE.Vector4())),uC:V(new THREE.Vector2()),uBone:V(0),uSear:V(0),uT:V(0),uHl:V(-1),uPx:V(WW/FW),uW:V(new THREE.Vector2(24,18))};
-const faceM=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,uniforms:fU,depthTest:false,depthWrite:false,vertexShader:`out vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`precision highp float;in vec2 q;out vec4 oc;uniform sampler2D uD;uniform vec4 uB[8];uniform vec2 uC;uniform float uBone,uSear,uT,uHl,uPx;uniform vec2 uW;`+NOISE+`
+const fU={uD:V(dt),uB:V(NM.concat('hull').map(()=>new THREE.Vector4())),uC:V(new THREE.Vector2()),uBone:V(0),uV:V(new THREE.Vector4()),uF:V(new THREE.Vector4()),uE:V(99),uGap:V(0),uT:V(0),uHl:V(-1),uPx:V(WW/FW),uW:V(new THREE.Vector2(24,18))};
+const faceM=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,uniforms:fU,depthTest:false,depthWrite:false,vertexShader:`out vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`precision highp float;in vec2 q;out vec4 oc;uniform sampler2D uD;uniform vec4 uB[8];uniform vec2 uC;uniform float uBone,uT,uHl,uPx;uniform vec4 uV,uF;uniform float uE,uGap;uniform vec2 uW;`+NOISE+`
 vec2 P(int r,int j){return texelFetch(uD,ivec2(j,r),0).xy;}
 float sd(int r,vec2 p){vec4 b=uB[r];if(b.z<0.)return 50.;vec2 z=abs(p-b.xy)-b.zw;float o=max(z.x,z.y);if(o>4.)return o;
  vec2 v0=P(r,${NP-1});float d=1e9,s=1.;for(int j=0;j<${NP};j++){vec2 a=P(r,j),e=v0-a,w=p-a,c=w-e*clamp(dot(w,e)/max(dot(e,e),1e-9),0.,1.);d=min(d,dot(c,c));bvec3 k=bvec3(p.y>=a.y,p.y<v0.y,e.x*w.y>e.y*w.x);if(all(k)||all(not(k)))s=-s;v0=a;}return s*sqrt(d);}
-float pl(int r,int n,vec2 p){float d=1e9;for(int j=1;j<n;j++){vec2 a=P(r,j-1),e=P(r,j)-a,w=p-a;d=min(d,length(w-e*clamp(dot(w,e)/max(dot(e,e),1e-9),0.,1.)));}return d;}
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float cap(vec2 p,vec2 a,vec2 b,float r){vec2 e=b-a,w=p-a;return length(w-e*clamp(dot(w,e)/dot(e,e),0.,1.))-r;}
+// a bar along stored points, each with its own thickness
+float pl(int r,int n,vec2 p){float d=1e9;for(int j=1;j<n;j++){vec3 a=texelFetch(uD,ivec2(j-1,r),0).xyz,b=texelFetch(uD,ivec2(j,r),0).xyz;vec2 e=b.xy-a.xy,w=p-a.xy;float t=clamp(dot(w,e)/max(dot(e,e),1e-9),0.,1.);d=min(d,length(w-e*t)-mix(a.z,b.z,t));}return d;}
 vec2 cell(vec2 x){vec2 i=floor(x),f=fract(x);float a=8.,b=8.;for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){vec2 g=vec2(z,y);vec2 o=vec2(h3(vec3(i+g,1.)),h3(vec3(i+g,7.)));float d=length(g+o-f);if(d<a){b=a;a=d;}else if(d<b)b=d;}return vec2(a,b);}
 float vein(vec2 p,float f,float w){vec2 c=cell(p*f);return 1.-smoothstep(0.,w,c.y-c.x);}
 void main(){vec2 p=uC+(q-.5)*uW;
  vec2 wob=vec2(fbm(vec3(p*.9,uT*.35))-.5,fbm(vec3(p*.9+9.,uT*.35))-.5);
  vec2 pp=p+wob*.38+(vec2(ns(vec3(p*4.,3.)),ns(vec3(p*4.,8.)))-.5)*.05;
- float md=50.,sm_=0.;int mi=-1;for(int i=0;i<7;i++){float d=sd(i,pp);sm_+=exp(-d/.62);if(d<md){md=d;mi=i;}}
+ // uV: canal height, canal radius, half width of the body, share of disc in the cut
+ vec2 bq=p;float body=50.,canal=50.,bone=50.;if(uBone>.5){
+ bq=p+(vec2(fbm(vec3(p*1.4,uT*.6+3.)),fbm(vec3(p*1.4+5.,uT*.6)))-.5)*.22;
+ float bv=bq.y+3.12,bx=uV.z*mix(.70,1.,smoothstep(-1.7,.9,bv));
+ body=(pow(pow(abs(bq.x)/bx,2.5)+pow(abs(bv)/1.72,2.5),.4)-1.)*1.4;
+ canal=(length((p-vec2(0.,uV.x))/vec2(1.,.88))-uV.y)*.9;
+ float arch=smin(cap(bq,vec2(uV.y+.42,-2.),vec2(uV.y+.50,uV.x+.35),.50),cap(bq,vec2(uV.y+.46,uV.x+.35),vec2(.15,uV.x+uV.y+.62),.46),.5);
+ float wing=pl(8,12,bq),spine=pl(9,5,bq);
+ bone=smin(smin(smin(body,arch,1.1),wing,1.2),spine,.9);bone=max(bone,-canal);}
+ float md=50.,sm_=0.;int mi=-1;float fil=50.;bool loin=uT>13.4;for(int i=0;i<7;i++){float d=sd(i,pp);if(i==5&&uBone<.5)fil=d;else sm_+=exp(-d/.62);if(d<md){md=d;mi=i;}}
+ if(uBone>.5)sm_+=exp(-(bone-(loin?-.12:.15))/.62);
  md-=.19;
  float hu=sd(7,p+wob*.25)-.42;
  float top=smoothstep(-.2,.7,(p.y-uB[7].y)/max(uB[7].w,1.));
- float un=-.62*log(max(sm_,1e-9));float g_=max(hu-top*.45,un-(uT>13.4?1.9:.62+top*.25)),e_=clamp(.5-.5*(hu-top*.45-un+(uT>13.4?1.9:.62+top*.25))/.5,0.,1.);float out_=g_+.5*e_*(1.-e_);
- float rib=pl(8,12,p)-.52-.05*wob.x*4.,sp=pl(9,2,p)-.33,bdy=length(max(abs(p-vec2(0.,-3.1))-vec2(1.6,1.0),0.))-.75;
- float bone=min(min(rib,sp),bdy);
- float shape=out_;if(uBone>.5)shape=min(out_,bone-.12);
+ float un=-.62*log(max(sm_,1e-9));float rim=loin?.36+top*.48+uGap*.45*(1.-top):.62+top*.25,cov=top*(loin?.32:.45);float g_=max(hu-cov,un-rim),e_=clamp(.5-.5*(hu-cov-un+rim)/.5,0.,1.);float out_=min(g_+.5*e_*(1.-e_),fil-.38);
+ float shape=out_;if(uBone>.5)shape=max(max(smin(uT<13.4?min(out_,md-.05):out_,bone-.10,uT<13.4?1.3:.8),bq.x-uE),-(canal+.09));
  shape=max(shape,-(p.x+.02));
  float al=1.-smoothstep(-uPx,uPx,shape);if(al<=0.){oc=vec4(0.);return;}
  // fat
@@ -147,35 +159,73 @@ void main(){vec2 p=uC+(q-.5)*uW;
   if(mi==1){float lm=smoothstep(.62,.92,vein(p*vec2(.55,1.6)+wob*1.4,1.25,.16));col=mix(col,vec3(.94,.82,.75),lm*.5);}
   col=mix(col,col*.80,1.-smoothstep(0.,.22,-md));col=mix(col,vec3(.93,.80,.74),1.-smoothstep(0.,.055,-md));
  }
- if(uBone>.5&&bone<0.){isM=0.;float bn=fbm(vec3(p*9.,2.));col=mix(vec3(.80,.55,.46),vec3(.90,.72,.60),bn);col=mix(col,vec3(.96,.92,.83),1.-smoothstep(.10,.2,-bone));
-  if(length(p-vec2(0.,-1.25))<.62)col=vec3(.95,.90,.76);}
+ if(uBone>.5&&bone<0.){isM=0.;float dp=-bone;
+  float inb=smoothstep(.25,-.35,body)*smoothstep(uV.x-.2,uV.x-1.1,p.y),ct=mix(.17,.10,inb);
+  float dense=exp(-dot((p-vec2(uV.y+.5,uV.x+.25))*vec2(.95,.75),(p-vec2(uV.y+.5,uV.x+.25))*vec2(.95,.75)));
+  // sponge: a pale net of fine struts with red marrow in the gaps
+  vec2 q1=p+wob*.5;vec2 k1=cell(q1*vec2(5.6,6.6)),k2=cell(q1*11.5+3.);
+  float net=max(1.-smoothstep(.05,.30,k1.y-k1.x),.8*(1.-smoothstep(.05,.34,k2.y-k2.x)));
+  float bl=fbm(vec3(p*1.25,uT+2.)),b2=fbm(vec3(p*3.1+7.,uT));
+  vec3 mar=mix(vec3(.50,.10,.11),vec3(.76,.34,.29),smoothstep(.30,.68,b2*.7+bl*.3));
+  vec3 str=mix(vec3(.95,.84,.73),vec3(.89,.69,.60),bl);
+  vec3 sc=mix(mar,str,clamp(net*.74+.06+.45*smoothstep(.48,.72,bl),0.,1.));
+  vec3 cb=mix(vec3(.95,.90,.80),vec3(.89,.80,.72),fbm(vec3(p*3.6,4.)));cb*=.96+.07*ns(vec3(p*22.,8.));
+  col=mix(cb,sc,smoothstep(ct*.8,ct*2.3,dp)*(1.-dense*.86));
+  // hard shell, brightest just under the surface, with a thin grey-blue skin
+  col=mix(col,vec3(.975,.945,.875),(1.-smoothstep(ct*.55,ct*1.25,dp))*.92);
+  col=mix(col,vec3(.66,.58,.62),(1.-smoothstep(.0,.08,dp))*.75);
+  // between two vertebrae the knife meets the disc: pale rings around a soft core
+  float ring=.5+.5*sin(body*34.+fbm(vec3(p*1.6,1.))*7.);vec3 dc=mix(mix(vec3(.87,.85,.81),vec3(.95,.93,.88),ring),vec3(.91,.82,.74),smoothstep(-.55,-1.1,body));dc*=.95+.08*fbm(vec3(p*5.,9.));
+  col=mix(col,dc,uV.w*smoothstep(.02,-.12,body));
+  col*=.965+.05*ns(vec3(p.x*1.5,p.y*26.,1.));}
+ // lining of the spinal canal
+ if(uBone>.5)col=mix(vec3(.86,.78,.76),col,smoothstep(-.09,.05,canal));
+ // the filet: fine even grain, short creases, a few thin threads, and a small side muscle behind a pale seam
+ if(mi==5&&isM>.5){vec2 q=vec2(p.x*.985+p.y*.17,p.y*.985-p.x*.17)+wob*.5;
+  vec2 e=uF.zw-uF.xy,n=normalize(vec2(-e.y,e.x));float t=dot(p-uF.xy,e)/max(dot(e,e),1e-4),ds=dot(p-uF.xy,n)+sin(clamp(t,0.,1.)*3.1416)*.30*length(e)*.3+(fbm(vec3(p*1.5,6.))-.5)*.35;
+  float side=smoothstep(-.03,.03,ds);
+  float tone=fbm(vec3(p*.9,uT*.4+11.))*.7+fbm(vec3(p*3.4,2.))*.3;
+  col=mix(vec3(.60,.095,.10),vec3(.82,.265,.225),smoothstep(.28,.72,tone)*.75+smoothstep(.1,1.3,-md)*.22);
+  col*=mix(.88,1.,side);
+  vec2 g1=cell(q*vec2(8.5,11.)),g2=cell(q*vec2(17.,21.)+5.);
+  col*=.90+.11*smoothstep(.02,.26,g1.y-g1.x);col*=.95+.06*smoothstep(.02,.3,g2.y-g2.x);col+=(ns(vec3(p*38.,4.))-.5)*.045;
+  float cr=smoothstep(.66,.84,ns(vec3(q.x*1.5+3.,q.y*8.5,uT*.7)))*smoothstep(.42,.62,fbm(vec3(p*1.1,uT+8.)));col*=1.-.17*cr;col+=vec3(.05,.03,.03)*smoothstep(.70,.86,ns(vec3(q.x*1.5+3.,q.y*8.5+.7,uT*.7)))*.8;
+  float br=smoothstep(.46,.66,ns(vec3(p*2.3,uT*.6+4.)));
+  float th=smoothstep(.952,.988,1.-abs(2.*ns(vec3(q*vec2(1.5,.55)+4.+wob*.8,uT*.5))-1.))*br;
+  th+=smoothstep(.80,.90,ns(vec3(q*vec2(7.5,3.),uT*1.3)))*smoothstep(.5,.66,fbm(vec3(p*.8+2.,uT)))*.55;
+  col=mix(col,vec3(.93,.76,.69),clamp(th,0.,1.)*.62);
+  float sw=.035+.17*pow(abs(clamp(t,0.,1.)*2.-1.),4.),sm2=1.-smoothstep(sw,sw+.05,abs(ds));col=mix(col,mix(vec3(.93,.80,.73),fat,.4),sm2*.92);
+  col=mix(col,col*.80,1.-smoothstep(0.,.20,-md));col=mix(col,vec3(.90,.80,.79),1.-smoothstep(0.,.06,-md));}
+ // shreds of meat left in the fat along the bone
+ if(isM<.5&&loin&&uBone>.5&&bone>0.){float sh_=smoothstep(.60,.74,fbm(vec3(p*vec2(4.6,7.5),uT*2.)))*smoothstep(.55,.12,bone);col=mix(col,vec3(.72,.24,.21),sh_*.6);}
  // surface wetness
  float hx=fbm(vec3(p*5.+vec2(.05,0.),2.))-fbm(vec3(p*5.-vec2(.05,0.),2.)),hy=fbm(vec3(p*5.+vec2(0.,.05),2.))-fbm(vec3(p*5.-vec2(0.,.05),2.));
- float sp_=pow(clamp(.5+hx*3.2+hy*3.6,0.,1.),5.);col+=sp_*.16*(1.-uSear*.6);
- if(uSear>0.){float cr=fbm(vec3(p*1.7+20.,1.)),cf=fbm(vec3(p*9.,6.));float l=dot(col,vec3(.4,.4,.2));
-  vec3 sm=mix(vec3(.17,.075,.035),vec3(.53,.29,.15),smoothstep(.25,.75,cr*.6+cf*.4));sm=mix(sm,vec3(.80,.57,.31),smoothstep(.42,.75,l)*.75);
-  vec3 sf=mix(vec3(.50,.29,.11),vec3(.90,.70,.40),smoothstep(.15,.85,cr*.6+cf*.4));
-  vec3 s=mix(sf,sm,isM);if(isM>.5)s=mix(s,vec3(.12,.05,.03),(1.-smoothstep(0.,.13,-md))*.55);
-  if(uBone>.5&&bone<0.)s=mix(vec3(.45,.28,.16),vec3(.85,.72,.52),cf);s+=sp_*.12;col=mix(col,s,uSear);}
+ float sp_=pow(clamp(.5+hx*3.2+hy*3.6,0.,1.),5.);col+=sp_*.16;
  col*=.80+.20*smoothstep(0.,.30,-shape);
  if(uHl>=0.){float on=(mi==int(uHl+.5)&&isM>.5)?1.:0.;col=mix(mix(vec3(dot(col,vec3(.33))),col,.35)*.55+.28,col*1.06,on);}
  oc=vec4(clamp(col,0.,1.),al);}`});
 const fs=new THREE.Scene(),fc=new THREE.Camera();const fq=new THREE.Mesh(new THREE.PlaneGeometry(2,2),faceM);fq.frustumCulled=false;fs.add(fq);
 const fctx=$('#face').getContext('2d');$('#face').width=FW;$('#face').height=FH;const px=new Uint8Array(FW*FH*4),img=fctx.createImageData(FW,FH);
 let cur={}, fcx=0,fcy=0;
-function setFace(){const s=S.s;cur={};let all=[],top=[];NM.forEach((k,i)=>{let P=outline(k,s);if(k==='comp'&&P&&s>8.4)P=null;if(k==='psoas'&&s<13.4||k==='glut'&&s<17.7||k==='spin'&&s>12.95)P=null;const b=fU.uB.value[i];if(!P){b.set(0,0,-1,-1);return}
+function setFace(){const s=S.s;cur={};let all=[],top=[];NM.forEach((k,i)=>{let P=outline(k,s);if(k==='comp'&&P&&s>8.4)P=null;if(k==='psoas'&&(s<13.4||S.cut==='de-roastbeef'&&!S.bone)||k==='glut'&&s<17.7||k==='spin'&&s>12.95||k==='ilio'&&s>15.1)P=null;const b=fU.uB.value[i];if(!P){b.set(0,0,-1,-1);return}
     cur[k]=P;put(i,P,b);all=all.concat(P);if(k!=='psoas')top=top.concat(P)});
   // rib or transverse process follows the underside of the top muscles
-  const L=[],n=12,um=s<13.4?Math.max(...top.map(p=>p[0]))+.9:interp([[13.4,8],[16,11.5],[18.8,9.5]],s);
+  const L=[],n=12,gap=Math.abs(s-Math.round(s)),um=s<13.4?Math.max(...top.map(p=>p[0]))+.9:interp([[13.4,8],[16,11.5],[18.8,9.5]],s)*(1-.45*clamp((gap-.3)/.2,0,1));
   for(let j=0;j<n;j++){const u=lerp(1.4,um,j/(n-1));let lo=9;for(let k=0;k<top.length;k++)if(Math.abs(top[k][0]-u)<1.3)lo=Math.min(lo,top[k][1]);L.push([u,lo===9?null:lo])}
   for(let j=0;j<n;j++)if(L[j][1]===null)L[j][1]=j?L[j-1][1]:0;
   for(let r=0;r<3;r++)for(let j=1;j<n-1;j++)L[j][1]=Math.min(L[j][1],(L[j-1][1]+L[j+1][1])/2+.05);
-  L.forEach((p,j)=>{const o=(8*NP+j)*4;tex[o]=p[0];tex[o+1]=p[1]-(s<13.4?.78:.62)});
-  const tip=interp([[5,16.6],[7,13.6],[9.5,11],[12,8.8],[14,8],[19,7.6]],s);[[0,-1],[0,tip]].forEach((p,j)=>{const o=(9*NP+j)*4;tex[o]=p[0];tex[o+1]=p[1]});
+  const loin=s>=13.4,mid=Math.abs(s-Math.round(s)),sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)},cy=loin?-.72:-.95,cr=loin?.98:.80;
+  // the wing or rib grows out of the arch, thins, and ends in a blunt, slightly wider tip
+  L.forEach((p,j)=>{const t=j/(n-1);p[1]=lerp(loin?-.62:-1.15,p[1]-(loin?.62:.74),sm(0,.36,t));const w=loin?lerp(.62,.43,sm(0,.45,t))+.13*sm(.72,.93,t):lerp(.66,.50,sm(0,.35,t));
+    const o=(8*NP+j)*4;tex[o]=p[0];tex[o+1]=p[1];tex[o+2]=w});
+  const near=top.filter(p=>p[0]<3.2).map(p=>p[1]),tip=Math.min(loin?99:interp([[5,16.2],[7,13.3],[9.5,11],[12,8.7],[13.4,7.6]],s),Math.max(...near)+(loin?.25:.5));
+  for(let j=0;j<5;j++){const t=j/4,o=(9*NP+j)*4;tex[o]=0;tex[o+1]=lerp(cy+cr+.55,tip-.3,t);tex[o+2]=lerp(.52,.34,sm(0,.5,t))+(loin?.12:.06)*sm(.7,1,t)}
+  if(cur.psoas){const P=cur.psoas,us=P.map(p=>p[0]),a=Math.min(...us),b=Math.max(...us),x=lerp(a,b,.31),hi=P.filter(p=>p[0]<a+.9).reduce((q,p)=>p[1]>q[1]?p:q),lo=P.filter(p=>Math.abs(p[0]-x)<.7).reduce((q,p)=>p[1]<q[1]?p:q);fU.uF.value.set(hi[0]+.1,hi[1]+.2,lo[0],lo[1]-.2)}
+  fU.uV.value.set(cy,cr,loin?2.45:2.05,sm(.38,.47,mid));fU.uGap.value=clamp((mid-.3)/.2,0,1);fU.uE.value=loin?99:um-.1; // a rib ends in a saw cut
   let H=all.slice();H.push([.1,Math.min(...top.map(p=>p[1]))+.6],[.1,Math.max(...top.map(p=>p[1]))-.3]);H=resamp(hull(H),NP);for(let q=0;q<4;q++)H=H.map((p,j)=>{const a=H[(j+NP-1)%NP],b=H[(j+1)%NP];return[(a[0]+2*p[0]+b[0])/4,(a[1]+2*p[1]+b[1])/4]});put(7,H,fU.uB.value[7]);
-  if(S.bone)H=H.concat(L.map(p=>[p[0],p[1]-1.2]),[[0,-4.4],[2,-4.4]]);
-  const xs=H.map(p=>p[0]),ys=H.map(p=>p[1]);fcx=(Math.min(...xs)+Math.max(...xs))/2-(s<13.4?.6:.2);fcy=(Math.min(...ys)+Math.max(...ys))/2;WH=Math.max(18,Math.max(...ys)-Math.min(...ys)+5.2);WW=WH*4/3;fU.uW.value.set(WW,WH);fU.uPx.value=WW/FW;
-  dt.needsUpdate=true;fU.uC.value.set(fcx,fcy);fU.uT.value=s;fU.uBone.value=S.bone;fU.uSear.value=S.sear;fU.uHl.value=S.mus?NM.indexOf(S.mus):-1;faceDirty=true;labels()}
+  if(S.bone)H=H.concat(L.map(p=>[p[0],p[1]-.6]),[[0,-4.9],[2,-4.9]]);
+  const xs=H.map(p=>p[0]),ys=H.map(p=>p[1]);fcx=(Math.min(...xs)+Math.max(...xs))/2-.6;fcy=(Math.min(...ys)+Math.max(...ys))/2;WH=Math.max(18,Math.max(...ys)-Math.min(...ys)+5.2);WW=WH*4/3;fcx=Math.min(fcx,WW*.3);fU.uW.value.set(WW,WH);fU.uPx.value=WW/FW;
+  dt.needsUpdate=true;fU.uC.value.set(fcx,fcy);fU.uT.value=s;fU.uBone.value=S.bone;fU.uHl.value=S.mus?NM.indexOf(S.mus):-1;faceDirty=true;labels()}
 function put(r,P,b){let a=1e9,c=1e9,d=-1e9,e=-1e9;P.forEach((p,j)=>{const o=(r*NP+j)*4;tex[o]=p[0];tex[o+1]=p[1];a=Math.min(a,p[0]);d=Math.max(d,p[0]);c=Math.min(c,p[1]);e=Math.max(e,p[1])});b.set((a+d)/2,(c+e)/2,(d-a)/2,(e-c)/2)}
 let faceDirty=true;
 function drawFace(){faceDirty=false;R.setRenderTarget(rt);R.setClearColor(0,0);R.clear();R.render(fs,fc);R.readRenderTargetPixels(rt,0,0,FW,FH,px);R.setRenderTarget(null);
@@ -195,10 +245,12 @@ function inside(P,x,y){let r=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if(
 const slab=new THREE.Group(),slabM=[];for(let i=0;i<15;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.24,.18),new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,uniforms:{t:V(rt.texture),k:V(i===14?1:.62+.02*i),o:V(1)},vertexShader:VS,fragmentShader:`varying vec2 vU;uniform sampler2D t;uniform float k,o;void main(){vec4 c=texture2D(t,vU);if(c.a<.5)discard;gl_FragColor=vec4(c.rgb*k,o);}`}));m.position.z=-.028+i*.002;m.renderOrder=8;slab.add(m);slabM.push(m)}
 slab.visible=false;scene.add(slab);
 // ---------- state
-const S={cut:'ribeye',view:'cut',s:9.2,bone:0,sear:0,mus:null,hov:null}, byId=Object.fromEntries(CUTS.map(c=>[c.id,c])), owner={};
+const ALL=CUTS.concat(DE_CUTS), S={sys:'us',cut:'ribeye',view:'cut',s:9.2,bone:0,mus:null,hov:null}, byId=Object.fromEntries(ALL.map(c=>[c.id,c])), owner={}, ownerDe={backribs:'de-hochrippe'};
 CUTS.slice().reverse().forEach(c=>{if(c.id!=='t-bone'&&c.id!=='porterhouse')c.p.forEach(p=>owner[p]=c.id)});owner.long_loin=owner.mult_loin=owner.ilio_loin='strip';owner.psoas='tenderloin';
-const ZN=[['chuck-eye',5,5.5],['ribeye',5.5,12.5],['strip',12.5,13.4],['t-bone',13.4,15.25],['porterhouse',15.25,18.8]];
-const zone=s=>ZN.find(z=>s<z[2])||ZN[4], onBack=()=>ZN.some(z=>z[0]===S.cut);
+DE_CUTS.forEach(c=>c.p.forEach(p=>ownerDe[p]=c.id));DE_CUTS.filter(c=>c.p.length===1).forEach(c=>ownerDe[c.p[0]]=c.id);
+const own=()=>S.sys==='de'?ownerDe:owner;
+const ZNS={de:BACK.de.map(b=>['de-'+b[0].toLowerCase(),b[1],b[2]]),us:[['chuck-eye',5,5.5],['ribeye',5.5,12.5],['strip',12.5,13.4],['t-bone',13.4,15.25],['porterhouse',15.25,18.8]]};
+const zoneIn=(k,s)=>ZNS[k].find(z=>s<z[2])||ZNS[k][ZNS[k].length-1], zone=s=>zoneIn(S.sys,s), onBack=()=>ZNS[S.sys].some(z=>z[0]===S.cut);
 const PM={long:s=>s<5.5?'long_chuck':s<12.5?'long_rib':'long_loin',spin:s=>s<5.5?'spin_chuck':'spin_rib',comp:s=>s<5.5?'comp_chuck':'comp_rib',mult:s=>s<12.5?'mult_rib':'mult_loin',ilio:s=>s<12.5?'ilio_rib':'ilio_loin',psoas:()=>'psoas',glut:()=>'sirloin'};
 let dirty=true;const wake=()=>{dirty=true};
 function targets(){const c=byId[S.cut],sel=new Set(c.p.map(p=>p==='glut'?'sirloin':p));const only=S.mus&&onBack()?PM[S.mus](S.s):null;
@@ -210,13 +262,13 @@ let peelTo=1;
 // ---------- camera
 const C={az:38,el:24,d:3,t:new THREE.Vector3(.16,.3,0)},T={az:38,el:24,d:3,t:new THREE.Vector3(.16,.3,0)};
 // distance at which the whole animal fits beside the cut list, for a given turn
-function fit(az,el){const w=stage.clientWidth,h=stage.clientHeight,t=Math.tan(Math.PI/12),c=Math.abs(Math.cos(az*Math.PI/180)),s=Math.abs(Math.sin(az*Math.PI/180)),W=2.1*c+.84*s,H=(back()?2.05:1.8)+.35*Math.abs(Math.sin(el*Math.PI/180)),fw=small.matches?w-20:w-205,fh=small.matches?h-64:h-40;
+function fit(az,el){const w=stage.clientWidth,h=stage.clientHeight,t=Math.tan(Math.PI/12),c=Math.abs(Math.cos(az*Math.PI/180)),s=Math.abs(Math.sin(az*Math.PI/180)),W=2.1*c+.84*s,H=(back()?2.05:1.8)+.35*Math.abs(Math.sin(el*Math.PI/180)),fw=small.matches?w-20:w-205,fh=small.matches?h-70:h-40;
   return Math.max(W/(2*t*fw/h),H/(2*t*fh/h))+.34*c+.85*s}
 const back=()=>onBack()&&S.view==='cut';
 function flyTo(v){let az=v[0];while(az-C.az>180)az-=360;while(az-C.az<-180)az+=360;T.az=az;T.el=v[1];T.d=fit(v[0],v[1]);T.t.set(.115,back()?.10:-.0,0);wake()}
 function goView(){touched=false;if(S.view==='cut')flyTo(byId[S.cut].v);else flyTo([32,14])}
 const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;
-  const l=small.matches?0:Math.min(170,w*.2);cam.setViewOffset(w,h,-l*.56,small.matches?h*.03:0,w,h);cam.updateProjectionMatrix();wake()};
+  const l=small.matches?0:Math.min(170,w*.2);cam.setViewOffset(w,h,-l*.56,0,w,h);cam.updateProjectionMatrix();wake()};
 let touched=false;new ResizeObserver(()=>{size();if(!touched)goView()}).observe(stage);
 const ptr=new Map();let moved=0,pinch=0;
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=0;cv.classList.add('drag')});
@@ -228,7 +280,8 @@ cv.addEventListener('wheel',e=>{e.preventDefault();T.d=clamp(T.d*Math.exp(e.delt
 cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,6],ArrowDown:[0,-6]}[e.key];if(k){T.az+=k[0];T.el=clamp(T.el+k[1],-60,85);e.preventDefault();wake()}else if(e.key==='+'||e.key==='-'){T.d=clamp(T.d*(e.key==='+'?.9:1.1),.7,7);wake()}});
 const rc=new THREE.Raycaster(),mp=new THREE.Vector2();
 function ray(e){const r=cv.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);rc.setFromCamera(mp,cam);const h=rc.intersectObjects(pick,false);if(!h.length)return null;
-  if(S.view==='cut'){const c=byId[S.cut],s=h.find(x=>c.p.includes(x.object.userData.p));if(s)return S.cut}return owner[h[0].object.userData.p]}
+  const c=byId[S.cut],de=S.sys==='de',s=S.view==='cut'&&h.find(x=>c.p.includes(x.object.userData.p));if(s&&!(de&&onBack()))return S.cut;
+  const q=s||h[0],p=q.object.userData.p;return de&&/_(chuck|rib|loin)$/.test(p)?zone(clamp(sOf(q.point.x),5,18.7))[0]:own()[p]}
 let hq=null;function hover(e){if(e.pointerType==='touch')return;hq=e;wake()}
 // ---------- tags
 const tags=$('#tags'),mkTag=c=>{const d=document.createElement('div');d.className='tag '+c;d.innerHTML='<span></span>';d.hidden=true;tags.append(d);return d},tCut=mkTag('cut'),tHov=mkTag('hov'),tA=mkTag(''),tB=mkTag(''),v3=new THREE.Vector3();
@@ -238,8 +291,8 @@ let hxy=[0,0];function hovTag(){const c=S.hov&&byId[S.hov];place(tHov,c&&!(S.hov
 function overlay(){const back=onBack()&&S.view==='cut',ln=$('#leadl'),c=byId[S.cut],near=Math.cos(C.az*Math.PI/180)>=0?1:-1;
   if(back){const a=proj(Xs(S.s),Y0(S.s)+.10,.02*near),b=proj(slab.position.x,slab.position.y,slab.position.z);
     place(tCut,null);ln.style.display='';ln.setAttribute('x1',a[0]);ln.setAttribute('y1',a[1]);ln.setAttribute('x2',b[0]);ln.setAttribute('y2',b[1]+18);
-    const rr=S.cut==='ribeye'?[6,12]:S.cut==='chuck-eye'?[1,5]:null;const f=(t,i)=>{const q=D.ribs[i][1];place(t,proj(q[0],q[1],(q[2]+.03)*near),'Rib '+i)};
-    if(rr&&!small.matches){f(tA,rr[0]);f(tB,rr[1])}else{place(tA,null);place(tB,null)}
+    const rr=S.cut==='ribeye'?[6,12]:S.cut==='chuck-eye'?[1,5]:c.rr;const f=(t,i)=>{const q=D.ribs[i][1];place(t,proj(q[0],q[1],(q[2]+.03)*near),'Rib '+i)};
+    if(rr&&!small.matches){f(tA,rr[0]);rr[1]?f(tB,rr[1]):place(tB,null)}else{place(tA,null);place(tB,null)}
   }else{place(tA,null);place(tB,null);
     if(S.view==='all'){place(tCut,null);ln.style.display='none';return}
     const p=parts[c.p[0]],bb=p.g.boundingBox,bs=p.g.boundingSphere.center,a=proj(bs.x,bs.y,bs.z*near);const b=[a[0],Math.max(a[1]-stage.clientHeight*.27,small.matches?64:44)];
@@ -252,7 +305,7 @@ let lt=0;function frame(t){requestAnimationFrame(frame);const dtm=Math.min((t-lt
   const k=calm||BOOT?1:1-Math.exp(-dtm*6.5);let mv=0;const ap=(o,f,to,e)=>{const d=to-o[f];if(Math.abs(d)>e){o[f]+=d*k;mv=1}else o[f]=to};
   ['az','el'].forEach(f=>ap(C,f,T[f],.02));ap(C,'d',T.d,.0008);['x','y','z'].forEach(f=>ap(C.t,f,T.t[f],.0003));
   const hp=S.hov?byId[S.hov].p:[];
-  for(const n in parts){const p=parts[n],u=p.u;ap(u.uSolid,'value',p.to,.012);ap(u.uHov,'value',S.hov&&hp.includes(n)&&owner[n]===S.hov&&!(S.view==='cut'&&S.hov===S.cut)?1:0,.02);const so=u.uSolid.value>.45,vis=p.vis!==false||u.uSolid.value>.02;
+  for(const n in parts){const p=parts[n],u=p.u;ap(u.uSolid,'value',p.to,.012);ap(u.uHov,'value',S.hov&&hp.includes(n)&&own()[n]===S.hov&&!(S.view==='cut'&&S.hov===S.cut)?1:0,.02);const so=u.uSolid.value>.45,vis=p.vis!==false||u.uSolid.value>.02;
     p.mat.depthWrite=so;p.ms.forEach(m=>{m.visible=vis;m.renderOrder=so?2:4})}
   ap(peelU,'value',peelTo,.004);for(const b in bones)bones[b].visible=peelU.value>.03;
   const a=C.az*Math.PI/180,e=C.el*Math.PI/180;cam.position.set(C.t.x+C.d*Math.cos(e)*Math.sin(a),C.t.y+C.d*Math.sin(e),C.t.z+C.d*Math.cos(e)*Math.cos(a));cam.lookAt(C.t);cam.updateMatrixWorld();
@@ -260,15 +313,29 @@ let lt=0;function frame(t){requestAnimationFrame(frame);const dtm=Math.min((t-lt
   R.render(scene,cam);overlay();if(mv)dirty=true}
 // ---------- panel
 const rn=s=>{const i=Math.round(s);return s<13.45?'Rib '+i:'Lumbar vertebra '+clamp(i-13,1,6)};
-function tell(){const s=S.s;if(S.cut!=='ribeye')return'';return s<8?'<b>Is this yours?</b> A big cap, a small extra muscle near the spine and a rounder eye point to the <b>shoulder end</b>, ribs 6 to 8. It is the fattier, more varied end.':s<10.7?'<b>Is this yours?</b> A clear cap, a wide eye and no extra muscle near the spine point to the <b>middle</b>, around ribs 8 to 10.':'<b>Is this yours?</b> A long eye with only a thin cap left on top points to the <b>loin end</b>, ribs 11 and 12. It is leaner and close to a strip steak.'}
-function panel(full){const c=byId[S.cut],bk=onBack();$('#name').textContent=c.n;$('#de').innerHTML=c.de?'At a German butcher: <b>'+c.de+'</b>':'No fixed name at a German butcher';
+function tell(){const s=S.s;if(!S.bone&&S.sys==='us'&&s>=13.4)return'<b>Off the bone</b> this is no longer one steak. The top piece is a strip steak, the lower one a filet.';if(S.bone&&Math.abs(s-Math.round(s))>.4)return'<b>Between two vertebrae.</b> The pale rings are the disc.'+(s>13.4?' The side wing is short here, so the T is small.':'');if(S.cut!=='ribeye')return'';return s<8?'<b>Is this yours?</b> A big cap, a small extra muscle near the spine and a rounder eye point to the <b>shoulder end</b>, ribs 6 to 8. It is the fattier, more varied end.':s<10.7?'<b>Is this yours?</b> A clear cap, a wide eye and no extra muscle near the spine point to the <b>middle</b>, around ribs 8 to 10.':'<b>Is this yours?</b> A long eye with only a thin cap left on top points to the <b>loin end</b>, ribs 11 and 12. It is leaner and close to a strip steak.'}
+function panel(full){const c=byId[S.cut],bk=onBack();$('#name').textContent=c.n;$('#name').lang=c.sys==='de'?'de':'en';$('#de').innerHTML=also(c,bk);
   $('#steak').hidden=!bk;$('#partsec').hidden=!bk;
   if(bk){$('#so').textContent=rn(S.s);const ks=NM.filter(k=>cur[k]&&!(k==='ilio'&&S.s>15.2)&&!(k==='spin'&&S.s>12.95)),key=ks.join()+S.mus;if($('#parts').dataset.k!==key){$('#parts').dataset.k=key;const f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.m:null;$('#parts').innerHTML=ks.map(k=>`<li><button type="button" data-m="${k}" aria-pressed="${S.mus===k}"><span><b>${FACE[k].n}</b>${FACE[k].lat!==FACE[k].n?`<i>${FACE[k].lat}</i>`:''}</span><span>${FACE[k].t}</span></button></li>`).join('');if(f){const b=$(`#parts [data-m=${f}]`);b&&b.focus()}}
-    document.querySelectorAll('#zones button').forEach(b=>b.classList.toggle('on',b.dataset.z===S.cut))}
+    ruler()}
   const t=tell();$('#tell').hidden=!t;$('#tell').innerHTML=t;
-  if(full){$('#facts').innerHTML=[['Where',c.w],['Its job',c.j],['On the plate',c.l],['Cook it',c.c]].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');rank(c);
+  if(full){$('#facts').innerHTML=[['Where',c.w],['Its job',c.j],['On the plate',c.l],['Cook it',c.c]].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');names(c);rank(c);list();
     document.querySelectorAll('#cuts button').forEach(b=>{const on=b.dataset.c===c.id;b.setAttribute('aria-pressed',on);if(on&&(small.matches||BOOT)){const n=$('#cuts');small.matches?n.scrollTo({left:b.offsetLeft-60,behavior:BOOT||calm?'auto':'smooth'}):0}})}
   document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view))}
+// ---------- other countries
+const link=id=>`<button type="button" class="lk" data-go="${id}"${byId[id].sys==='de'?' lang="de"':''}>${byId[id].n}</button>`, usAt=s=>S.sys==='de'&&!S.bone&&s>=13.4?'strip':zoneIn('us',s)[0], deAt=s=>zoneIn('de',s)[0];
+function also(c,bk){if(c.sys==='de'){const u=bk?[usAt(S.s)]:c.us;return(c.a?`Also called <b lang="de">${c.a}</b>. `:'')+(bk?'This slice in the US: ':'In the US: ')+u.map(link).join(', ')}
+  const g=bk?[deAt(S.s)]:c.eu.g,n=c.eu.de;if(!n)return g.length?'No name of its own in Germany, part of the '+link(g[0]):'No fixed name at a German butcher';
+  const own=byId[g[0]].n;return n.split(', ')[0]===own?`At a German butcher: ${link(g[0])}${n.slice(own.length)?`<span lang="de">${n.slice(own.length)}</span>`:''}`:`At a German butcher: <b lang="de">${n}</b>, from the ${link(g[0])}`}
+function names(c){const e=c.eu,us=c.sys==='us',rows=(us?['de','at','fr','it','uk']:['us','at','fr','it','uk']).map(k=>[k,k==='us'?c.us.map(link).join(', '):e[k]]).filter(r=>r[1]);
+  $('#eu').innerHTML=`<h3 class="h">${us?'In Europe':'In other countries'}</h3><p>${c.x}</p><dl>${rows.map(r=>`<dt>${LANDS[r[0]][0]}</dt><dd lang="${LANDS[r[0]][1]}">${r[1]}</dd>`).join('')}</dl>`}
+// one row per country, drawn to the same scale as the knife slider
+const pct=s=>(s-5)/13.8*100;
+$('#ruler').insertAdjacentHTML('beforeend',['us','de','at','fr','uk'].map(k=>`<div class="land"><span>${LANDS[k][0]}</span><div class="zs">${(k==='us'?ZNS.us.map(z=>[byId[z[0]].n,z[1],z[2],{'chuck-eye':'',strip:''}[z[0]],z[0]]):BACK[k].map((b,i)=>[b[0],b[1],b[2],b[3],k==='de'?ZNS.de[i][0]:null])).map(b=>{const at=`data-l="${k}" data-a="${b[1]}" data-b="${b[2]}" title="${b[0]}" lang="${LANDS[k][1]}" style="left:${pct(b[1])}%;width:calc(${pct(b[2])-pct(b[1])}% - 2px)"${b[2]-b[1]<2?` class="nar${b[2]-b[1]<1.6?' xs':''}"`:''}`,t=b[3]??b[0];return b[4]?`<button type="button" data-go="${b[4]}" aria-label="${b[0]}" ${at}>${t}</button>`:`<i ${at}>${t}</i>`}).join('')}</div></div>`).join(''));
+function ruler(){const on={};document.querySelectorAll('#ruler [data-l]').forEach(b=>{const d=b.dataset,h=S.s>=+d.a&&(S.s<+d.b||+d.b>18.7);b.classList.toggle('on',h);if(h)on[d.l]=b.title});
+  $('#kn').style.left=pct(S.s)+'%';on.us=byId[usAt(S.s)].n.replace(/^[A-Z](?!-)/,m=>m.toLowerCase());const w=(k,t)=>`<b lang="${LANDS[k][1]}">${on[k]}</b> in ${t}`;
+  const z=zoneIn('us',S.s)[0],alt=usAt(S.s)!==z?` (${byId[z].n.replace(/^P/,'p')} with the bone and filet left on)`:'';
+  $('#here').innerHTML=`This slice is ${w('us','the US')}${alt}, ${w('de','Germany')}, ${w('at','Austria')}, ${w('fr','France')} and ${w('uk','Britain')}.`}
 function rank(c){const el=$('#rank'),W=400,x=v=>6+(v-6.5)/(15-6.5)*(W-12),hit=SHEAR.map(r=>{const same=SHEAR.filter(q=>q[1]===r[1]);return[...r,(same.length>1?'tied for rank ':'rank ')+(SHEAR.indexOf(same[0])+1)+' of 40']}).filter(r=>c.sh.includes(r[0]));
   if(!hit.length){el.innerHTML='<h3 class="h">Tenderness</h3><p>This cut was not part of the 40-muscle tenderness ranking.</p>';return}
   let h='',y0=20;const pos=hit.map(r=>({t:r[0],x:x(r[1]),v:r[1]}));const rows=[];pos.forEach(p=>{const w=p.t.length*6.5;let a=clamp(p.x-w/2,0,W-w),r=0;while(rows[r]!=null&&a<rows[r]+10)r++;rows[r]=a+w;p.a=a;p.r=r;p.w=w});const nr=rows.length,base=nr*17+6;
@@ -276,21 +343,25 @@ function rank(c){const el=$('#rank'),W=400,x=v=>6+(v-6.5)/(15-6.5)*(W-12),hit=SH
   pos.forEach(p=>{const y=base-(nr-1-p.r)*0-(p.r)*17;h+=`<line class="k" x1="${p.x}" x2="${p.x}" y1="${y+3}" y2="${base+22}" ${p.r?'style="stroke-width:1.2"':''}/><line class="k" x1="${p.x}" x2="${p.x}" y1="${base+4}" y2="${base+22}"/><text class="k" x="${p.a+p.w/2}" y="${y-2}" text-anchor="middle">${p.t}</text>`});
   h+=`<text x="0" y="${base+38}">Most tender</text><text x="${W}" y="${base+38}" text-anchor="end">Toughest</text>`;
   el.innerHTML=`<h3 class="h">Tenderness</h3><svg viewBox="0 0 ${W} ${base+42}" role="img" aria-label="${hit.map(r=>r[0]+', '+r[2]).join('; ')}">${h}</svg><p>${hit.map(r=>`${r[0]}: ${r[1].toFixed(2)} lb, ${r[2]}`).join('. ')}. Each tick is one beef muscle, placed by the force needed to cut through it after dry cooking. Slow braising changes the picture for tough cuts.</p>`}
-function choose(id,setS=true,fly=true){const c=byId[id],same=S.cut===id;S.cut=id;S.mus=null;if(S.view!=='cut')S.view='cut';if(setS&&c.s||(!same&&c.s&&zone(S.s)[0]!==id)){S.s=c.s;if(id==='t-bone'||id==='porterhouse')setBone(1);else if(id==='ribeye'||id==='strip'||id==='chuck-eye')setBone(0)}$('#s').value=S.s;if(onBack())setFace();targets();if(fly&&!(same&&!setS))goView();panel(true);
+function choose(id,setS=true,fly=true){const c=byId[id],same=S.cut===id;S.cut=id;S.sys=c.sys;S.mus=null;if(S.view!=='cut')S.view='cut';if(setS&&c.s||(!same&&c.s&&zone(S.s)[0]!==id)){S.s=c.s;if(id==='t-bone'||id==='porterhouse')setBone(1);else if(onBack())setBone(0)}$('#s').value=S.s;if(onBack())setFace();targets();if(fly&&!(same&&!setS))goView();panel(true);
   if(!BOOT)try{history.replaceState(null,'','#'+id)}catch(e){}if(!small.matches&&!same)$('#tray').scrollTop=0}
 function setBone(b){S.bone=b;document.querySelectorAll('#bone button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.b===b))}
-$('#cuts').innerHTML=GROUPS.map((g,i)=>`<section><h2>${g}</h2><ul>${CUTS.filter(c=>c.g===i).map(c=>`<li><button type="button" data-c="${c.id}">${c.n}</button></li>`).join('')}</ul></section>`).join('');
-$('#cuts').addEventListener('click',e=>{const b=e.target.closest('button');b&&choose(b.dataset.c)});
+let shown='';function list(){if(shown===S.sys)return;shown=S.sys;const de=shown==='de';$('#cuts').lang=de?'de':'en';$('#cuts').scrollTo(0,0);
+  $('#cuts').innerHTML=(de?DE_GROUPS:GROUPS).map((g,i)=>`<section><h2 lang="en">${g}</h2><ul>${(de?DE_CUTS:CUTS).filter(c=>c.g===i).map(c=>`<li><button type="button" data-c="${c.id}">${c.n}</button></li>`).join('')}</ul></section>`).join('');
+  document.querySelectorAll('#sys button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===shown))}
+// switching keeps the knife, or the muscle, where it is
+$('#sys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.s===S.sys)return;const c=byId[S.cut],v=S.view,to=b.dataset.s;
+  choose(onBack()?zoneIn(to,S.s)[0]:to==='us'?c.us[0]:c.eu.g[0]||'de-hochrippe',false,false);if(v!=='cut'){S.view=v;targets();panel(false)}});
+$('#tray').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const id=b.dataset.go,bk=onBack()&&zoneIn(byId[id].sys,S.s)[0]===id;choose(id,!bk);(bk?$('#s'):$('#name')).focus({preventScroll:true});if(!bk)toTop()});
+// phone: after picking a cut further down the page, bring its name up under the pinned strip
+function toTop(){if(!small.matches)return;const d=$('#tray').getBoundingClientRect().top-$('#picker').getBoundingClientRect().bottom;if(d<-2)scrollBy({top:d,behavior:calm?'auto':'smooth'})}
+$('#cuts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){choose(b.dataset.c);toTop()}});
 $('#cuts').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(e.pointerType!=='touch'&&S.view!=='hide'){S.hov=b?b.dataset.c:null;wake()}});$('#cuts').addEventListener('pointerleave',()=>{S.hov=null;wake()});
-$('#zones').innerHTML=ZN.map(z=>{const l=(z[1]-5)/13.8*100,w=(z[2]-z[1])/13.8*100;return`<button type="button" data-z="${z[0]}" title="${byId[z[0]].n}" style="left:${l}%;width:calc(${w}% - 2px)">${{'chuck-eye':'','strip':''}[z[0]]??byId[z[0]].n}</button>`}).join('');
-document.querySelectorAll('#zones button').forEach(b=>b.setAttribute('aria-label',byId[b.dataset.z].n));
-$('#zones').addEventListener('click',e=>{const b=e.target.closest('button');b&&choose(b.dataset.z)});
 $('#s').addEventListener('input',e=>{S.s=+e.target.value;const z=zone(S.s)[0],ch=z!==S.cut;if(ch){S.cut=z;S.mus=null;S.view='cut';if(z==='t-bone'||z==='porterhouse')setBone(1);try{history.replaceState(null,'','#'+z)}catch(e){}}setFace();targets();panel(ch)});
 $('#parts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)muscle(b.dataset.m)});
 function muscle(k){S.mus=S.mus===k?null:k;setFace();targets();panel(false)}
 $('#face').addEventListener('click',e=>{const r=e.target.getBoundingClientRect(),x=fcx+((e.clientX-r.left)/r.width-.5)*WW,y=fcy+(.5-(e.clientY-r.top)/r.height)*WH,k=NM.find(k=>cur[k]&&inside(cur[k],x,y));if(k)muscle(k);else if(S.mus)muscle(S.mus)});
-$('#bone').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setBone(+b.dataset.b);setFace()}});
-$('#sear').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.sear=+b.dataset.c;document.querySelectorAll('#sear button').forEach(x=>x.setAttribute('aria-pressed',x===b));setFace()}});
+$('#bone').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setBone(+b.dataset.b);setFace();panel(false)}});
 $('#view').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.view=b.dataset.v;S.mus=null;if(onBack())setFace();targets();goView();panel(false)}});
 function theme(){const c=getComputedStyle(document.documentElement);G0.set(...c.getPropertyValue('--ghost').split(',').map(Number));shU.uS.value=+c.getPropertyValue('--shadow');wake()}
 theme();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

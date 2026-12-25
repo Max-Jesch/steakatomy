@@ -1,5 +1,5 @@
 import numpy as np,pickle,json,base64,io,sys
-from common import *; from keys import R,NP
+from common import *; from keys import face_keys,NP
 P,F,UV,m=body_mesh(sys.argv[1]+'/angus.glb')
 parts=pickle.load(open('parts.pkl','rb')); bb=pickle.load(open('bones.pkl','rb')); bones=bb['bones']
 buf=bytearray(); meta={}
@@ -21,7 +21,7 @@ o=bones.pop('oxtail'); mesh('m:oxtail',o['v'],o['f'],(-.5,-.8,0))
 for n,b in bones.items(): mesh('b:'+n,b['v'],b['f'])
 mesh('hide',P,F,uv=UV)
 im=m.visual.material.baseColorTexture.convert('RGB').resize((1024,1024)); bio=io.BytesIO(); im.save(bio,'JPEG',quality=82)
-keys={k:dict(s=[float(x) for x in S],p=[np.round(q,2).ravel().tolist() for q in Pn]) for k,(S,Pn) in R.items()}
+keys=face_keys()
 ribs={str(k):[[round(c,3) for c in v[j]] for j in (3,5)] for k,v in bb['ribs'].items()}
 D=dict(meta=meta,keys=keys,np=NP,ribs=ribs,tex='data:image/jpeg;base64,'+base64.b64encode(bio.getvalue()).decode(),buf=base64.b64encode(bytes(buf)).decode())
 s=json.dumps(D,separators=(',',':')); open('data.json','w').write(s); print('data MB',len(s)/1e6,'tex KB',len(bio.getvalue())/1e3)

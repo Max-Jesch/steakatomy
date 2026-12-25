@@ -1,4 +1,4 @@
-"""Builds ../index.html from page.html, cuts.js, app.js and data.json. Run it inside src/."""
+"""Builds ../index.html from page.html, cuts.js, europe.js, app.js and data.json. Run it inside src/."""
 import json
 from html import escape
 site=json.load(open('site.json')); name,url=escape(site['name']),site['url'].rstrip('/')+'/'
@@ -25,11 +25,11 @@ head=f'''<!doctype html>
 <meta property="og:image" content="{url}assets/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A cow with a see-through body, its skeleton visible and the ribeye marked in red on its back">
+<meta property="og:image:alt" content="A cow with a see-through body, its skeleton visible and the T-bone marked in red on its back, next to a drawn T-bone steak">
 <meta name="twitter:card" content="summary_large_image">
 <style>:root{{color-scheme:light}}[hidden]{{display:none!important}}</style>
 '''
-body=page.replace('{{NAME}}',name).replace('</style>\n','</style>\n</head>\n<body>\n',1).replace('/*DATA*/',data).replace('/*CUTS*/',open('cuts.js').read()).replace('/*APP*/',app)
+body=page.replace('{{NAME}}',name).replace('</style>\n','</style>\n</head>\n<body>\n',1).replace('/*DATA*/',data).replace('/*CUTS*/',open('cuts.js').read()+open('europe.js').read()).replace('/*APP*/',app)
 def write(path,extra): open(path,'w').write(head+body.replace('/*DEBUG*/',extra)+'\n</body>\n</html>\n')
 write('../index.html','')
 write('../debug.html',open('debug.js').read().split('\n',1)[1])  # self-test build, not committed

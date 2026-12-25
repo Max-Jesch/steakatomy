@@ -39,3 +39,19 @@ def outline(k,s):
     S,P=R[k]
     if s<S[0] or s>S[-1]: return None
     i=min(max(np.searchsorted(S,s,'right')-1,0),len(S)-2); t=(s-S[i])/(S[i+1]-S[i]); return P[i]*(1-t)+P[i+1]*t
+# On the drawn steak the filet has to sit snug against the bone, so it gets its own outline there. The 3D cow keeps the simple one above.
+# length along the side wing and greatest thickness, read from photos of raw T-bone and porterhouse steaks
+def filet(L,T,gap=.27):
+    under=lambda u: np.interp(u,[1.4,2.2,3.1,4.2,6,8,10.5],[-1.24,-1.2,-.95,-.68,-.55,-.4,-.1])-gap  # underside of the wing
+    body=lambda v: np.interp(-v,[1.3,2,3.1,4,4.6,5.2],[2.75,2.62,2.42,1.98,1.45,1.0])                 # side of the vertebra
+    th=lambda t: T*np.interp(t,[0,.12,.28,.48,.68,.84,.95,1],[.84,.97,1,.92,.70,.44,.22,.09])
+    u0=body(under(2.7)); tip=u0+L; low=under(u0)-T*.84
+    P=[(body(v),v) for v in np.linspace((under(u0)+low)/2,under(u0)-.12,3)]+[(u,under(u)) for u in np.linspace(u0+.35,tip-.35,6)]+[(tip,under(tip)-th(1)/2)]
+    P+=[(u,under(u)-th((u-u0)/L)) for u in np.linspace(tip-.3,u0+.35,8)]+[(body(low+.12)+.05,low+.12)]
+    return [(float(a),float(b)) for a,b in P]
+FACE={'psoas':{12.9:filet(1.6,.7),13.4:filet(4.3,1.8),14:filet(5.7,2.35),15:filet(6.7,3.0),16:filet(7.6,3.65),17:filet(8.2,4.1),18:filet(8.6,4.4),19.5:filet(8.4,4.3)}}
+RF={**R,**{k:(np.array(sorted(d)),np.stack([resample(d[s],NP) for s in sorted(d)])) for k,d in FACE.items()}}
+def face_keys(): return {k:dict(s=[float(x) for x in S],p=[np.round(q,2).ravel().tolist() for q in Pn]) for k,(S,Pn) in RF.items()}
+if __name__=='__main__':  # new steak outlines without rebuilding the 3D shapes
+    import json
+    D=json.load(open('data.json')); D['keys']=face_keys(); open('data.json','w').write(json.dumps(D,separators=(',',':')))

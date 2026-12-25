@@ -16,14 +16,19 @@ html,body{height:100%}
 body{margin:0;background:var(--room);color:var(--ink);font:400 16px/1.45 var(--text);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 :focus-visible{outline:2px solid var(--stamp);outline-offset:2px;border-radius:3px}
-.app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,452px);padding-left:0}
+.app{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,452px);padding-left:0}
 .stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse 75% 65% at 55% 48%,var(--room2),var(--room))}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}
 #gl.drag{cursor:grabbing}
 .brand{position:absolute;top:20px;left:max(20px,env(safe-area-inset-left,0px));pointer-events:none}
 .brand h1{margin:0;font:800 34px/.9 var(--display);letter-spacing:.01em}
 .brand p{margin:6px 0 0;color:var(--mute);font-size:14px;max-width:19ch;line-height:1.3}
-.cuts{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:118px;bottom:20px;width:158px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;display:flex;flex-direction:column;gap:14px;padding:3px}
+/* cutting system and cut list: a column over the animal on a wide screen, a strip that stays pinned on a phone */
+.picker{position:absolute;left:max(13px,env(safe-area-inset-left,0px));top:106px;bottom:20px;width:172px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;pointer-events:none}
+.picker>*{pointer-events:auto}
+#sys{flex:none;margin-left:7px}
+#sys button{padding:5px 9px;font-size:13px}
+.cuts{flex:1;min-height:0;width:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;display:flex;flex-direction:column;gap:14px;padding:3px 3px 3px 10px}
 .cuts h2{margin:0 0 3px;font:600 12.5px/1.2 var(--text);color:var(--mute)}
 .cuts ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .cuts button{display:block;width:100%;padding:2.5px 7px;margin-left:-7px;border-radius:4px;font-size:15px;line-height:1.35}
@@ -64,10 +69,17 @@ input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;ba
 input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:28px;margin-top:-12px;border-radius:3px;background:var(--stamp);border:0}
 input[type=range]::-moz-range-thumb{width:11px;height:28px;border-radius:3px;background:var(--stamp);border:0}
-.zones{position:relative;height:25px;font-size:12.5px;margin:0 5px}
-.zones button{position:absolute;top:0;height:25px;border-top:3px solid var(--line);padding-top:3px;color:var(--mute);white-space:nowrap;line-height:1.3}
-.zones button:hover{color:var(--ink)}
-.zones button.on{border-color:var(--stamp);color:var(--stamp);font-weight:700}
+.ruler{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:3px;--g:56px}
+.ruler input{margin-left:var(--g);width:calc(100% - var(--g));margin-bottom:2px}
+.land{display:flex;align-items:center;font-size:12.5px;line-height:21px}
+.land>span{flex:none;width:var(--g);color:var(--mute)}
+.zs{position:relative;flex:1;height:21px;margin:0 5px}
+.zs>*{position:absolute;top:0;height:21px;padding:0 0 0 6px;border-radius:3px;background:color-mix(in srgb,var(--line) 45%,transparent);color:var(--mute);font-style:normal;white-space:nowrap;overflow:hidden;text-shadow:0 0 3px var(--tray),0 0 3px var(--tray)}
+.zs .nar{padding:0;text-align:center;font-size:12px;letter-spacing:-.015em}
+.zs button:hover{color:var(--ink);background:var(--line)}
+.zs .on{background:color-mix(in srgb,var(--stamp) 20%,transparent);color:var(--stamp);font-weight:700}
+.kn{position:absolute;left:calc(var(--g) + 5px);right:5px;top:26px;bottom:0;pointer-events:none;z-index:-1}
+.kn i{position:absolute;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:var(--stamp)}
 .parts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .parts li{border-bottom:1px solid var(--line)}
 .parts button{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;width:100%;padding:9px 6px;margin:0 -6px;width:calc(100% + 12px);border-radius:4px;font-size:15px;line-height:1.4}
@@ -79,6 +91,11 @@ input[type=range]::-moz-range-thumb{width:11px;height:28px;border-radius:3px;bac
 .h{margin:0 0 6px;font:700 15px/1.3 var(--text)}
 dl{margin:0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:9px 12px;font-size:15.5px}
 dt{color:var(--mute)}dd{margin:0}
+.lk{color:var(--stamp);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.lk:hover{text-decoration-thickness:2px}
+.eu p{margin:0 0 11px;font-size:15.5px}
+.eu dl{border-top:1px solid var(--line);padding-top:10px;gap:5px 12px}
+.eu dd{font-weight:600}
 .rank svg{display:block;width:100%;height:auto;overflow:visible}
 .rank text{font:500 12.5px var(--text);fill:var(--mute)}
 .rank text.k{fill:var(--ink);font-weight:600}
@@ -90,20 +107,24 @@ summary{cursor:pointer;font-weight:600}
 details p{margin:8px 0 0}
 details a{color:var(--stamp)}
 .err{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center}
-@media (max-width:1080px){.app{grid-template-columns:minmax(0,1fr) 380px}.name{font-size:52px}}
+@media (max-width:1080px){.app{grid-template-columns:minmax(0,1fr) 380px}.name{font-size:52px}
+  .ruler{--g:50px}.land{font-size:12px}.zs>*{padding-left:3px;letter-spacing:-.015em}.zs .nar{padding:0;font-size:11.5px;letter-spacing:-.03em}}
+@media (max-width:1080px) and (min-width:861px),(max-width:480px){.zs .xs{color:transparent;text-shadow:none}}
 @media (max-width:860px){
   html,body{height:auto}
   .app{display:block}
-  .stage{height:56vh;height:56svh;min-height:330px;position:sticky;top:env(safe-area-inset-top,0px);z-index:1}
+  .stage{height:50vh;height:50svh;min-height:300px;position:sticky;top:env(safe-area-inset-top,0px);z-index:1}
   .brand{top:12px;left:max(16px,env(safe-area-inset-left,0px))}.brand p{display:none}.brand h1{font-size:27px}
-  .cuts{top:auto;bottom:0;left:0;right:0;width:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:6px;padding:8px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));scrollbar-width:none}
+  .picker{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;left:auto;bottom:auto;width:auto;flex-direction:row;align-items:center;gap:0;padding-left:max(16px,env(safe-area-inset-left,0px));background:var(--room);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  #sys{margin:0}#sys button{padding:7px 9px}#sys span{display:none}
+  .cuts{position:relative;min-width:0;width:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:6px;margin-left:4px;padding:9px max(16px,env(safe-area-inset-right,0px)) 9px 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px);mask-image:linear-gradient(90deg,transparent,#000 12px)}
   .cuts::-webkit-scrollbar{display:none}
   .cuts section,.cuts ul{display:contents}.cuts h2{display:none}
   .cuts li{flex:none}
   .cuts button{margin:0;background:var(--tray);border:1px solid var(--line);padding:6px 12px;white-space:nowrap}
-  .tools{right:max(12px,env(safe-area-inset-right,0px));top:10px;bottom:auto}
+  .tools{right:max(12px,env(safe-area-inset-right,0px));bottom:10px}
   .tools .seg button{padding:6px 10px;font-size:13px}
-  .tray{position:relative;z-index:2;border-left:0;border-top:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:visible}
+  .tray{position:relative;z-index:2;border-left:0;min-height:calc(100vh - 54px);min-height:calc(100svh - 54px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:visible}
 }
 </style>
 <div class="app">
@@ -112,35 +133,39 @@ details a{color:var(--stamp)}
     <svg id="lead" aria-hidden="true"><line id="leadl" x1="0" y1="0" x2="0" y2="0"/></svg>
     <div id="tags"></div>
     <div class="brand"><h1>{{NAME}}</h1><p>Pick a cut, or click the animal. Drag to turn it.</p></div>
-    <nav class="cuts" id="cuts" aria-label="Cuts"></nav>
     <div class="tools">
       <div class="seg" role="group" aria-label="View" id="view">
         <button type="button" data-v="cut" aria-pressed="true">This cut</button><button type="button" data-v="all" aria-pressed="false">All muscles</button><button type="button" data-v="hide" aria-pressed="false">Live cow</button>
       </div>
     </div>
   </main>
+  <div class="picker" id="picker">
+    <div class="seg" role="group" aria-label="Cut the cow the US or the German way" id="sys"><button type="button" data-s="us" aria-pressed="true">US<span> cuts</span></button><button type="button" data-s="de" aria-pressed="false">German<span> cuts</span></button></div>
+    <nav class="cuts" id="cuts" aria-label="Cuts"></nav>
+  </div>
   <aside class="tray" id="tray">
-    <header><h2 class="name" id="name"></h2><p class="de" id="de"></p></header>
+    <header><h2 class="name" id="name" tabindex="-1"></h2><p class="de" id="de"></p></header>
     <section class="steak" id="steak">
       <div class="face"><canvas id="face" width="1040" height="780" aria-label="Cross-section of the steak"></canvas><svg id="facel" viewBox="0 0 400 300" aria-hidden="true"></svg></div>
       <div class="knife">
         <label for="s"><span>Move the knife along the back</span><output id="so" for="s"></output></label>
-        <input id="s" type="range" min="5" max="18.8" step="0.05" value="9.2">
-        <div class="zones" id="zones"></div>
+        <div class="ruler" id="ruler"><input id="s" type="range" min="5" max="18.8" step="0.05" value="9.2"><div class="kn"><i id="kn"></i></div></div>
+        <p class="tell" id="here"></p>
       </div>
       <div class="row">
         <div class="seg" role="group" aria-label="Bone" id="bone"><button type="button" data-b="0" aria-pressed="true">Boneless</button><button type="button" data-b="1" aria-pressed="false">Bone-in</button></div>
-        <div class="seg" role="group" aria-label="Cooking" id="sear"><button type="button" data-c="0" aria-pressed="true">Raw</button><button type="button" data-c="1" aria-pressed="false">Seared</button></div>
       </div>
       <p class="tell" id="tell"></p>
     </section>
     <section id="partsec"><h3 class="h">What is on this slice</h3><ul class="parts" id="parts"></ul></section>
     <dl id="facts"></dl>
+    <section class="eu" id="eu"></section>
     <section class="rank" id="rank"></section>
     <details><summary>How accurate is this?</summary>
       <p>The skeleton has the real counts: 13 pairs of ribs, 6 lumbar vertebrae, 18 tail vertebrae. The rib cuts start and end where the USDA specification puts them, between ribs 5 and 6 and between ribs 12 and 13. The steak outlines were traced by eye from labelled Texas A&amp;M teaching sections at four points along the back and blended in between.</p>
-      <p>Muscle shapes elsewhere are simplified, and thin cover muscles are left out so that you can see the cuts below them. Use it to learn where things are, not for surgery. Cattle and butchers both vary. German names also differ by region.</p>
-      <p>Sources: <a href="https://meat.tamu.edu/meat-science/teaching/ansc-307-meats/">Texas A&amp;M steak sections</a>, <a href="https://www.ams.usda.gov/sites/default/files/media/IMPS100SeriesDraft2020.pdf">USDA beef cut specification</a>, <a href="https://meat.tamu.edu/?p=4435">tenderness ranking (University of Nebraska, NCBA)</a>. Hide model: <a href="https://mint.gg/free-3d-models/black-angus-cow">Mint, CC0</a>.</p>
+      <p>Muscle shapes elsewhere are simplified, and thin cover muscles are left out so that you can see the cuts below them. Use it to learn where things are, not for surgery. Cattle and butchers both vary.</p>
+      <p>The country borders on the ruler are the textbook ones: the DLG cutting rules for Germany, the ministry's definition for Austria, the ministry's cut list and butcher training notes for France, and the AHDB guide for Britain. Real shops move them by a rib or two, and names change from region to region. The names are the common ones, not every one. If in doubt, show your butcher the picture.</p>
+      <p>Sources: <a href="https://meat.tamu.edu/meat-science/teaching/ansc-307-meats/">Texas A&amp;M steak sections</a>, <a href="https://www.ams.usda.gov/sites/default/files/media/IMPS100SeriesDraft2020.pdf">USDA beef cut specification</a>, <a href="https://meat.tamu.edu/?p=4435">tenderness ranking (University of Nebraska, NCBA)</a>, <a href="https://www.fleisch-teilstuecke.at/de-at">AMA cut names in Austrian, German, British, Italian and French</a>, <a href="https://de.wikipedia.org/wiki/Roastbeef">DLG borders for Germany</a>, <a href="https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/speisen/rostbraten.html">Rostbraten in Austria</a>, <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-d6f82b4e-054e-4a1a-95a7-789a1e46213c/telechargement">French cut list</a>, <a href="https://projectblue.blob.core.windows.net/media/Default/Trade/MPG/Meat_Purchasing_Guide_2019.pdf">AHDB guide for Britain</a>. Hide model: <a href="https://mint.gg/free-3d-models/black-angus-cow">Mint, CC0</a>.</p>
     </details>
   </aside>
 </div>
