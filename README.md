@@ -4,6 +4,8 @@
 
 **Live page: https://max-jesch.github.io/steaks-anatomy/**
 
+Also in [German](https://max-jesch.github.io/steaks-anatomy/de/), [Greek](https://max-jesch.github.io/steaks-anatomy/el/), [Spanish](https://max-jesch.github.io/steaks-anatomy/es/), [French](https://max-jesch.github.io/steaks-anatomy/fr/) and [Italian](https://max-jesch.github.io/steaks-anatomy/it/).
+
 ![A cow with a see-through body and the T-bone marked in red on its back, next to a drawn T-bone steak](assets/preview.jpg)
 
 - Pick a cut from the list or click the animal.
@@ -12,7 +14,7 @@
 - See on one ruler where the US, Germany, Austria, France and Britain cut the same back, and what your slice is called in each.
 - Switch between boneless and bone-in, and between the cut alone, all muscles, the organs and the live cow.
 - Point at any muscle or organ to see its name.
-- Every cut shows where it is, what the muscle does, how it looks on the plate, how to cook it, its names in Germany, Austria, France, Italy and Britain where a reliable one was found, and its tenderness where it was measured.
+- Every cut shows where it is, what the muscle does, how it looks on the plate, how to cook it, its names in Germany, Austria, France, Italy, Spain, Greece and Britain where a reliable one was found, and its tenderness where it was measured.
 
 ## How accurate is it?
 
@@ -26,7 +28,7 @@ Found a mistake? Please open an issue.
 
 ## Build
 
-The site is plain static files: `index.html` and `assets/`. No server code, no tracking, no requests to other sites.
+The site is plain static files: `index.html`, one folder per language and `assets/`. No server code, no tracking, no requests to other sites.
 
 To change text, cuts or behaviour, edit `src/page.html`, `src/cuts.js`, `src/europe.js` (German cuts and European names), `src/organs.js` or `src/app.js`, then:
 
@@ -34,7 +36,14 @@ To change text, cuts or behaviour, edit `src/page.html`, `src/cuts.js`, `src/eur
 cd src && python3 make.py
 ```
 
-This also writes `debug.html`, a self-test build that is not committed.
+This also writes a `debug.html` next to every page, a self-test build that is not committed. Open it with `?selftest=1` and read the console.
+
+### Languages
+
+English texts live in `src/cuts.js`, `src/europe.js`, `src/organs.js` and `src/lang/en.json`. Every other language is one file, such as `src/lang/de.json`. `make.py` stops if a text, a placeholder or a cut is missing. To add a language, copy `src/lang/de.json`, translate it, add its code to `ORDER` in `make.py`, and run `python3 share.py xx` for its share picture.
+
+The translations were not checked by native-speaking butchers. Corrections are very welcome, as an issue or a pull request.
+
 
 To change only the drawn steak outlines, edit `src/keys.py`, then run `python3 keys.py && python3 make.py` in `src/` (needs `numpy` and `scipy`).
 
@@ -52,6 +61,8 @@ cd src && <model project>/tools/venv/bin/python cow.py <model project> && python
 - Cut limits: [USDA Institutional Meat Purchase Specifications, Series 100](https://www.ams.usda.gov/sites/default/files/media/IMPS100SeriesDraft2020.pdf)
 - Tenderness: [ranking of 40 beef muscles](https://meat.tamu.edu/?p=4435), University of Nebraska and NCBA
 - European names: [AMA cut database](https://www.fleisch-teilstuecke.at/de-at) (Austria, Germany, Britain, Italy, France), checked against the [AHDB Meat Purchasing Guide](https://projectblue.blob.core.windows.net/media/Default/Trade/MPG/Meat_Purchasing_Guide_2019.pdf), the [French agriculture ministry's cut list](https://info.agriculture.gouv.fr/boagri/document_administratif-d6f82b4e-054e-4a1a-95a7-789a1e46213c/telechargement) and the [USMEF nomenclature guide](https://northernbeef.com/wp-content/uploads/2026/02/1064.GUIDE_beef-cuts_ingles_09oct13.pdf)
+- Spanish names: [USMEF international guide](https://www.usa-beef.org/wp-content/uploads/2020/07/1063.GU%C3%8DA_beef-cuts_espa%C3%B1ol_09oct13.pdf) and the [Spanish ministry's magazine](https://www.mapa.gob.es/ministerio/pags/Biblioteca/Revistas/pdf_DYC/DYC_2011_116_72_76.pdf)
+- Greek names and borders: several Greek butchers' guides, above all [this one](https://faghta-giagias.blogspot.com/2012/03/blog-post_15.html), which gives the limits by vertebra, and [Cookout](https://cookout.skai.gr/articles/symvoules-gia-mosxari)
 - Borders along the back: Germany from the DLG rules as described on [German Wikipedia](https://de.wikipedia.org/wiki/Roastbeef), Austria from the [federal ministry](https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/speisen/rostbraten.html), France from the ministry list and [butcher training notes](https://data.over-blog-kiwi.com/0/53/96/36/201308/ob_e10b17_technologie-avt-5-boeuf-1-11.pdf), Britain from AHDB
 - Hide model of the first version: [Black Angus Cow by Mint](https://mint.gg/free-3d-models/black-angus-cow), CC0
 - [three.js](https://threejs.org), MIT ([licence](assets/three-LICENSE.txt))

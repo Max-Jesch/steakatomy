@@ -1,6 +1,8 @@
 <style>
-@font-face{font-family:"Sofia Sans";src:url(assets/SofiaSans.woff2) format("woff2");font-weight:1 1000;font-display:swap}
-@font-face{font-family:"Sofia Sans Extra Condensed";src:url(assets/SofiaSansExtraCondensed.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url({{ROOT}}assets/SofiaSans.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-036F,U+1D00-FFFF}
+@font-face{font-family:"Sofia Sans";src:url({{ROOT}}assets/SofiaSans-greek.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0370-03FF}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url({{ROOT}}assets/SofiaSansExtraCondensed.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-036F,U+1D00-FFFF}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url({{ROOT}}assets/SofiaSansExtraCondensed-greek.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0370-03FF}
 /* Layout: the animal fills the room; a cut list hangs at the left edge, one white butcher's tray at the right holds the steak and its facts. Phone: animal on top, tray below. */
 :root{
   --room:#dfe6ec; --room2:#f3f6f8; --tray:#ffffff; --ink:#17202b; --mute:#566473; --line:#cbd5de; --stamp:#3c2f9c; --stamp-soft:#e7e4f8; --meat:#b3202c;
@@ -22,7 +24,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #gl.drag{cursor:grabbing}
 .brand{position:absolute;top:20px;left:max(20px,env(safe-area-inset-left,0px));pointer-events:none}
 .brand h1{margin:0;font:800 34px/.9 var(--display);letter-spacing:.01em}
-.brand p{margin:6px 0 0;color:var(--mute);font-size:14px;max-width:19ch;line-height:1.3}
+.brand p{margin:6px 0 0;color:var(--mute);font-size:14px;max-width:min(30ch,24vw);line-height:1.3}
+.lang{position:absolute;top:18px;right:20px;display:flex;flex-direction:row-reverse;align-items:center;gap:8px;z-index:1}
+.lang select{-webkit-appearance:none;appearance:none;font:500 14px/1.3 var(--text);color:var(--mute);background:var(--tray) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23808d9a' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line);border-radius:7px;padding:7px 27px 7px 11px;cursor:pointer}
+.lang select:hover{color:var(--ink)}
+.lang button{font:600 14px/1.3 var(--text);background:var(--stamp);color:var(--tray);border-radius:7px;padding:8px 12px}
 /* cutting system and cut list: a column over the animal on a wide screen, a strip that stays pinned on a phone */
 .picker{position:absolute;left:max(13px,env(safe-area-inset-left,0px));top:106px;bottom:20px;width:172px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;pointer-events:none}
 .picker>*{pointer-events:auto}
@@ -57,6 +63,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .name{margin:0;font:800 60px/.86 var(--display);letter-spacing:.003em;text-wrap:balance}
 .de{margin:7px 0 0;color:var(--mute);font-size:15px;min-height:1.45em}
 .de b{font-weight:600;color:var(--ink)}
+html:not([lang=en]) .onback .de{min-height:2.9em}
 .steak{display:flex;flex-direction:column;gap:10px}
 .face{position:relative;width:100%;aspect-ratio:4/3;border-radius:8px;background:var(--room);overflow:hidden}
 .face canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
@@ -69,13 +76,21 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .row .seg button{padding:5px 11px;font-size:13.5px}
 .knife{display:flex;flex-direction:column;gap:5px}
 .knife label{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;color:var(--mute)}
-.knife output{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:none;cursor:ew-resize}
+.knife output{white-space:nowrap;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+/* the range input keeps the value and the keyboard; the visible handle and all dragging live in .grab, because a native handle is too small for a thumb */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:var(--h);margin:0;background:none;pointer-events:none;outline:0}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
 input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:28px;margin-top:-12px;border-radius:3px;background:var(--stamp);border:0}
-input[type=range]::-moz-range-thumb{width:11px;height:28px;border-radius:3px;background:var(--stamp);border:0}
-.ruler{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:3px;--g:56px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;margin-top:-3px;background:none;border:0}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;background:none;border:0}
+.ruler{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:3px;--g:{{G}}px;--h:30px;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.grab{position:absolute;z-index:1;left:calc(var(--g) + 5px);right:5px;top:0;height:var(--h);pointer-events:none}
+.grab b{position:absolute;top:50%;width:18px;height:28px;margin:-14px 0 0 -9px;border-radius:5px;background:var(--stamp);box-shadow:0 1px 3px rgba(0,0,0,.28);touch-action:none;pointer-events:auto;cursor:grab}
+.grab b:before{content:"";position:absolute;inset:-9px -12px -3px}
+.grab b:after{content:"";position:absolute;inset:8px 6px;border:solid var(--tray);border-width:0 1.5px;opacity:.75}
+.drag .grab b{cursor:grabbing}
+input:focus-visible~.grab b{outline:2px solid var(--stamp);outline-offset:2px}
+@media (pointer:coarse){.ruler{--h:44px}.grab b{width:30px;height:38px;margin:-19px 0 0 -15px;border-radius:8px}.grab b:after{inset:11px 11px}}
 .ruler input{margin-left:var(--g);width:calc(100% - var(--g));margin-bottom:2px}
 .land{display:flex;align-items:center;font-size:12.5px;line-height:21px}
 .land>span{flex:none;width:var(--g);color:var(--mute)}
@@ -84,7 +99,7 @@ input[type=range]::-moz-range-thumb{width:11px;height:28px;border-radius:3px;bac
 .zs .nar{padding:0;text-align:center;font-size:12px;letter-spacing:-.015em}
 .zs button:hover{color:var(--ink);background:var(--line)}
 .zs .on{background:color-mix(in srgb,var(--stamp) 20%,transparent);color:var(--stamp);font-weight:700}
-.kn{position:absolute;left:calc(var(--g) + 5px);right:5px;top:26px;bottom:0;pointer-events:none;z-index:-1}
+.kn{position:absolute;left:calc(var(--g) + 5px);right:5px;top:calc(var(--h)/2 + 12px);bottom:0;pointer-events:none;z-index:-1}
 .kn i{position:absolute;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:var(--stamp)}
 .parts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .parts li{border-bottom:1px solid var(--line)}
@@ -113,8 +128,8 @@ summary{cursor:pointer;font-weight:600}
 details p{margin:8px 0 0}
 details a{color:var(--stamp)}
 .err{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center}
-@media (max-width:1080px){.app{grid-template-columns:minmax(0,1fr) 380px}.name{font-size:52px}
-  .ruler{--g:50px}.land{font-size:12px}.zs>*{padding-left:3px;letter-spacing:-.015em}.zs .nar{padding:0;font-size:11.5px;letter-spacing:-.03em}}
+@media (max-width:1080px){.onback .de{min-height:2.9em}.app{grid-template-columns:minmax(0,1fr) 380px}.name{font-size:52px}
+  .ruler{--g:{{G2}}px}.land{font-size:12px}.zs>*{padding-left:3px;letter-spacing:-.015em}.zs .nar{padding:0;font-size:11.5px;letter-spacing:-.03em}}
 @media (max-width:1080px) and (min-width:861px),(max-width:480px){.zs .xs{color:transparent;text-shadow:none}}
 @media (max-width:860px){
   html,body{height:auto}
@@ -128,7 +143,7 @@ details a{color:var(--stamp)}
   .cuts section,.cuts ul{display:contents}.cuts h2{display:none}
   .cuts li{flex:none}
   .cuts button{margin:0;background:var(--tray);border:1px solid var(--line);padding:6px 12px;white-space:nowrap}
-  .brand.off{visibility:hidden}
+  .off{visibility:hidden}.lang{top:9px;right:max(12px,env(safe-area-inset-right,0px));flex-direction:column;align-items:flex-end;gap:6px}.lang select{font-size:13px;padding:5px 24px 5px 9px;background-position:right 9px center}.lang button{font-size:13px;padding:6px 10px}
   .tag.org{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:10px}.tag.org span{transform:none;width:auto;max-width:none;font-size:13px}
   .tools{right:max(12px,env(safe-area-inset-right,0px));bottom:10px}
   .tools .seg button{padding:6px 10px;font-size:13px}
@@ -137,52 +152,54 @@ details a{color:var(--stamp)}
 </style>
 <div class="app">
   <main class="stage" id="stage">
-    <canvas id="gl" tabindex="0" aria-label="3D cow. Drag to turn, scroll or pinch to zoom, click a muscle to pick its cut."></canvas>
+    <canvas id="gl" tabindex="0" aria-label="{{canvas}}"></canvas>
     <svg id="lead" aria-hidden="true"><line id="leadl" x1="0" y1="0" x2="0" y2="0"/></svg>
     <div id="tags"></div>
-    <div class="brand"><h1>{{NAME}}</h1><p>Pick a cut, or click the animal. Drag to turn it.</p></div>
+    <div class="brand"><h1>{{NAME}}</h1><p>{{intro}}</p></div>
+    <div class="lang"><select id="lang" aria-label="{{language}}">{{LANGS}}</select><button type="button" id="langhint" hidden></button></div>
     <div class="tools">
-      <button type="button" class="chip" id="cover" aria-pressed="false" hidden>Thin cover muscles</button>
-      <div class="seg" role="group" aria-label="View" id="view">
-        <button type="button" data-v="cut" aria-pressed="true">This cut</button><button type="button" data-v="all" aria-pressed="false">All muscles</button><button type="button" data-v="organs" aria-pressed="false">Organs</button><button type="button" data-v="hide" aria-pressed="false">Live cow</button>
+      <button type="button" class="chip" id="cover" aria-pressed="false" hidden>{{cover}}</button>
+      <div class="seg" role="group" aria-label="{{view}}" id="view">
+        <button type="button" data-v="cut" aria-pressed="true">{{v_cut}}</button><button type="button" data-v="all" aria-pressed="false">{{v_all}}</button><button type="button" data-v="organs" aria-pressed="false">{{v_org}}</button><button type="button" data-v="hide" aria-pressed="false">{{v_hide}}</button>
       </div>
     </div>
   </main>
   <div class="picker" id="picker">
-    <div class="seg" role="group" aria-label="Cut the cow the US or the German way" id="sys"><button type="button" data-s="us" aria-pressed="true">US<span> cuts</span></button><button type="button" data-s="de" aria-pressed="false">German<span> cuts</span></button></div>
-    <nav class="cuts" id="cuts" aria-label="Cuts"></nav>
+    <div class="seg" role="group" aria-label="{{sys}}" id="sys"><button type="button" data-s="us" aria-pressed="true">{{sys_us}}</button><button type="button" data-s="de" aria-pressed="false">{{sys_de}}</button></div>
+    <nav class="cuts" id="cuts" aria-label="{{cuts}}"></nav>
   </div>
   <aside class="tray" id="tray">
     <header><h2 class="name" id="name" tabindex="-1"></h2><p class="de" id="de"></p></header>
     <section class="steak" id="steak">
-      <div class="face"><canvas id="face" width="1040" height="780" aria-label="Cross-section of the steak"></canvas><svg id="facel" viewBox="0 0 400 300" aria-hidden="true"></svg></div>
+      <div class="face"><canvas id="face" width="1040" height="780" aria-label="{{face}}"></canvas><svg id="facel" viewBox="0 0 400 300" aria-hidden="true"></svg></div>
       <div class="knife">
-        <label for="s"><span>Move the knife along the back</span><output id="so" for="s"></output></label>
-        <div class="ruler" id="ruler"><input id="s" type="range" min="5" max="18.8" step="0.05" value="9.2"><div class="kn"><i id="kn"></i></div></div>
+        <label for="s"><span>{{knife}}</span><output id="so" for="s"></output></label>
+        <div class="ruler" id="ruler"><input id="s" type="range" min="5" max="18.8" step="0.05" value="9.2"><div class="grab"><b id="knob"></b></div><div class="kn"><i id="kn"></i></div></div>
         <p class="tell" id="here"></p>
       </div>
       <div class="row">
-        <div class="seg" role="group" aria-label="Bone" id="bone"><button type="button" data-b="0" aria-pressed="true">Boneless</button><button type="button" data-b="1" aria-pressed="false">Bone-in</button></div>
+        <div class="seg" role="group" aria-label="{{bone}}" id="bone"><button type="button" data-b="0" aria-pressed="true">{{boneless}}</button><button type="button" data-b="1" aria-pressed="false">{{bonein}}</button></div>
       </div>
       <p class="tell" id="tell"></p>
     </section>
-    <section id="partsec"><h3 class="h">What is on this slice</h3><ul class="parts" id="parts"></ul></section>
+    <section id="partsec"><h3 class="h">{{slice}}</h3><ul class="parts" id="parts"></ul></section>
     <dl id="facts"></dl>
     <section class="eu" id="eu"></section>
     <section class="rank" id="rank"></section>
-    <details><summary>How accurate is this?</summary>
-      <p>The body is an anatomical model built from 3D scans of real bones and from published weights. Skull, jaw, thigh bone, upper arm and forearm are scanned cattle bones. Shoulder blade, hip and lower legs are water buffalo bones, and most vertebrae in the neck and chest are deer bones, all fitted to the proportions of a cow. Ribs and tail are drawn from an anatomical atlas of 1898. Each muscle runs between its real attachment points and was grown until it reached its weight. Of 117 muscles, 39 weights come from published cutting tests, the rest are estimates.</p>
-      <p>The rib cuts start and end where the USDA specification puts them, between ribs 5 and 6 and between ribs 12 and 13. The other cutting lines follow the same specification as closely as a standing animal allows. The steak outlines were traced by eye from labelled Texas A&amp;M teaching sections at four points along the back and blended in between, and the back muscles in the cow follow them.</p>
-      <p>No vet has checked the model, and it is one plausible cow, not a scan of one animal. Fat and glands are missing and the small intestine is shorter than in real life. Use it to learn where things are, not for surgery. Cattle and butchers both vary.</p>
-      <p>The country borders on the ruler are the textbook ones: the DLG cutting rules for Germany, the ministry's definition for Austria, the ministry's cut list and butcher training notes for France, and the AHDB guide for Britain. Real shops move them by a rib or two, and names change from region to region. The names are the common ones, not every one. If in doubt, show your butcher the picture.</p>
-      <p>Sources: <a href="https://meat.tamu.edu/meat-science/teaching/ansc-307-meats/">Texas A&amp;M steak sections</a>, <a href="https://www.ams.usda.gov/sites/default/files/media/IMPS100SeriesDraft2020.pdf">USDA beef cut specification</a>, <a href="https://meat.tamu.edu/?p=4435">tenderness ranking (University of Nebraska, NCBA)</a>, <a href="https://www.fleisch-teilstuecke.at/de-at">AMA cut names in Austrian, German, British, Italian and French</a>, <a href="https://de.wikipedia.org/wiki/Roastbeef">DLG borders for Germany</a>, <a href="https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/speisen/rostbraten.html">Rostbraten in Austria</a>, <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-d6f82b4e-054e-4a1a-95a7-789a1e46213c/telechargement">French cut list</a>, <a href="https://projectblue.blob.core.windows.net/media/Default/Trade/MPG/Meat_Purchasing_Guide_2019.pdf">AHDB guide for Britain</a>.</p>
-      <p>Scans: Mammal Research Institute PAS (skull), spogna (upper arm), ravi.dhoni.dsvrr (forearm), RISD Nature Lab (loin vertebra), Visible Heart Laboratories (heart), Piotr Osypiński (water buffalo), msorrel, ebauer4 and khiggins (deer vertebrae), all <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a> and reshaped to fit. Thigh bone: Smithsonian, CC0. Vessels, brain and some organs: Leo White for Google, Apache 2.0. <a href="https://github.com/Max-Jesch/steaks-anatomy#cow-model">Links to all of them</a>.</p>
+    <details><summary>{{acc}}</summary>
+      <p>{{acc1}}</p>
+      <p>{{acc2}}</p>
+      <p>{{acc3}}</p>
+      <p>{{acc4}}</p>
+      <p>{{sources}}: <a href="https://meat.tamu.edu/meat-science/teaching/ansc-307-meats/">{{s_steak}}</a>, <a href="https://www.ams.usda.gov/sites/default/files/media/IMPS100SeriesDraft2020.pdf">{{s_usda}}</a>, <a href="https://meat.tamu.edu/?p=4435">{{s_rank}}</a>, <a href="https://www.fleisch-teilstuecke.at/de-at">{{s_ama}}</a>, <a href="https://de.wikipedia.org/wiki/Roastbeef">{{s_dlg}}</a>, <a href="https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/speisen/rostbraten.html">{{s_at}}</a>, <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-d6f82b4e-054e-4a1a-95a7-789a1e46213c/telechargement">{{s_fr}}</a>, <a href="https://projectblue.blob.core.windows.net/media/Default/Trade/MPG/Meat_Purchasing_Guide_2019.pdf">{{s_uk}}</a>, <a href="https://www.usa-beef.org/wp-content/uploads/2020/07/1063.GU%C3%8DA_beef-cuts_espa%C3%B1ol_09oct13.pdf">{{s_es}}</a>, <a href="https://faghta-giagias.blogspot.com/2012/03/blog-post_15.html">{{s_gr}}</a>.</p>
+      <p>{{scans}}: {{s_scans}} <a href="https://github.com/Max-Jesch/steaks-anatomy#cow-model">{{s_all}}</a>.</p>
     </details>
   </aside>
 </div>
-<script src="assets/three.min.js"></script>
-<script type="application/json" id="data">/*DATA*/</script>
+<script src="{{ROOT}}assets/three.min.js"></script>
+<script src="{{ROOT}}assets/cow.js?v={{V}}"></script>
 <script>
+const L=/*L*/,LANGS=/*LANGS*/;
 /*CUTS*/
 /*DECODE*/
 /*APP*/

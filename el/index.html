@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Steak’s Anatomy: βρες από πού βγαίνει η μπριζόλα σου</title>
+<meta name="description" content="Γύρισε ένα μοσχάρι σε 3D, πάτησε όποιον μυ θέλεις και δες ποια κοπή γίνεται. Σύρε το μαχαίρι κατά μήκος της ράχης και δες τη μπριζόλα να αλλάζει από rib eye σε κόντρα και σε T-bone. Με αμερικανικές και γερμανικές κοπές και τα ονόματά τους στην Ελλάδα, τη Γαλλία, την Ιταλία, την Ισπανία, την Αυστρία και τη Βρετανία.">
+<link rel="canonical" href="https://max-jesch.github.io/steaks-anatomy/el/">
+<link rel="alternate" hreflang="en" href="https://max-jesch.github.io/steaks-anatomy/">
+<link rel="alternate" hreflang="de" href="https://max-jesch.github.io/steaks-anatomy/de/">
+<link rel="alternate" hreflang="el" href="https://max-jesch.github.io/steaks-anatomy/el/">
+<link rel="alternate" hreflang="es" href="https://max-jesch.github.io/steaks-anatomy/es/">
+<link rel="alternate" hreflang="fr" href="https://max-jesch.github.io/steaks-anatomy/fr/">
+<link rel="alternate" hreflang="it" href="https://max-jesch.github.io/steaks-anatomy/it/">
+<link rel="alternate" hreflang="x-default" href="https://max-jesch.github.io/steaks-anatomy/">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<meta name="theme-color" content="#dfe6ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161d" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="el_GR">
+<meta property="og:site_name" content="Steak’s Anatomy">
+<meta property="og:title" content="Steak’s Anatomy: βρες από πού βγαίνει η μπριζόλα σου">
+<meta property="og:description" content="Γύρισε ένα μοσχάρι σε 3D, πάτησε όποιον μυ θέλεις και δες ποια κοπή γίνεται. Σύρε το μαχαίρι κατά μήκος της ράχης και δες τη μπριζόλα να αλλάζει από rib eye σε κόντρα και σε T-bone. Με αμερικανικές και γερμανικές κοπές και τα ονόματά τους στην Ελλάδα, τη Γαλλία, την Ιταλία, την Ισπανία, την Αυστρία και τη Βρετανία.">
+<meta property="og:url" content="https://max-jesch.github.io/steaks-anatomy/el/">
+<meta property="og:image" content="https://max-jesch.github.io/steaks-anatomy/assets/preview-el.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Μοσχάρι με διάφανο σώμα, όπου φαίνονται ο σκελετός και το T-bone σημειωμένο με κόκκινο στη ράχη, δίπλα σε ένα ζωγραφισμένο T-bone">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{color-scheme:light}[hidden]{display:none!important}</style>
+<style>
+@font-face{font-family:"Sofia Sans";src:url(../assets/SofiaSans.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-036F,U+1D00-FFFF}
+@font-face{font-family:"Sofia Sans";src:url(../assets/SofiaSans-greek.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0370-03FF}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(../assets/SofiaSansExtraCondensed.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-036F,U+1D00-FFFF}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(../assets/SofiaSansExtraCondensed-greek.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0370-03FF}
+/* Layout: the animal fills the room; a cut list hangs at the left edge, one white butcher's tray at the right holds the steak and its facts. Phone: animal on top, tray below. */
+:root{
+  --room:#dfe6ec; --room2:#f3f6f8; --tray:#ffffff; --ink:#17202b; --mute:#566473; --line:#cbd5de; --stamp:#3c2f9c; --stamp-soft:#e7e4f8; --meat:#b3202c;
+  --ghost:.36,.42,.52; --shadow:.20;
+  --display:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif; --text:"Sofia Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --room:#10161d; --room2:#1c2630; --tray:#18212a; --ink:#e9eef3; --mute:#9dabb9; --line:#32404d; --stamp:#b3a8ff; --stamp-soft:#2b2850; --meat:#ff7a78; --ghost:.62,.70,.82; --shadow:.5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --room:#10161d; --room2:#1c2630; --tray:#18212a; --ink:#e9eef3; --mute:#9dabb9; --line:#32404d; --stamp:#b3a8ff; --stamp-soft:#2b2850; --meat:#ff7a78; --ghost:.62,.70,.82; --shadow:.5; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--room);color:var(--ink);font:400 16px/1.45 var(--text);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--stamp);outline-offset:2px;border-radius:3px}
+.app{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,452px);padding-left:0}
+.stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse 75% 65% at 55% 48%,var(--room2),var(--room))}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}
+#gl.drag{cursor:grabbing}
+.brand{position:absolute;top:20px;left:max(20px,env(safe-area-inset-left,0px));pointer-events:none}
+.brand h1{margin:0;font:800 34px/.9 var(--display);letter-spacing:.01em}
+.brand p{margin:6px 0 0;color:var(--mute);font-size:14px;max-width:min(30ch,24vw);line-height:1.3}
+.lang{position:absolute;top:18px;right:20px;display:flex;flex-direction:row-reverse;align-items:center;gap:8px;z-index:1}
+.lang select{-webkit-appearance:none;appearance:none;font:500 14px/1.3 var(--text);color:var(--mute);background:var(--tray) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23808d9a' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line);border-radius:7px;padding:7px 27px 7px 11px;cursor:pointer}
+.lang select:hover{color:var(--ink)}
+.lang button{font:600 14px/1.3 var(--text);background:var(--stamp);color:var(--tray);border-radius:7px;padding:8px 12px}
+/* cutting system and cut list: a column over the animal on a wide screen, a strip that stays pinned on a phone */
+.picker{position:absolute;left:max(13px,env(safe-area-inset-left,0px));top:106px;bottom:20px;width:172px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;pointer-events:none}
+.picker>*{pointer-events:auto}
+#sys{flex:none;margin-left:7px}
+#sys button{padding:5px 9px;font-size:13px}
+.cuts{flex:1;min-height:0;width:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;display:flex;flex-direction:column;gap:14px;padding:3px 3px 3px 10px}
+.cuts h2{margin:0 0 3px;font:600 12.5px/1.2 var(--text);color:var(--mute)}
+.cuts ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.cuts button{display:block;width:100%;padding:2.5px 7px;margin-left:-7px;border-radius:4px;font-size:15px;line-height:1.35}
+.cuts button:hover{background:color-mix(in srgb,var(--stamp) 12%,transparent)}
+.cuts button[aria-pressed=true]{background:var(--stamp);color:var(--tray);font-weight:600}
+.tools{position:absolute;right:20px;bottom:20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.seg{display:flex;background:var(--tray);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{padding:7px 13px;font-size:14px;font-weight:500;color:var(--mute)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--stamp-soft);color:var(--stamp);font-weight:600}
+.seg button:focus-visible{outline-offset:-3px}
+.chip{background:var(--tray);border:1px solid var(--line);border-radius:7px;padding:7px 13px;font-size:14px;font-weight:500;color:var(--mute)}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--stamp-soft);color:var(--stamp);font-weight:600}
+.tag{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;will-change:transform}
+.tag span{display:block;transform:translate(-50%,-50%);font-size:12.5px;font-weight:600;padding:2px 7px;border-radius:4px;background:var(--tray);border:1px solid var(--line);color:var(--ink)}
+.tag.cut span{font:800 21px/1 var(--display);padding:5px 9px 4px;background:var(--stamp);color:var(--tray);border-color:transparent;letter-spacing:.015em}
+.tag.hov span{background:var(--ink);color:var(--tray);border-color:transparent;transform:translate(-50%,calc(-100% - 14px))}
+.tag.hov i{font-style:normal;font-weight:500}.tag.hov b+i:before{content:"  ";white-space:pre;opacity:.6}.tag.hov b+i{opacity:.8}
+.tag.org span{white-space:normal;width:max-content;max-width:250px;transform:translate(-50%,-100%);font-size:13.5px;font-weight:400;line-height:1.4;padding:8px 11px 9px;border-radius:7px}
+.tag.org b{display:block;font-size:15px}
+#lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lead line{stroke:var(--stamp);stroke-width:1.5}
+.tray{min-width:0;min-height:0;overflow-y:auto;background:var(--tray);border-left:1px solid var(--line);padding-block:22px 34px;padding-left:26px;padding-right:max(26px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.name{margin:0;font:800 60px/.86 var(--display);letter-spacing:.003em;text-wrap:balance}
+.de{margin:7px 0 0;color:var(--mute);font-size:15px;min-height:1.45em}
+.de b{font-weight:600;color:var(--ink)}
+html:not([lang=en]) .onback .de{min-height:2.9em}
+.steak{display:flex;flex-direction:column;gap:10px}
+.face{position:relative;width:100%;aspect-ratio:4/3;border-radius:8px;background:var(--room);overflow:hidden}
+.face canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.face svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.face svg line{stroke:var(--ink);stroke-width:1.1;filter:drop-shadow(0 0 .8px var(--room)) drop-shadow(0 0 .8px var(--room))}
+.face svg .bar{stroke-width:2}
+.face svg text{font:600 13px var(--text);fill:var(--ink)}
+.face svg text.on{fill:#fff;paint-order:stroke;stroke:rgba(60,8,10,.62);stroke-width:3px;stroke-linejoin:round;font-weight:700;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .seg button{padding:5px 11px;font-size:13.5px}
+.knife{display:flex;flex-direction:column;gap:5px}
+.knife label{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;color:var(--mute)}
+.knife output{white-space:nowrap;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+/* the range input keeps the value and the keyboard; the visible handle and all dragging live in .grab, because a native handle is too small for a thumb */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:var(--h);margin:0;background:none;pointer-events:none;outline:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;margin-top:-3px;background:none;border:0}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;background:none;border:0}
+.ruler{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:3px;--g:66px;--h:30px;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.grab{position:absolute;z-index:1;left:calc(var(--g) + 5px);right:5px;top:0;height:var(--h);pointer-events:none}
+.grab b{position:absolute;top:50%;width:18px;height:28px;margin:-14px 0 0 -9px;border-radius:5px;background:var(--stamp);box-shadow:0 1px 3px rgba(0,0,0,.28);touch-action:none;pointer-events:auto;cursor:grab}
+.grab b:before{content:"";position:absolute;inset:-9px -12px -3px}
+.grab b:after{content:"";position:absolute;inset:8px 6px;border:solid var(--tray);border-width:0 1.5px;opacity:.75}
+.drag .grab b{cursor:grabbing}
+input:focus-visible~.grab b{outline:2px solid var(--stamp);outline-offset:2px}
+@media (pointer:coarse){.ruler{--h:44px}.grab b{width:30px;height:38px;margin:-19px 0 0 -15px;border-radius:8px}.grab b:after{inset:11px 11px}}
+.ruler input{margin-left:var(--g);width:calc(100% - var(--g));margin-bottom:2px}
+.land{display:flex;align-items:center;font-size:12.5px;line-height:21px}
+.land>span{flex:none;width:var(--g);color:var(--mute)}
+.zs{position:relative;flex:1;height:21px;margin:0 5px}
+.zs>*{position:absolute;top:0;height:21px;padding:0 0 0 6px;border-radius:3px;background:color-mix(in srgb,var(--line) 45%,transparent);color:var(--mute);font-style:normal;white-space:nowrap;overflow:hidden;text-shadow:0 0 3px var(--tray),0 0 3px var(--tray)}
+.zs .nar{padding:0;text-align:center;font-size:12px;letter-spacing:-.015em}
+.zs button:hover{color:var(--ink);background:var(--line)}
+.zs .on{background:color-mix(in srgb,var(--stamp) 20%,transparent);color:var(--stamp);font-weight:700}
+.kn{position:absolute;left:calc(var(--g) + 5px);right:5px;top:calc(var(--h)/2 + 12px);bottom:0;pointer-events:none;z-index:-1}
+.kn i{position:absolute;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:var(--stamp)}
+.parts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.parts li{border-bottom:1px solid var(--line)}
+.parts button{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;width:100%;padding:9px 6px;margin:0 -6px;width:calc(100% + 12px);border-radius:4px;font-size:15px;line-height:1.4}
+.parts button b{font-weight:700}
+.parts button i{display:block;font-size:12.5px;color:var(--mute);font-weight:400}
+.parts button:hover,.parts button[aria-pressed=true]{background:var(--stamp-soft)}
+.tell{margin:4px 0 0;font-size:15px}
+.tell b{font-weight:700}
+.h{margin:0 0 6px;font:700 15px/1.3 var(--text)}
+dl{margin:0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:9px 12px;font-size:15.5px}
+dt{color:var(--mute)}dd{margin:0}
+.lk{color:var(--stamp);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.lk:hover{text-decoration-thickness:2px}
+.eu p{margin:0 0 11px;font-size:15.5px}
+.eu dl{border-top:1px solid var(--line);padding-top:10px;gap:5px 12px}
+.eu dd{font-weight:600}
+.rank svg{display:block;width:100%;height:auto;overflow:visible}
+.rank text{font:500 12.5px var(--text);fill:var(--mute)}
+.rank text.k{fill:var(--ink);font-weight:600}
+.rank line.t{stroke:var(--line);stroke-width:2}
+.rank line.k{stroke:var(--meat);stroke-width:4}
+.rank p{margin:6px 0 0;font-size:13.5px;color:var(--mute)}
+details{font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0}
+details a{color:var(--stamp)}
+.err{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center}
+@media (max-width:1080px){.onback .de{min-height:2.9em}.app{grid-template-columns:minmax(0,1fr) 380px}.name{font-size:52px}
+  .ruler{--g:60px}.land{font-size:12px}.zs>*{padding-left:3px;letter-spacing:-.015em}.zs .nar{padding:0;font-size:11.5px;letter-spacing:-.03em}}
+@media (max-width:1080px) and (min-width:861px),(max-width:480px){.zs .xs{color:transparent;text-shadow:none}}
+@media (max-width:860px){
+  html,body{height:auto}
+  .app{display:block}
+  .stage{height:50vh;height:50svh;min-height:300px;position:sticky;top:env(safe-area-inset-top,0px);z-index:1}
+  .brand{top:12px;left:max(16px,env(safe-area-inset-left,0px))}.brand p{display:none}.brand h1{font-size:27px}
+  .picker{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;left:auto;bottom:auto;width:auto;flex-direction:row;align-items:center;gap:0;padding-left:max(16px,env(safe-area-inset-left,0px));background:var(--room);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  #sys{margin:0}#sys button{padding:7px 9px}#sys span{display:none}
+  .cuts{position:relative;min-width:0;width:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:6px;margin-left:4px;padding:9px max(16px,env(safe-area-inset-right,0px)) 9px 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px);mask-image:linear-gradient(90deg,transparent,#000 12px)}
+  .cuts::-webkit-scrollbar{display:none}
+  .cuts section,.cuts ul{display:contents}.cuts h2{display:none}
+  .cuts li{flex:none}
+  .cuts button{margin:0;background:var(--tray);border:1px solid var(--line);padding:6px 12px;white-space:nowrap}
+  .off{visibility:hidden}.lang{top:9px;right:max(12px,env(safe-area-inset-right,0px));flex-direction:column;align-items:flex-end;gap:6px}.lang select{font-size:13px;padding:5px 24px 5px 9px;background-position:right 9px center}.lang button{font-size:13px;padding:6px 10px}
+  .tag.org{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:10px}.tag.org span{transform:none;width:auto;max-width:none;font-size:13px}
+  .tools{right:max(12px,env(safe-area-inset-right,0px));bottom:10px}
+  .tools .seg button{padding:6px 10px;font-size:13px}
+  .tray{position:relative;z-index:2;border-left:0;min-height:calc(100vh - 54px);min-height:calc(100svh - 54px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:visible}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="stage" id="stage">
+    <canvas id="gl" tabindex="0" aria-label="Μοσχάρι σε 3D. Σύρε για να το γυρίσεις, κάνε κύλιση ή τσίμπημα για ζουμ, πάτησε έναν μυ για να δεις την κοπή του."></canvas>
+    <svg id="lead" aria-hidden="true"><line id="leadl" x1="0" y1="0" x2="0" y2="0"/></svg>
+    <div id="tags"></div>
+    <div class="brand"><h1>Steak’s Anatomy</h1><p>Διάλεξε κοπή ή πάτησε το ζώο. Σύρε για να το γυρίσεις.</p></div>
+    <div class="lang"><select id="lang" aria-label="Γλώσσα"><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="el" lang="el" selected>Ελληνικά</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option></select><button type="button" id="langhint" hidden></button></div>
+    <div class="tools">
+      <button type="button" class="chip" id="cover" aria-pressed="false" hidden>Λεπτοί επιφανειακοί μύες</button>
+      <div class="seg" role="group" aria-label="Προβολή" id="view">
+        <button type="button" data-v="cut" aria-pressed="true">Κοπή</button><button type="button" data-v="all" aria-pressed="false">Όλοι οι μύες</button><button type="button" data-v="organs" aria-pressed="false">Όργανα</button><button type="button" data-v="hide" aria-pressed="false">Το ζώο</button>
+      </div>
+    </div>
+  </main>
+  <div class="picker" id="picker">
+    <div class="seg" role="group" aria-label="Κόψε το μοσχάρι με τον αμερικανικό ή τον γερμανικό τρόπο" id="sys"><button type="button" data-s="us" aria-pressed="true">ΗΠΑ<span></span></button><button type="button" data-s="de" aria-pressed="false">Γερμανία<span></span></button></div>
+    <nav class="cuts" id="cuts" aria-label="Κοπές"></nav>
+  </div>
+  <aside class="tray" id="tray">
+    <header><h2 class="name" id="name" tabindex="-1"></h2><p class="de" id="de"></p></header>
+    <section class="steak" id="steak">
+      <div class="face"><canvas id="face" width="1040" height="780" aria-label="Τομή της μπριζόλας"></canvas><svg id="facel" viewBox="0 0 400 300" aria-hidden="true"></svg></div>
+      <div class="knife">
+        <label for="s"><span>Σύρε το μαχαίρι</span><output id="so" for="s"></output></label>
+        <div class="ruler" id="ruler"><input id="s" type="range" min="5" max="18.8" step="0.05" value="9.2"><div class="grab"><b id="knob"></b></div><div class="kn"><i id="kn"></i></div></div>
+        <p class="tell" id="here"></p>
+      </div>
+      <div class="row">
+        <div class="seg" role="group" aria-label="Κόκαλο" id="bone"><button type="button" data-b="0" aria-pressed="true">Χωρίς κόκαλο</button><button type="button" data-b="1" aria-pressed="false">Με κόκαλο</button></div>
+      </div>
+      <p class="tell" id="tell"></p>
+    </section>
+    <section id="partsec"><h3 class="h">Τι έχει αυτή η φέτα</h3><ul class="parts" id="parts"></ul></section>
+    <dl id="facts"></dl>
+    <section class="eu" id="eu"></section>
+    <section class="rank" id="rank"></section>
+    <details><summary>Πόσο ακριβές είναι;</summary>
+      <p>Το σώμα είναι ένα ανατομικό μοντέλο από τρισδιάστατες σαρώσεις αληθινών οστών και από δημοσιευμένα βάρη. Το κρανίο, η γνάθος, το μηριαίο, το βραχιόνιο και ο πήχης είναι σαρωμένα οστά βοοειδών. Η ωμοπλάτη, η λεκάνη και τα κάτω πόδια είναι από νεροβούβαλο και οι περισσότεροι σπόνδυλοι του λαιμού και του θώρακα από ελάφι, όλα προσαρμοσμένα στις αναλογίες μιας αγελάδας. Τα πλευρά και η ουρά σχεδιάστηκαν από έναν ανατομικό άτλαντα του 1898. Κάθε μυς τρέχει ανάμεσα στα πραγματικά σημεία πρόσφυσής του και μεγάλωσε μέχρι να φτάσει το βάρος του. Από τους 117 μυς, τα βάρη των 39 προέρχονται από δημοσιευμένες δοκιμές τεμαχισμού και τα υπόλοιπα είναι εκτιμήσεις.</p>
+      <p>Οι αμερικανικές κοπές των πλευρών αρχίζουν και τελειώνουν εκεί που ορίζει η προδιαγραφή του USDA, ανάμεσα στο 5ο και το 6ο πλευρό και ανάμεσα στο 12ο και το 13ο. Οι υπόλοιπες γραμμές κοπής ακολουθούν την ίδια προδιαγραφή, όσο το επιτρέπει ένα ζώο που στέκεται όρθιο. Τα περιγράμματα της μπριζόλας σχεδιάστηκαν με το μάτι από εκπαιδευτικές τομές του Texas A&amp;M σε τέσσερα σημεία της ράχης, με ομαλή μετάβαση ανάμεσά τους, και οι μύες της ράχης στο μοντέλο τα ακολουθούν.</p>
+      <p>Κανένας κτηνίατρος δεν έχει ελέγξει το μοντέλο. Δείχνει ένα πιθανό ζώο, όχι τη σάρωση ενός συγκεκριμένου. Λείπουν το λίπος και οι αδένες, και το λεπτό έντερο είναι πιο κοντό από το πραγματικό. Είναι για να μάθεις πού βρίσκεται το καθετί, όχι για χειρουργείο. Και τα ζώα και οι χασάπηδες διαφέρουν.</p>
+      <p>Τα όρια των χωρών στον χάρακα είναι αυτά των εγχειριδίων: οι κανόνες της DLG για τη Γερμανία, ο ορισμός του υπουργείου για την Αυστρία, ο κατάλογος του υπουργείου και σημειώσεις εκπαίδευσης κρεοπωλών για τη Γαλλία, ο οδηγός AHDB για τη Βρετανία και οι ελληνικοί οδηγοί κοπών για την Ελλάδα. Τα πραγματικά κρεοπωλεία τα μετακινούν κατά ένα δυο πλευρά, και τα ονόματα αλλάζουν από περιοχή σε περιοχή. Εδώ είναι τα συνηθισμένα, όχι όλα. Αν δεν είσαι σίγουρος, δείξε την εικόνα στον χασάπη σου.</p>
+      <p>Πηγές: <a href="https://meat.tamu.edu/meat-science/teaching/ansc-307-meats/">τομές μπριζόλας του Texas A&amp;M</a>, <a href="https://www.ams.usda.gov/sites/default/files/media/IMPS100SeriesDraft2020.pdf">προδιαγραφή κοπών του USDA</a>, <a href="https://meat.tamu.edu/?p=4435">κατάταξη τρυφερότητας (University of Nebraska, NCBA)</a>, <a href="https://www.fleisch-teilstuecke.at/de-at">ονόματα κοπών της AMA στα αυστριακά, γερμανικά, αγγλικά, ιταλικά και γαλλικά</a>, <a href="https://de.wikipedia.org/wiki/Roastbeef">όρια της DLG για τη Γερμανία</a>, <a href="https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/speisen/rostbraten.html">το Rostbraten στην Αυστρία</a>, <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-d6f82b4e-054e-4a1a-95a7-789a1e46213c/telechargement">γαλλικός κατάλογος κοπών</a>, <a href="https://projectblue.blob.core.windows.net/media/Default/Trade/MPG/Meat_Purchasing_Guide_2019.pdf">οδηγός AHDB για τη Βρετανία</a>, <a href="https://www.usa-beef.org/wp-content/uploads/2020/07/1063.GU%C3%8DA_beef-cuts_espa%C3%B1ol_09oct13.pdf">ονόματα της USMEF για την Ισπανία</a>, <a href="https://faghta-giagias.blogspot.com/2012/03/blog-post_15.html">ελληνικές κοπές και τα όριά τους</a>.</p>
+      <p>Σαρώσεις: Mammal Research Institute PAS (κρανίο), spogna (βραχιόνιο), ravi.dhoni.dsvrr (πήχης), RISD Nature Lab (οσφυϊκός σπόνδυλος), Visible Heart Laboratories (καρδιά), Piotr Osypiński (νεροβούβαλος), msorrel, ebauer4 και khiggins (σπόνδυλοι ελαφιού), όλα με άδεια <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a> και προσαρμοσμένα στο σχήμα. Μηριαίο οστό: Smithsonian, CC0. Αγγεία, εγκέφαλος και μερικά όργανα: Leo White για την Google, Apache 2.0. <a href="https://github.com/Max-Jesch/steaks-anatomy#cow-model">Σύνδεσμοι για όλα</a>.</p>
+    </details>
+  </aside>
+</div>
+<script src="../assets/three.min.js"></script>
+<script src="../assets/cow.js?v=ad326574"></script>
+<script>
+const L={"code":"el","home":"gr","lower":false,"unit":"kg","latin":true,"rows":["us","gr","de","at","fr","uk"],"start":"ribeye","g":66,"ui":{"err3d":"Η βιβλιοθήκη 3D δεν φορτώθηκε. Έλεγξε τη σύνδεση και φόρτωσε ξανά τη σελίδα.","errgl":"Σε αυτόν τον περιηγητή τα γραφικά 3D είναι κλειστά, οπότε το μοσχάρι δεν μπορεί να σχεδιαστεί.","nocut":"χωρίς δική του κοπή","rib":"Πλευρό {0}","lumbar":"Οσφυϊκός σπόνδυλος {0}","cm":"εκ.","off":"<b>Χωρίς το κόκαλο<\/b> δεν είναι πια μία μπριζόλα. Το πάνω κομμάτι είναι κόντρα, το κάτω φιλέτο.","disc":"<b>Ανάμεσα σε δύο σπονδύλους.<\/b> Οι ανοιχτόχρωμοι δακτύλιοι είναι ο δίσκος.","short":"Η πλαϊνή απόφυση είναι κοντή εδώ, γι’ αυτό το T είναι μικρό.","yours1":"<b>Μοιάζει με τη δική σου;<\/b> Μεγάλο καπάκι, ένας μικρός επιπλέον μυς κοντά στη σπονδυλική στήλη και πιο στρογγυλό μάτι δείχνουν την <b>πλευρά της σπάλας<\/b>, πλευρά 6 έως 8. Είναι η πιο λιπαρή άκρη, με τη μεγαλύτερη ποικιλία.","yours2":"<b>Μοιάζει με τη δική σου;<\/b> Καθαρό καπάκι, φαρδύ μάτι και κανένας επιπλέον μυς κοντά στη σπονδυλική στήλη δείχνουν τη <b>μέση<\/b>, γύρω στα πλευρά 8 έως 10.","yours3":"<b>Μοιάζει με τη δική σου;<\/b> Μακρύ μάτι με λεπτό μόνο καπάκι από πάνω δείχνει την <b>πλευρά της κόντρας<\/b>, πλευρά 11 και 12. Είναι πιο άπαχη και μοιάζει πολύ με κόντρα.","where":"Πού","job":"Τι κάνει","plate":"Στο πιάτο","cook":"Μαγείρεμα","also":"Λέγεται και {0}.","slice_us":"Αυτή η φέτα στις ΗΠΑ: {0}","in_us":"Στις ΗΠΑ: {0}","butcher":"Στον Έλληνα χασάπη: {0}","butcher_from":"Στον Έλληνα χασάπη: {0}, από το κομμάτι {1}","part":"Χωρίς δικό του όνομα, ανήκει στο κομμάτι {0}","noname":"Δεν βρέθηκε καθιερωμένο ελληνικό όνομα","europe":"Στην Ευρώπη","other":"Σε άλλες χώρες","here":"Αυτή η φέτα λέγεται {0}.","and":" και ","here_alt":"{0}, αν μείνουν το κόκαλο και το φιλέτο","tender":"Τρυφερότητα","unranked":"Αυτή η κοπή δεν ήταν στην κατάταξη τρυφερότητας των 40 μυών.","rank":"θέση {0} από 40","tied":"ισοβαθμία στη θέση {0} από 40","most":"Πιο τρυφερό","tough":"Πιο σκληρό","tick":"Κάθε γραμμή είναι ένας μυς του ζώου, ανάλογα με τη δύναμη που χρειάζεται για να κοπεί μετά από ψήσιμο χωρίς υγρά. Το αργό μαγείρεμα στην κατσαρόλα αλλάζει την εικόνα για τις σκληρές κοπές."},"in":{"us":"{0} στις ΗΠΑ","de":"{0} στη Γερμανία","at":"{0} στην Αυστρία","fr":"{0} στη Γαλλία","uk":"{0} στη Βρετανία","gr":"{0} στην Ελλάδα"},"lands":{"us":"ΗΠΑ","de":"Γερμανία","at":"Αυστρία","fr":"Γαλλία","it":"Ιταλία","es":"Ισπανία","gr":"Ελλάδα","uk":"Βρετανία"},"tok":{"bone":"με κόκαλο","sliced":"σε φέτες","some":"σε μερικές περιοχές"},"groups":["Πλευρά","Οσφύς","Σπάλα και λαιμός","Κοιλιά","Μπούτι","Κεφάλι, κότσι και ουρά"],"degroups":["Ράχη","Μπούτι","Σπάλα και λαιμός","Στήθος και κοιλιά","Κεφάλι, κότσι και ουρά"],"face":{"long":["Μάτι","Ένας μυς που τρέχει από τον λαιμό ως τη λεκάνη. Λεπτές ίνες και ήπια γεύση. Πιο πίσω γίνεται η κόντρα."],"spin":["Καπάκι","Πιο σκούρο, με χαλαρές ίνες και περισσότερο λίπος μέσα στον μυ. Τρίτο στα 40 σε τρυφερότητα. Πολλοί το θεωρούν την καλύτερη μπουκιά του ζώου."],"comp":["Complexus","Ένας μυς του λαιμού που βοηθά να σηκώνεται το κεφάλι. Φτάνει μόνο στα πρώτα rib eye, οπότε αν τον βλέπεις, το δικό σου βγήκε από την πλευρά της σπάλας."],"mult":["Multifidus","Μια λεπτή λωρίδα δίπλα στη σπονδυλική στήλη. Πολλές κοντές ίνες που κρατούν τον έναν σπόνδυλο ευθυγραμμισμένο με τον επόμενο."],"ilio":["Πλαϊνός μυς","Ένα μικρό οβάλ στην εξωτερική άκρη. Δένει το ένα πλευρό με το άλλο. Οι χασάπηδες συχνά το αφαιρούν."],"psoas":["Φιλέτο","Βρίσκεται κάτω από τη σπονδυλική στήλη και σχεδόν δεν δουλεύει. Προς τη λεκάνη γίνεται πιο χοντρό."],"glut":["Κιλότο","Εδώ ο μυς της λεκάνης αρχίζει να καλύπτει την κόντρα. Οι επόμενες φέτες είναι κιλότο."]},"organs":{"lungs":["Πνεύμονες","Στην Αυστρία το μοσχαρίσιο πλεμόνι μαγειρεύεται ως Beuschel. Στις ΗΠΑ απαγορεύεται να πουληθεί ως τρόφιμο."],"heart":["Καρδιά","Ένας μυς που δεν ξεκουράζεται ποτέ. Σφιχτή, άπαχη, πουλιέται ολόκληρη ή σε φέτες."],"windpipe":["Τραχεία","Σκληροί δακτύλιοι χόνδρου την κρατούν ανοιχτή."],"gullet":["Οισοφάγος","Κατεβάζει την τροφή και την ανεβάζει πάλι για μηρυκασμό."],"tongue":["Γλώσσα","Τυλίγεται γύρω από το χορτάρι και το τραβά μέσα. Συνήθως βράζεται ολόκληρη, ξεφλουδίζεται και κόβεται σε φέτες."],"diaphragm":["Διάφραγμα","Ο μυς της αναπνοής. Η άκρη του είναι το outside skirt και οι στύλοι του το hanger steak."],"rumen":["Μεγάλη κοιλία","Το πρώτο και μεγαλύτερο από τα τέσσερα στομάχια. Γεμίζει σχεδόν όλη την αριστερή πλευρά και ζυμώνει το χορτάρι. Πουλιέται ως πατσάς."],"reticulum":["Κεκρύφαλος","Το δεύτερο στομάχι, με τοίχωμα σαν κηρήθρα. Κι αυτό ανήκει στον πατσά."],"omasum":["Εχίνος","Το τρίτο στομάχι, γεμάτο λεπτά φύλλα σαν βιβλίο. Γίνεται κι αυτό πατσάς."],"abomasum":["Ήνυστρο","Το κανονικό στομάχι, με οξύ όπως το δικό μας. Στη Φλωρεντία το τρώνε ως lampredotto."],"smallint":["Λεπτό έντερο","Περίπου 40 μέτρα σε ένα αληθινό ζώο, εδώ πιο κοντό. Καθαρισμένο γίνεται περίβλημα για λουκάνικα."],"largeint":["Παχύ έντερο","Τυλιγμένο σαν επίπεδος δίσκος. Παίρνει πίσω το νερό από την τροφή."],"liver":["Συκώτι","Η μεγάλη κοιλία το σπρώχνει στη δεξιά πλευρά. Πουλιέται σε φέτες."],"gall":["Χοληδόχος κύστη","Αποθηκεύει τη χολή του συκωτιού."],"spleen":["Σπλήνα","Μια επίπεδη λωρίδα πάνω στη μεγάλη κοιλία. Στο Παλέρμο μπαίνει σε σάντουιτς."],"kidneys":["Νεφρά","Αποτελούνται από περίπου 20 λοβούς, αντίθετα με τα λεία νεφρά του χοίρου και του προβάτου."],"bladder":["Ουροδόχος κύστη","Μαζεύει τα ούρα και από τα δύο νεφρά."],"womb":["Μήτρα","Δύο κέρατα που ενώνονται μπροστά από τον γεννητικό σωλήνα."],"brain":["Εγκέφαλος και νωτιαίος μυελός","Στα μεγαλύτερα σε ηλικία ζώα δεν επιτρέπεται ως τρόφιμο, εξαιτίας της ΣΕΒ."],"arteries":["Αρτηρίες","Παίρνουν το αίμα από την καρδιά."],"veins":["Φλέβες","Φέρνουν το αίμα πίσω."],"udder":["Μαστός","Τέσσερις χωριστοί αδένες, ένας για κάθε θηλή."]},"cuts":{"ribeye":["Στο πάνω μέρος της ράχης, δίπλα στη σπονδυλική στήλη, από το 6ο ως το 12ο πλευρό.","Αυτοί οι μύες κρατούν σταθερή τη σπονδυλική στήλη και ισιώνουν τη ράχη. Δεν κινούν κανένα πόδι, οπότε κουράζονται λίγο.","Πολλοί μύες σε μία φέτα, με μια σφήνα λίπους ανάμεσα στο μάτι και το καπάκι. Καμία άλλη μπριζόλα δεν έχει αυτόν τον συνδυασμό.","Πολύ ζεστό τηγάνι ή σχάρα, medium rare ή λίγο παραπάνω. Η επιπλέον θερμότητα μαλακώνει το χοντρό λίπος."],"back-ribs":["Το πάνω μέρος των πλευρών 6 έως 12. Είναι αυτό που μένει όταν το rib eye κοπεί από το κόκαλο.","Λεπτά φύλλα μυών ανάμεσα στα πλευρά κινούν τον θώρακα σε κάθε ανάσα.","Κυρίως κόκαλο, με λωρίδες νόστιμου κρέατος στα κενά.","Αργά και σε χαμηλή φωτιά, στον καπνιστή ή στον φούρνο."],"strip":["Αμέσως πίσω από το rib eye, από το τελευταίο πλευρό ως τη λεκάνη. Είναι ο ίδιος μακρύς μυς με το μάτι του rib eye.","Κρατά σταθερή τη μέση. Στο περπάτημα λυγίζει ελάχιστα.","Ένας μόνο μυς με μια λωρίδα λίπους στην άκρη. Εδώ το καπάκι έχει τελειώσει, γι’ αυτό δεν υπάρχει σφήνα λίπους.","Δυνατά και γρήγορα. Στήσ’ τη πρώτα στην πλευρά του λίπους για να λιώσει."],"t-bone":["Το μπροστινό μέρος της μέσης, κομμένο μέσα από έναν οσφυϊκό σπόνδυλο.","Το κόκαλο είναι μισός σπόνδυλος. Πάνω από την πλαϊνή απόφυση είναι η κόντρα και από κάτω το φιλέτο.","Κόντρα στη μία πλευρά του T, ένα μικρό στρογγυλό φιλέτο στην άλλη. Οι κανόνες των ΗΠΑ ζητούν τουλάχιστον 13 χιλιοστά φιλέτο.","Δυνατά και γρήγορα. Κράτα την πλευρά του φιλέτου μακριά από το πιο καυτό σημείο, γιατί ψήνεται νωρίτερα."],"porterhouse":["Το πίσω μέρος της μέσης, λίγο πριν από τη λεκάνη, εκεί που το φιλέτο είναι χοντρό.","Το ίδιο κόκαλο και οι ίδιοι δύο μύες με το T-bone, λίγους σπονδύλους πιο πίσω.","Ένα T-bone με μεγάλο φιλέτο. Οι κανόνες των ΗΠΑ ζητούν τουλάχιστον 32 χιλιοστά.","Δυνατό σοτάρισμα και μετά ήπιο ψήσιμο μέχρι τέλους. Συνήθως φτάνει για δύο."],"tenderloin":["Στο εσωτερικό του σώματος, κάτω από τη σπονδυλική στήλη στη μέση. Από έξω δεν φαίνεται.","Φέρνει το πίσω πόδι μπροστά, κάτι που στο περπάτημα θέλει λίγη δύναμη. Είναι ο πιο τρυφερός από τους 40 μυς που δοκιμάστηκαν.","Πολύ λεπτές ίνες, σχεδόν καθόλου λίπος, κανένα σκληρό νεύρο.","Γρήγορο σοτάρισμα και σταμάτα στο rare ή στο medium rare. Έχει λίγο λίπος για να το προστατέψει."],"sirloin":["Πάνω στη λεκάνη, αμέσως πίσω από την κόντρα.","Ο κύριος μυς της λεκάνης. Σπρώχνει το πόδι προς τα πίσω σε κάθε βήμα.","Άπαχο, με καθαρές ίνες. Πιο σφιχτό από την κόντρα.","Δυνατά και γρήγορα, και μετά λεπτές φέτες κόντρα στις ίνες."],"picanha":["Το καπάκι πάνω από το κιλότο, μπροστά από την ουρά.","Η πάνω άκρη του μεγάλου εξωτερικού μυός του μηρού. Αυτή η άκρη δουλεύει λιγότερο από το υπόλοιπο.","Ένα τρίγωνο με παχύ, ομοιόμορφο στρώμα λίπους στη μία πλευρά.","Ψήσε τη σε μπριζόλες από την πλευρά του λίπους ή σιγοβράσε τη ολόκληρη για αυστριακό Tafelspitz."],"tri-tip":["Μπροστά από τον μηρό, από το κόκαλο της λεκάνης προς το γόνατο.","Τεντώνει το φύλλο ιστού γύρω από τον μηρό και βοηθά να σηκώνεται το πόδι.","Ένα μικρό τρίγωνο. Στα μισά οι ίνες αλλάζουν κατεύθυνση.","Ολόκληρο στον φούρνο ή πρώτα αργό ψήσιμο και στο τέλος δυνατή φωτιά. Γύρισε το μαχαίρι εκεί που γυρίζουν οι ίνες."],"chuck-eye":["Ακριβώς μπροστά από το rib eye, κάτω από την ωμοπλάτη, πλευρά 1 έως 5.","Οι ίδιοι μύες της ράχης με το rib eye. Εδώ βοηθούν και στο να κρατιέται ο λαιμός.","Κοντά στο rib eye, με μικρότερο μάτι και περισσότερους ιστούς ανάμεσα. Η φέτα δίπλα στο 6ο πλευρό είναι σχεδόν ίδια.","Οι πρώτες φέτες όπως το rib eye. Το υπόλοιπο γίνεται ωραίο στην κατσαρόλα."],"flat-iron":["Επίπεδο πάνω στην εξωτερική πλευρά της ωμοπλάτης.","Σταθεροποιεί την άρθρωση του ώμου. Είναι ο δεύτερος πιο τρυφερός μυς της κατάταξης, παρότι βρίσκεται στη σπάλα.","Πολύ ενδομυϊκό λίπος. Στη μέση περνά ένα φύλλο από νεύρο που πρέπει να αφαιρεθεί.","Δυνατά και γρήγορα, αφού βγει το νεύρο."],"denver":["Βαθιά, ανάμεσα στην ωμοπλάτη και τα πλευρά.","Μια αιώρα που κρατά τον θώρακα κρεμασμένο ανάμεσα στα μπροστινά πόδια. Τα βοοειδή δεν έχουν κλείδα.","Πλούσιο ενδομυϊκό λίπος και μακριές, χοντρές ίνες.","Δυνατά και γρήγορα. Κόψε κάθετα στις μακριές ίνες."],"teres-major":["Κατά μήκος της πίσω άκρης της ωμοπλάτης.","Ένας μικρός βοηθός που λυγίζει την άρθρωση του ώμου.","Μοιάζει με μικροσκοπικό φιλέτο, χοντρό περίπου όσο ένα λουκάνικο.","Σοτάρισέ το ολόκληρο και κόψε το σε μενταγιόν."],"mock-tender":["Μπροστά από τη ράχη της ωμοπλάτης.","Ισιώνει τον ώμο και δουλεύει σε κάθε βήμα.","Έχει σχήμα φιλέτου, αλλά είναι πολύ πιο σκληρό.","Σιγομαγείρεψέ το ή κόψε το για κοκκινιστό."],"clod":["Η χοντρή σφήνα πάνω από τον μπροστινό αγκώνα.","Ισιώνει τον αγκώνα και κρατά το μπροστινό μέρος του ζώου όσο στέκεται.","Άπαχο και σκούρο, με αρκετά νεύρα.","Ψητό κατσαρόλας, κοκκινιστό ή κιμάς."],"neck":["Από τους ώμους ως το κεφάλι.","Ανεβοκατεβάζει όλη μέρα ένα πολύ βαρύ κεφάλι όσο το ζώο βόσκει.","Σκούρο, με χοντρές ίνες, γεμάτο συνδετικό ιστό.","Πολλή ώρα στην κατσαρόλα ή κιμάς. Ο συνδετικός ιστός γίνεται ζελατίνα."],"brisket":["Το στήθος, ανάμεσα και πίσω από τα μπροστινά πόδια.","Σηκώνει μεγάλο μέρος του μπροστινού βάρους, γιατί δεν υπάρχει κλείδα να δένει το πόδι με το σώμα.","Δύο μύες: το άπαχο flat και το λιπαρό point, με ένα στρώμα λίπους ανάμεσα.","Πολλές ώρες σε χαμηλή θερμοκρασία."],"short-ribs":["Στο κάτω μέρος του θώρακα, κάτω από το rib eye. Βγαίνουν από τα πλευρά 6 έως 10.","Κρατά τον θώρακα δεμένο με τον ώμο και βοηθά στην αναπνοή.","Χοντρό κρέας με πλούσιο λίπος πάνω σε πλατιά κόκαλα.","Κατσαρόλα ή κάπνισμα. Κομμένα πολύ λεπτά, γίνονται καλά και στη σχάρα."],"outside-skirt":["Μέσα στον θώρακα, στην άκρη του διαφράγματος.","Είναι ο μυς της αναπνοής, οπότε δεν ξεκουράζεται ποτέ. Γι’ αυτό έχει τόσο έντονη γεύση.","Μια μακριά, λεπτή λωρίδα με ανοιχτές, χοντρές ίνες.","Πολύ δυνατά, πολύ λίγο. Κόψε κόντρα στις ίνες."],"inside-skirt":["Το πιο εσωτερικό στρώμα του κοιλιακού τοιχώματος.","Συγκρατεί τα σπλάχνα και βοηθά στην εκπνοή.","Πιο φαρδύ και λίγο πιο σκληρό από το outside skirt. Συχνά πουλιέται για fajitas.","Μαρινάρισέ το και ψήσε το στη σχάρα δυνατά και σύντομα."],"hanger":["Κρέμεται από τα τελευταία πλευρά και τους πρώτους οσφυϊκούς σπονδύλους, στη μέση του σώματος. Κάθε ζώο έχει μόνο ένα.","Η ρίζα του διαφράγματος.","Δύο λοβοί με ένα σκληρό νεύρο ανάμεσα. Σκούρες, χαλαρές ίνες.","Βγάλε το νεύρο της μέσης και ψήσε το δυνατά ως το medium rare."],"flank":["Το κάτω μέρος της κοιλιάς.","Οι κοιλιακοί του ζώου. Κρατούν το βάρος των σπλάχνων.","Επίπεδο και άπαχο, με μακριές ίνες που πάνε όλες προς την ίδια κατεύθυνση.","Δυνατά και γρήγορα, και μετά λεπτές φέτες κάθετα στις ίνες."],"bavette":["Το πλάι της κοιλιάς, μπροστά από τη λεκάνη.","Άλλο ένα στρώμα του κοιλιακού τοιχώματος. Στρίβει και λυγίζει τον κορμό.","Χαλαρές, ανοιχτές ίνες που ρουφούν τη μαρινάδα.","Δυνατά και γρήγορα, κομμένο κόντρα στις ίνες."],"top-round":["Το εσωτερικό του μηρού.","Σπρώχνει το ζώο μπροστά και φέρνει τα πόδια κοντά.","Μεγάλο, άπαχο, με ομοιόμορφες ίνες.","Ψήσε το ροζ και κόψε το λεπτό. Κλασικό για σνίτσελ, ρολάκια και ροσμπίφ."],"bottom-round":["Το εξωτερικό του μηρού.","Ένας από τους μεγαλύτερους μυς κίνησης. Δουλεύει σε κάθε βήμα.","Άπαχο, με χοντρές ίνες και ένα στρώμα λίπους απ’ έξω.","Κατσαρόλα. Στη Γερμανία είναι το συνηθισμένο κομμάτι για Sauerbraten."],"eye-round":["Η πίσω άκρη του μηρού, κάτω από την ουρά.","Λυγίζει το γόνατο και σπρώχνει το πόδι προς τα πίσω.","Ένας στρογγυλός, πολύ άπαχος κύλινδρος. Ωμός μπερδεύεται εύκολα με φιλέτο.","Ήπιο ψήσιμο και πολύ λεπτές φέτες, ή καρπάτσιο."],"knuckle":["Το μπροστινό μέρος του μηρού, πάνω από το γόνατο.","Ισιώνει το γόνατο και κρατά το ζώο όρθιο.","Μια άπαχη μπάλα από πολλούς μυς γύρω από το μηριαίο οστό.","Ψητό, σνίτσελ ή λωρίδες για φοντί."],"shank":["Τα κάτω πόδια, μπροστά πάνω από τον καρπό και πίσω πάνω από τον αστράγαλο.","Κινεί τα άκρα με μακριούς τένοντες. Κανένας μυς δεν δουλεύει πιο σκληρά.","Μικροί σκούροι μύες μέσα σε σκληρές θήκες, γύρω από ένα κόκαλο με μεδούλι.","Ώρες στην κατσαρόλα. Από εδώ βγαίνει το οσομπούκο και ο δυνατός ζωμός."],"cheek":["Ο μυς της μάσησης σε κάθε πλευρά του κεφαλιού.","Μασά πολλές ώρες τη μέρα, πρώτα χορτάρι και μετά το μηρυκασμένο.","Ένα σφιχτό, σκούρο κομμάτι με συνδετικό ιστό μέσα του.","Σιγομαγείρεψέ το μέχρι να το κόβει το κουτάλι."],"oxtail":["Η ουρά, κομμένη ανάμεσα στους μικρούς σπονδύλους της.","Διώχνει μύγες όλη μέρα.","Ένας δακτύλιος κρέατος γύρω από στρογγυλό κόκαλο, γεμάτος ζελατίνα.","Σιγομαγείρεψέ τη ή κάνε τη σούπα."]},"eu":{"ribeye":"Τα όρια μετακινούνται. Στην Ελλάδα οι μπριζόλες βγαίνουν από τα πλευρά 6 ως 11 και από το 12ο αρχίζει η κόντρα. Στη Γερμανία μόνο τα πλευρά 9 ως 11 είναι Hochrippe.","back-ribs":"Στη Γερμανία δεν έχουν καθιερωμένο όνομα. Εκεί το κόκαλο μένει συνήθως πάνω στο κρέας και η μπριζόλα πουλιέται ως Côte de Bœuf ή Tomahawk.","strip":"Προσοχή στα ονόματα. Το γερμανικό Rumpsteak είναι συνήθως αυτή η κοπή, αλλά το βρετανικό rump steak βγαίνει από τη λεκάνη. Και το βρετανικό sirloin είναι αυτή η κοπή, όχι το αμερικανικό sirloin.","t-bone":"Κόντρα και φιλέτο μαζί με το κόκαλο. Όταν το φιλέτο μένει πάνω στην κόντρα, ο Έλληνας χασάπης το πουλά κι αυτός ως T-bone.","porterhouse":"Βγαίνει από το ίδιο κομμάτι με το T-bone, αλλά από την άκρη κοντά στη λεκάνη, όπου το φιλέτο είναι μεγαλύτερο.","tenderloin":"Παντού ο ίδιος μυς. Προσοχή στη γερμανική λέξη Lende: ανάλογα με την περιοχή σημαίνει το φιλέτο ή την κόντρα.","sirloin":"Η μεγαλύτερη παγίδα. Στη Βρετανία αυτή η κοπή λέγεται rump, και sirloin λένε την κόντρα. Το γαλλικό rumsteck είναι κι αυτό εδώ, αλλά το γερμανικό Rumpsteak συνήθως όχι.","picanha":"Σχεδόν το ίδιο κομμάτι, με αντίθετη μεταχείριση. Στη Βραζιλία ψήνεται με όλο του το λίπος. Στην Αυστρία το περισσότερο λίπος αφαιρείται και το κομμάτι βράζει ολόκληρο ως Tafelspitz.","tri-tip":"Ο ίδιος μυς. Το γερμανικό όνομα σημαίνει κομμάτι του δημάρχου, γιατί κάποτε το κρατούσαν για τους σημαντικούς του χωριού.","chuck-eye":"Στην Ελλάδα οι σπαλομπριζόλες είναι τα πρώτα 4 με 5 πλευρά, σχεδόν όπως εδώ. Η γερμανική Fehlrippe φτάνει ως το 8ο πλευρό.","flat-iron":"Ο ίδιος μυς. Στην Ευρώπη μαγειρεύεται συνήθως αργά μαζί με το νεύρο, που μαλακώνει. Χωρίς το νεύρο πουλιέται ως Flat Iron.","denver":"Μια νεότερη αμερικανική κοπή. Όπου πουλιέται στην Ευρώπη, κρατά συνήθως το αμερικανικό της όνομα.","teres-major":"Συνήθως μένει μέσα στη σπάλα. Όσοι το βγάζουν χωριστά, το πουλούν με το ανατομικό του όνομα.","mock-tender":"Ο ίδιος μυς και η ίδια προειδοποίηση. Το γερμανικό όνομα σημαίνει ψεύτικο φιλέτο.","clod":"Η ίδια χοντρή σφήνα. Είναι το μεγαλύτερο κομμάτι της σπάλας.","neck":"Στην Ευρώπη είναι ξεχωριστή κοπή. Οι Αμερικανοί χασάπηδες τον μετρούν μαζί με το chuck.","brisket":"Η Γερμανία χωρίζει το στήθος σε τρία κομμάτια: Brustspitze, Brustkern και Nachbrust. Για τον καπνιστή ζήτησε ένα ολόκληρο κομμάτι, με το flat και το point.","short-ribs":"Τα ίδια πλευρά. Στην Ελλάδα και στη Γερμανία πάνε κυρίως για βραστό. Τα χοντρά κομμάτια για τον καπνιστή λέγονται συχνά Short Ribs.","outside-skirt":"Στη Γερμανία μετρά για εντόσθιο, οπότε ζήτησέ το, μην το ψάχνεις ανάμεσα στις μπριζόλες.","inside-skirt":"Σπάνια έχει δικό του όνομα. Είναι ένα από τα στρώματα της λάπας.","hanger":"Το ίδιο μοναδικό κομμάτι. Στη Γερμανία μετρά για εντόσθιο, στη Γαλλία είναι κλασική μπριζόλα.","flank":"Κρύβεται μέσα στη λάπα, που συνήθως γίνεται κιμάς ή ρολό. Η μπριζόλα πουλιέται με το αμερικανικό της όνομα.","bavette":"Η λέξη χρησιμοποιείται χαλαρά. Στη Γαλλία bavette d’aloyau είναι αυτή η κοπή και bavette de flanchet το flank steak.","top-round":"Το ίδιο κομμάτι με διαφορετικό όνομα σε κάθε χώρα.","bottom-round":"Στη Γερμανία πουλιέται συχνά με το νουά ακόμα πάνω του.","eye-round":"Παντού ο ίδιος μυς. Μην τον μπερδεύεις με το νουά της σπάλας.","knuckle":"Η ίδια ομάδα μυών. Το βρετανικό όνομα είναι παγίδα: το thick flank δεν έχει καμία σχέση με το flank steak.","shank":"Τα ίδια πόδια. Κομμένο σε ροδέλες με το κόκαλο λέγεται οσομπούκο.","cheek":"Παντού ο ίδιος μυς.","oxtail":"Παντού η ίδια κοπή."},"decuts":{"de-fehlrippe":{"w":"Το μπροστινό μέρος της ράχης, από τον λαιμό ως το 8ο πλευρό.","l":"Πολλοί μύες με λίπος ανάμεσα. Προς το 8ο πλευρό μοιάζει με rib eye, γιατί είναι rib eye.","c":"Το μπροστινό μέρος στην κατσαρόλα. Οι φέτες από την πίσω άκρη ψήνονται σαν entrecôte.","x":"Ο Αμερικανός χασάπης κόβει μετά το 5ο πλευρό. Τα πλευρά 6 ως 8 είναι εκεί ribeye και στη Γερμανία Fehlrippe."},"de-hochrippe":{"w":"Η μέση της ράχης, πλευρά 9 ως 11. Πολλοί χασάπηδες ξεκινούν ένα δυο πλευρά πιο μπροστά.","c":"Σε μπριζόλες entrecôte από πολύ ζεστό τηγάνι ή ολόκληρη στον φούρνο.","x":"Το ίδιο κρέας με το ribeye, αλλά η αμερικανική κοπή είναι μεγαλύτερη. Πάει από το 6ο ως το 12ο πλευρό."},"de-roastbeef":{"w":"Από το 12ο πλευρό ως τη λεκάνη.","l":"Ένας μακρύς μυς με μια λωρίδα λίπους στην άκρη. Οι πρώτες φέτες έχουν ακόμα την άκρη από το καπάκι του rib eye.","c":"Ολόκληρο, ψημένο ροζ και κομμένο λεπτό, ή σε μπριζόλες από πολύ ζεστό τηγάνι.","x":"Στα γερμανικά η λέξη σημαίνει το ωμό κομμάτι, όχι το έτοιμο ψητό. Αντιστοιχεί στην ελληνική κόντρα. Γύρισε στο «Με κόκαλο» και έρχεται μαζί και το φιλέτο: αυτή η φέτα είναι T-bone."},"de-huefte":{"c":"Σε μπριζόλες, δυνατά και γρήγορα, ή ολόκληρο ως άπαχο ψητό.","x":"Ο ίδιος μυς με το αμερικανικό top sirloin και το βρετανικό rump. Στην Ελλάδα είναι το κιλότο."},"de-tafelspitz":{"c":"Σιγοβράσε το ολόκληρο σε ζωμό και σέρβιρέ το με χρένο. Με το λίπος του ψήνεται στη σχάρα σαν πικάνια."},"de-buergermeister":{"c":"Στην κατσαρόλα, ή ψήσε το ροζ και γύρισε το μαχαίρι εκεί που γυρίζουν οι ίνες."},"de-oberschale":{"c":"Κλασικό για ρολάκια (Rouladen) και σνίτσελ. Γίνεται και άπαχο ψητό."},"de-unterschale":{"w":"Το εξωτερικό του μηρού και η πίσω άκρη του.","c":"Sauerbraten και ψητό κατσαρόλας. Θέλει χρόνο και υγρό.","x":"Συχνά πουλιέται με το νουά (Schwanzrolle) ακόμα πάνω του. Οι Αμερικανοί χασάπηδες συνήθως χωρίζουν τους δύο μυς."},"de-schwanzrolle":{"c":"Στην κατσαρόλα, ή ήπιο ψήσιμο και πολύ λεπτές φέτες."},"de-kugel":{"c":"Ψητά, σνίτσελ, φοντί και τηγανιά."},"de-schaufel":{"c":"Σιγομαγείρεψέ το ολόκληρο μέχρι να μαλακώσει το νεύρο. Κομμένο κατά μήκος του νεύρου δίνει δύο flat iron."},"de-bug":{"c":"Sauerbraten, ψητό κατσαρόλας και γκούλας."},"de-kamm":{"c":"Γκούλας, αργά μαγειρευτά και σούπα."},"de-brust":{"c":"Βράσε το για σούπα και σέρβιρέ το με σάλτσα χρένου, ή κάπνισέ το με τον αμερικανικό τρόπο."},"de-querrippe":{"c":"Σούπες και μαγειρευτά. Τα χοντρά κομμάτια γίνονται όπως τα short ribs."},"de-duennung":{"w":"Όλο το κοιλιακό τοίχωμα, από τα πλευρά ως το πίσω πόδι.","j":"Συγκρατεί τα σπλάχνα, λυγίζει τον κορμό και βοηθά στην εκπνοή.","l":"Πολλοί λεπτοί, επίπεδοι μύες σε στρώσεις, ο καθένας με μακριές ίνες.","c":"Παραδοσιακά σούπα, ρολό και κιμάς. Αν χωριστούν, οι μύες δίνουν καλές μπριζόλες.","x":"Μία γερμανική κοπή, τρεις αμερικανικές: flank, bavette και inside skirt. Στην Ελλάδα είναι η λάπα."},"de-saumfleisch":{"c":"Πολύ δυνατά και πολύ λίγο. Στο Μόναχο το βράζουν για λίγο και το σερβίρουν με χρένο."},"de-hesse":{"c":"Ώρες στην κατσαρόλα, για γκούλας ή δυνατό ζωμό."},"de-schwanz":{"c":"Η κλασική σούπα από ουρά ή αργό μαγείρεμα στην κατσαρόλα."}}},LANGS={"en":"View in English","de":"Auf Deutsch ansehen","el":"Δες το στα ελληνικά","es":"Ver en español","fr":"Voir en français","it":"Vedi in italiano"};
+// lb of force to shear a cooked core. NCBA / Univ. of Nebraska ranking of 40 beef muscles.
+// Kept in the published order: the source lists rectus abdominis 19th although its force is a little lower than ranks 17 and 18.
+const SHEAR=[['Psoas major',6.75],['Infraspinatus',7.05],['Spinalis dorsi',7.12],['Serratus ventralis',7.81],['Multifidus dorsi',8.03],['Subscapularis',8.27],['Teres major',8.46],['Rectus femoris',8.74],['Tensor fasciae latae',8.74],['Biceps brachii',8.76],['Complexus',8.79],['Longissimus lumborum',8.95],['Obliquus internus abdominis',8.96],['Gracilis',9.15],['Longissimus thoracis',9.25],['Vastus medialis',9.43],['Triceps brachii',9.65],['Gastrocnemius',9.66],['Rectus abdominis',9.59],['Quadriceps femoris',9.87],['Semimembranosus',9.93],['Adductor',10.07],['Biceps femoris',10.30],['Obliquus externus abdominis',10.35],['Supraspinatus',10.38],['Semitendinosus',10.42],['Latissimus dorsi',10.42],['Splenius',10.44],['Superficial pectoral',10.70],['Deep pectoral',10.86],['Gluteus medius',10.87],['Vastus lateralis',10.87],['Brachialis',11.13],['Trapezius',11.13],['Deltoideus',11.17],['Rhomboideus',11.29],['Longissimus (chuck end)',11.34],['Extensor carpi radialis',11.68],['Cutaneus omo-brachialis',12.79],['Brachiocephalicus',14.69]];
+const GROUPS=['Rib','Loin','Shoulder and neck','Belly','Hind leg','Head, shank and tail'];
+const B='long_rib spin_rib comp_rib mult_rib ilio_rib'.split(' ');
+const CUTS=[
+{id:'ribeye',n:'Ribeye',g:0,p:B,s:9.2,sh:['Spinalis dorsi','Multifidus dorsi','Complexus','Longissimus thoracis'],v:[38,24,1.55,.16,.36],
+ w:'Along the top of the back, beside the spine, from rib 6 to rib 12.',
+ j:'These muscles hold the spine steady and straighten the back. They push no leg, so they do little hard work.',
+ l:'Several muscles in one slice, with a wedge of fat between the eye and the cap. No other steak has this mix.',
+ c:'Hot pan or grill, to medium-rare or a little past it. The extra heat softens the thick fat seam.'},
+{id:'back-ribs',n:'Back ribs',g:0,p:['backribs'],sh:[],v:[20,8,1.5,.13,.26],
+ w:'The upper part of ribs 6 to 12. This is what stays behind when the ribeye is cut off the bone.',
+ j:'Thin sheets of muscle between the ribs move the chest with every breath.',
+ l:'Mostly bone, with strips of rich meat in the gaps.',c:'Low and slow on the smoker or in the oven.'},
+{id:'strip',n:'Strip steak',g:1,p:['long_loin','mult_loin','ilio_loin'],s:13,rg:[12.5,19.2],sh:['Longissimus lumborum'],v:[140,28,1.55,-.2,.38],
+ w:'Straight behind the ribeye, from the last rib to the hip. It is the same long muscle as the ribeye’s eye.',
+ j:'Stiffens the lower back. Walking bends it very little.',
+ l:'One single muscle with a strip of fat along the edge. The cap has ended by this point, so there is no fat wedge.',
+ c:'Hot and fast. Stand it on the fat edge first to render it.'},
+{id:'t-bone',n:'T-bone',g:1,p:['long_loin','mult_loin','psoas','ilio_loin'],s:14.1,rg:[13.4,15.25],sh:['Psoas major','Longissimus lumborum'],v:[140,16,1.4,-.12,.36],
+ w:'The front of the lower back, sliced through a lumbar vertebra.',
+ j:'The bone is half a vertebra. Strip sits above its side wing and filet below it.',
+ l:'Strip on one side of the T, a small round of filet on the other. US rules ask for at least 13 mm of filet.',
+ c:'Hot and fast. Keep the filet side away from the hottest spot because it cooks sooner.'},
+{id:'porterhouse',n:'Porterhouse',g:1,p:['long_loin','mult_loin','psoas','glut'],s:17,rg:[15.25,18.9],sh:['Psoas major','Longissimus lumborum'],v:[140,16,1.4,-.27,.36],
+ w:'The rear of the lower back, just before the hip, where the filet is thick.',
+ j:'Same bone and same two muscles as the T-bone, a few vertebrae further back.',
+ l:'A T-bone with a large filet side. US rules ask for at least 32 mm.',
+ c:'Sear, then finish gently. It is usually thick enough for two people.'},
+{id:'tenderloin',n:'Tenderloin',g:1,p:['psoas'],s:18,sh:['Psoas major'],v:[150,-6,1.45,-.36,.3],
+ w:'Inside the body, under the lower spine. It is hidden from the outside.',
+ j:'Swings the hind leg forward, which takes little effort at a walk. It ranks as the most tender of the 40 muscles tested.',
+ l:'Very fine grain, almost no fat, no chewy seams.',c:'Quick sear, stop at rare or medium-rare. It has little fat to protect it.'},
+{id:'sirloin',n:'Top sirloin',g:1,p:['sirloin'],sh:['Gluteus medius'],v:[145,30,1.45,-.5,.36],
+ w:'On top of the hip, right behind the strip.',j:'The main hip muscle. It drives the leg backwards at every step.',
+ l:'Lean with a clear grain. Firmer than strip.',c:'Hot and fast, then slice thin across the grain.'},
+{id:'picanha',n:'Picanha',g:1,p:['picanha'],sh:['Biceps femoris'],v:[160,32,1.45,-.7,.34],
+ w:'The cap over the rump, in front of the tail.',j:'The upper end of the big outer thigh muscle. This end works less than the rest.',
+ l:'A triangle with a thick, even layer of fat on one side.',c:'Grill it on the fat side as steaks, or simmer it whole for Austrian Tafelspitz.'},
+{id:'tri-tip',n:'Tri-tip',g:1,p:['tritip'],sh:['Tensor fasciae latae'],v:[62,10,1.4,-.42,.2],
+ w:'In front of the thigh, from the hip bone down towards the knee.',j:'Tightens the sheet of tissue around the thigh and helps lift the leg.',
+ l:'A small triangle. The grain changes direction halfway across.',c:'Roast or reverse sear whole. Turn the knife where the grain turns.'},
+{id:'chuck-eye',n:'Chuck eye',g:2,p:['long_chuck','spin_chuck','comp_chuck','mult_chuck','ilio_chuck'],s:5.1,sh:['Spinalis dorsi','Complexus','Longissimus (chuck end)'],v:[40,30,1.45,.42,.42],
+ w:'Directly in front of the ribeye, under the shoulder blade, ribs 1 to 5.',j:'The same back muscles as in a ribeye. Here they also help carry the neck.',
+ l:'Close to a ribeye, with a smaller eye and more seams. The slice next to rib 6 is nearly identical.',c:'First slices like a ribeye. The rest braises well.'},
+{id:'flat-iron',n:'Flat iron',g:2,p:['infra'],sh:['Infraspinatus'],v:[25,12,1.4,.43,.26],
+ w:'Flat against the outside of the shoulder blade.',j:'Steadies the shoulder joint. It is the second most tender muscle in the ranking, even though it sits in the shoulder.',
+ l:'Strong marbling. A sheet of gristle runs through the middle and has to be cut out.',c:'Hot and fast once the gristle is out.'},
+{id:'denver',n:'Denver steak',g:2,p:['serratus'],sh:['Serratus ventralis'],v:[38,4,1.45,.4,.2],
+ w:'Deep, between the shoulder blade and the ribs.',j:'A sling that hangs the ribcage between the front legs. Cattle have no collarbone.',
+ l:'Heavy marbling and long, coarse fibres.',c:'Hot and fast. Cut across the long fibres.'},
+{id:'teres-major',n:'Petite tender',g:2,p:['teres'],sh:['Teres major'],v:[20,10,1.35,.38,.2],
+ w:'Along the rear edge of the shoulder blade.',j:'A small helper that bends the shoulder joint.',
+ l:'Looks like a tiny filet, about as thick as a sausage.',c:'Sear whole and slice into medallions.'},
+{id:'mock-tender',n:'Mock tender',g:2,p:['supra'],sh:['Supraspinatus'],v:[48,14,1.4,.55,.26],
+ w:'In front of the ridge on the shoulder blade.',j:'Straightens the shoulder and works at every step.',
+ l:'Shaped like a filet, but much tougher.',c:'Braise it or cut it for stew.'},
+{id:'clod',n:'Shoulder clod',g:2,p:['triceps','arm'],sh:['Biceps brachii','Triceps brachii','Brachialis'],v:[25,4,1.45,.42,.02],
+ w:'The thick wedge above the front elbow.',j:'Straightens the elbow and carries the front of the animal while it stands.',
+ l:'Lean, dark, with several seams.',c:'Pot roast, stew or mince.'},
+{id:'neck',n:'Neck',g:2,p:['neck'],sh:['Splenius','Trapezius','Rhomboideus','Brachiocephalicus'],v:[45,16,1.6,.66,.44],
+ w:'From the shoulders to the head.',j:'Lifts and lowers a very heavy head all day while the animal grazes.',
+ l:'Dark, coarse, full of connective tissue.',c:'Long braise or mince. The connective tissue turns to gelatine.'},
+{id:'brisket',n:'Brisket',g:3,p:['brisket_fl','brisket_pt'],sh:['Superficial pectoral','Deep pectoral'],v:[42,-14,1.6,.4,-.1],
+ w:'The chest, between and behind the front legs.',j:'Carries much of the front weight, because no collarbone ties the leg to the body.',
+ l:'Two muscles: a lean flat and a fatty point, with a fat seam between them.',c:'Many hours at low heat.'},
+{id:'short-ribs',n:'Short ribs',g:3,p:['shortribs'],sh:['Serratus ventralis','Latissimus dorsi'],v:[8,-2,1.45,.1,.0],
+ w:'On the lower side of the ribcage, below the ribeye. They come from ribs 6 to 10.',j:'Holds the ribcage to the shoulder and helps with breathing.',
+ l:'Thick, well-marbled meat on flat bones.',c:'Braise or smoke. Cut very thin, it also grills well.'},
+{id:'outside-skirt',n:'Outside skirt',g:3,p:['skirt_out'],sh:[],v:[15,-4,1.45,.08,.08],
+ w:'Inside the ribcage, along the edge of the diaphragm.',j:'It is the breathing muscle, so it never rests. That gives it a deep flavour.',
+ l:'A long thin strap with open, coarse grain.',c:'Very hot, very short. Slice across the grain.'},
+{id:'inside-skirt',n:'Inside skirt',g:3,p:['skirt_in'],sh:[],v:[10,-14,1.45,-.02,-.05],
+ w:'The innermost layer of the belly wall.',j:'Holds the gut in and helps to push air out.',
+ l:'Wider and a little tougher than outside skirt. Often sold for fajitas.',c:'Marinate, then grill hot and briefly.'},
+{id:'hanger',n:'Hanger steak',g:3,p:['hanger'],sh:[],v:[25,-8,1.35,.02,.22],
+ w:'Hangs from the last ribs and first lumbar vertebrae, in the middle of the body. There is one per animal.',j:'The root of the diaphragm.',
+ l:'Two lobes with a tough strip between them. Dark, loose grain.',c:'Take out the centre strip, then sear hot to medium-rare.'},
+{id:'flank',n:'Flank steak',g:3,p:['flank'],sh:['Rectus abdominis'],v:[14,-28,1.55,-.22,-.16],
+ w:'The underside of the belly.',j:'The animal’s abs. It carries the weight of the gut.',
+ l:'Flat and lean, with long fibres all running one way.',c:'Hot and fast, then thin slices straight across the grain.'},
+{id:'bavette',n:'Bavette',g:3,p:['bavette'],sh:['Obliquus internus abdominis'],v:[15,2,1.45,-.33,.1],
+ w:'The side of the belly in front of the hip.',j:'Another layer of belly wall. It turns and bends the trunk.',
+ l:'Loose, open grain that soaks up a marinade.',c:'Hot and fast, sliced across the grain.'},
+{id:'top-round',n:'Top round',g:4,p:['top_round'],sh:['Gracilis','Semimembranosus','Adductor'],v:[205,-2,1.5,-.72,.06],
+ w:'The inside of the thigh.',j:'Pushes the animal forward and pulls the legs together.',
+ l:'Large, lean, even grain.',c:'Roast pink and slice thin. It is the classic for beef rolls and roast beef.'},
+{id:'bottom-round',n:'Bottom round',g:4,p:['bicep_f'],sh:['Biceps femoris'],v:[165,6,1.5,-.7,.06],
+ w:'The outside of the thigh.',j:'One of the biggest driving muscles. It works at every step.',
+ l:'Lean and coarse, with a layer of fat on the outside.',c:'Braise it. It is the usual choice for Sauerbraten.'},
+{id:'eye-round',n:'Eye of round',g:4,p:['eye_round'],sh:['Semitendinosus'],v:[200,6,1.45,-.8,.1],
+ w:'The back edge of the thigh, below the tail.',j:'Bends the knee and drives the leg back.',
+ l:'A round, very lean roll. Easy to mistake for filet when raw.',c:'Roast gently and cut paper thin, or use it for carpaccio.'},
+{id:'knuckle',n:'Knuckle',g:4,p:['knuckle'],sh:['Rectus femoris','Vastus medialis','Vastus lateralis'],v:[55,4,1.45,-.54,.08],
+ w:'The front of the thigh, above the knee.',j:'Straightens the knee and keeps the animal standing.',
+ l:'A lean ball of several muscles around the thigh bone.',c:'Roast, schnitzel or fondue strips.'},
+{id:'shank',n:'Shank',g:5,p:['shank_f','shank_h'],sh:['Gastrocnemius','Extensor carpi radialis'],v:[25,0,1.9,-.12,-.12],
+ w:'The lower legs, above the knee in front and above the hock behind.',j:'Moves the feet through long tendons. It works hardest of all.',
+ l:'Small dark muscles in tough sheaths around a marrow bone.',c:'Braise for hours. This is ossobuco and strong broth.'},
+{id:'cheek',n:'Cheek',g:5,p:['cheek'],sh:[],v:[52,6,1.25,.86,.48],
+ w:'The jaw muscle on each side of the head.',j:'Chews for many hours a day, first grass and then cud.',
+ l:'A dense, dark pad laced with connective tissue.',c:'Braise until a spoon goes through.'},
+{id:'oxtail',n:'Oxtail',g:5,p:['oxtail'],sh:[],v:[205,12,1.35,-.84,.2],
+ w:'The tail, cut between its small vertebrae.',j:'Swats flies all day.',
+ l:'A ring of meat around a round bone, rich in gelatine.',c:'Braise or make soup.'}
+];
+// what is on the steak face
+const FACE={
+long:{n:'Eye',lat:'Longissimus',t:'One muscle that runs from the neck to the hip. Fine grain and a mild taste. In the loin it becomes the strip steak.'},
+spin:{n:'Cap',lat:'Spinalis',t:'Darker, looser grain and more fat inside the muscle. It ranks third of 40 for tenderness. Many people call it the best bite on the animal.'},
+comp:{n:'Complexus',lat:'Complexus',t:'A neck muscle that helps lift the head. It only reaches into the first few ribeyes, so seeing it means yours came from the shoulder end.'},
+mult:{n:'Multifidus',lat:'Multifidus',t:'A thin strip against the spine. Lots of short fibres that keep one vertebra lined up with the next.'},
+ilio:{n:'Rib strap',lat:'Iliocostalis',t:'A small oval on the outer edge. It ties rib to rib. Butchers often trim it off.'},
+psoas:{n:'Filet',lat:'Psoas major',t:'Sits under the spine and hardly works. It gets thicker towards the hip.'},
+glut:{n:'Sirloin',lat:'Gluteus medius',t:'The hip muscle starts to overlap the strip here. The next slices are sirloin.'}};
+// What the "Organs" view shows: id in data.json -> name, colour, one line of text
+const ORGANS={
+lungs:['Lungs',[.80,.52,.50],'Austria cooks calf’s lung as Beuschel. US rules ban lungs as food.'],
+heart:['Heart',[.55,.13,.12],'A muscle that never rests. Dense, lean, and sold whole or sliced.'],
+windpipe:['Windpipe',[.84,.82,.76],'Stiff rings of cartilage keep it open.'],
+gullet:['Gullet',[.72,.42,.38],'Carries food down, and brings the cud back up.'],
+tongue:['Tongue',[.72,.40,.40],'Wraps around grass and pulls it in. Usually simmered whole, then peeled and sliced.'],
+diaphragm:['Diaphragm',[.62,.20,.17],'The breathing muscle. Its rim is the outside skirt, its pillars are the hanger steak.'],
+rumen:['Rumen',[.70,.60,.46],'The first and largest of the four stomach chambers. It fills most of the left side and ferments the grass. Sold as flat tripe.'],
+reticulum:['Reticulum',[.62,.49,.36],'The second chamber, with walls like a honeycomb. Sold as honeycomb tripe.'],
+omasum:['Omasum',[.60,.46,.35],'The third chamber, packed with thin leaves. Sold as book tripe.'],
+abomasum:['Abomasum',[.78,.54,.48],'The true stomach, with acid like ours. Florence serves it as lampredotto.'],
+smallint:['Small intestine',[.80,.56,.50],'About 40 metres long in a real cow, shortened here. Cleaned, it becomes sausage casing.'],
+largeint:['Large intestine',[.66,.56,.42],'Coiled into a flat disc. It takes the water back out of the food.'],
+liver:['Liver',[.40,.12,.09],'The rumen pushes it over to the right side. Sold sliced.'],
+gall:['Gallbladder',[.42,.50,.24],'Stores bile from the liver.'],
+spleen:['Spleen',[.40,.16,.24],'A flat strap that lies on the rumen. In Palermo it goes into a sandwich.'],
+kidneys:['Kidneys',[.48,.14,.11],'Built from about 20 lobes, unlike the smooth kidneys of pigs and sheep.'],
+bladder:['Bladder',[.80,.66,.52],'Fills with urine from both kidneys.'],
+womb:['Uterus',[.80,.50,.52],'Two horns that join in front of the birth canal.'],
+brain:['Brain and spinal cord',[.86,.78,.55],'Kept out of food in older cattle because of BSE.'],
+arteries:['Arteries',[.74,.10,.09],'Carry blood away from the heart.'],
+veins:['Veins',[.20,.26,.55],'Bring the blood back.'],
+udder:['Udder',[.86,.64,.60],'Four separate glands, one for each teat.']};
+// How the US cuts line up with Germany and its neighbours.
+// Names: AMA cut database (Austria) as the base, checked against AHDB (Britain), the French agriculture ministry and German sources.
+// A missing country means no reliable name was found, not that the cut does not exist there.
+// L holds the page language, see lang/. LANDS: country name, language of its cut names
+const LANDS=Object.fromEntries(Object.entries({us:'en',de:'de',at:'de',fr:'fr',it:'it',es:'es',gr:'el',uk:'en'}).map(([k,l])=>[k,[L.lands[k],l]]));
+// Borders along the back, in ribs: 8.5 is the cut between ribs 8 and 9, 13.5 the step to the lumbar vertebrae.
+// [full name, start, end, short label for the ruler]
+const BACK={
+de:[['Fehlrippe',5,8.5],['Hochrippe',8.5,11.5],['Roastbeef',11.5,18.8]],
+at:[['Hinteres Ausgelöstes',5,6.5,''],['Rostbraten',6.5,13.5],['Beiried',13.5,18.8]],
+fr:[['basse côte',5,5.5,''],['entrecôte',5.5,10.5,'Entrecôte'],['faux-filet',10.5,18.8,'Faux-filet']],
+uk:[['chuck',5,6.5,'Chuck'],['fore rib',6.5,10.5,'Fore rib'],['sirloin',10.5,18.8,'Sirloin']],
+gr:[['σπαλομπριζόλα',5,5.5,''],['μπριζόλα',5.5,11.5,'Μπριζόλα'],['κόντρα φιλέτο',11.5,18.8,'Κόντρα φιλέτο']]};
+// per US cut: g = German cut it belongs to, then the names, x = what is different
+const EU={
+ribeye:{g:['de-hochrippe'],de:'Entrecôte, Rib-Eye',at:'Rostbraten',fr:'Entrecôte, côte de bœuf (%bone)',it:'Costata',uk:'Rib-eye, fore rib',
+ x:'The borders move. German cutting rules give ribs 6 to 8 to the Fehlrippe and rib 12 to the Roastbeef. Only ribs 9 to 11 are Hochrippe.'},
+'back-ribs':{g:[],uk:'Back ribs',
+ x:'Germany has no fixed name for them. The bone usually stays on the meat there, and the steak is sold as Côte de Bœuf or Tomahawk.'},
+strip:{g:['de-roastbeef'],de:'Rumpsteak',at:'Beiried, Rumpsteak',fr:'Faux-filet',it:'Controfiletto',uk:'Sirloin',
+ x:'Two false friends. A German Rumpsteak is normally this cut, but a British rump steak comes from the hip. And a British sirloin is this cut, not the American sirloin.'},
+'t-bone':{g:['de-roastbeef'],de:'T-Bone-Steak',at:'T-Bone-Steak',fr:'T-bone',it:'Bistecca alla fiorentina',uk:'T-bone',
+ x:'A German butcher saws it from the Große Lende. That is the Roastbeef with the bone and the filet left on.'},
+porterhouse:{g:['de-roastbeef'],de:'Porterhouse-Steak',at:'Porterhouse-Steak',fr:'Porterhouse',it:'Bistecca alla fiorentina',uk:'Porterhouse',
+ x:'Also sawn from the Große Lende, the Roastbeef with the bone and the filet left on. It comes from the end near the hip.'},
+tenderloin:{g:['de-filet'],de:'Filet',at:'Lungenbraten',fr:'Filet',it:'Filetto',uk:'Fillet',
+ x:'The same muscle everywhere. Be careful with the German word Lende: depending on the region it means this or the Roastbeef.'},
+sirloin:{g:['de-huefte'],de:'Hüfte, Hüftsteak',at:'Hüferscherzel',fr:'Rumsteck',it:'Scamone',uk:'Rump',
+ x:'The biggest trap. Britain calls this cut rump and uses sirloin for the strip. French rumsteck is this cut too, but a German Rumpsteak normally is not.'},
+picanha:{g:['de-tafelspitz'],de:'Tafelspitz, Hüftdeckel',at:'Tafelspitz',fr:'Aiguillette de rumsteck',it:'Codone',uk:'Rump cap',
+ x:'Practically the same piece, treated in opposite ways. Brazil grills it with all its fat. For Austrian Tafelspitz most of the fat comes off and it is simmered whole.'},
+'tri-tip':{g:['de-buergermeister'],de:'Bürgermeisterstück, Pastorenstück',at:'Hüferschwanzel',fr:'Aiguillette baronne',it:'Spinacino',uk:'Rump tail, tri-tip',
+ x:'The same muscle. The German name means mayor’s piece, because it was once kept for the important people of the village.'},
+'chuck-eye':{g:['de-fehlrippe'],de:'Fehlrippe',at:'Hinteres Ausgelöstes',fr:'Basse côte',it:'Sottospalla',uk:'Chuck eye',
+ x:'The German Fehlrippe runs on to rib 8. Its last slices are what an American butcher sells as ribeye.'},
+'flat-iron':{g:['de-schaufel'],de:'Schaufelstück',at:'Schulterscherzel',fr:'Paleron',it:'Cappello del prete',uk:'Feather blade',
+ x:'The same muscle. Europe mostly cooks it slowly with the gristle inside, which turns soft. The steak without the gristle is sold as Flat Iron.'},
+denver:{g:['de-denver'],de:'Denver Cut',uk:'Denver steak',
+ x:'A newer American cut. German shops that sell it use the American name.'},
+'teres-major':{g:['de-teres'],de:'Teres Major',
+ x:'It normally stays inside the German Bug, the shoulder. Shops that take it out sell it under its anatomical name.'},
+'mock-tender':{g:['de-falsches-filet'],de:'Falsches Filet, Schulterfilet',at:'Mageres Meisel',fr:'Jumeau à bifteck',it:'Girello di spalla',uk:'Chuck tender, blade',
+ x:'The same muscle and the same warning. The German name means false filet.'},
+clod:{g:['de-bug'],de:'Dickes Bugstück',at:'Dicke Schulter',fr:'Macreuse à bifteck',it:'Fesone di spalla',uk:'Leg of mutton cut',
+ x:'The same thick wedge. The German shoulder is called Bug, and this is its largest piece.'},
+neck:{g:['de-kamm'],de:'Kamm, Hals, Nacken',at:'Hals',fr:'Collier',it:'Collo',uk:'Neck',
+ x:'A cut of its own in Germany. American butchers count it as part of the chuck.'},
+brisket:{g:['de-brust'],de:'Rinderbrust',at:'Brustkern',fr:'Poitrine',it:'Punta di petto',uk:'Brisket',
+ x:'Germany divides the breast across into Brustspitze, Brustkern and Nachbrust. For the smoker, ask for one whole piece with flat and point.'},
+'short-ribs':{g:['de-querrippe'],de:'Querrippe, Spannrippe',at:'Zwerchrippe',fr:'Plat de côtes',it:'Biancostato',uk:'Jacob’s ladder',
+ x:'The same ribs. In Germany they are mostly soup meat. Thick pieces for the smoker are often labelled Short Ribs.'},
+'outside-skirt':{g:['de-saumfleisch'],de:'Saumfleisch, Kronfleisch',at:'Kronfleisch',fr:'Hampe',it:'Diaframma',uk:'Thin skirt',
+ x:'Germany counts it as offal, so ask for it instead of looking in the steak counter.'},
+'inside-skirt':{g:['de-duennung'],uk:'Inside skirt',
+ x:'No German name of its own. It is one layer of the Dünnung, the belly flap.'},
+hanger:{g:['de-nierenzapfen'],de:'Nierenzapfen',at:'Herzzapfen',fr:'Onglet',it:'Lombatello',uk:'Thick skirt, body skirt',
+ x:'The same single piece. Germany counts it as offal. In France it is a classic steak.'},
+flank:{g:['de-duennung'],de:'Flanksteak',at:'Kleine Bavette',fr:'Bavette de flanchet',it:'Bavetta piccola',uk:'Flank steak',
+ x:'It sits inside the Dünnung, which traditionally became soup meat, rolled roast or mince. The steak is sold under its American name.'},
+bavette:{g:['de-duennung'],de:'Bavette',at:'Große Bavette',fr:'Bavette d’aloyau',it:'Bavetta grande',uk:'Flank skirt, bavette',
+ x:'Shops use the word loosely. In France, bavette d’aloyau is this cut and bavette de flanchet is the flank steak.'},
+'top-round':{g:['de-oberschale'],de:'Oberschale',at:'Schale',fr:'Tende de tranche',it:'Fesa',uk:'Topside',
+ x:'The same piece under six names.'},
+'bottom-round':{g:['de-unterschale'],de:'Unterschale',at:'Tafelstück',fr:'Gîte à la noix',it:'Sottofesa',uk:'Silverside',
+ x:'The German Unterschale often still has the eye of round attached.'},
+'eye-round':{g:['de-schwanzrolle'],de:'Schwanzrolle, Semerrolle',at:'Weißes Scherzel',fr:'Rond de gîte',it:'Magatello, girello',uk:'Salmon cut',
+ x:'The same single muscle everywhere.'},
+knuckle:{g:['de-kugel'],de:'Kugel, Nuss',at:'Nuss, Zapfen',fr:'Tranche grasse',it:'Noce',uk:'Thick flank',
+ x:'The same group of muscles. The British name is a trap: thick flank has nothing to do with flank steak.'},
+shank:{g:['de-hesse'],de:'Hesse, Wade, Beinscheibe (%sliced)',at:'Wadschinken',fr:'Gîte, jarret',it:'Geretto, ossobuco (%sliced)',uk:'Shin',
+ x:'The same legs. Hesse is the whole piece, Beinscheibe is the slice with the marrow bone.'},
+cheek:{g:['de-backe'],de:'Ochsenbacke',at:'Rindsbackerl',fr:'Joue',it:'Guancia',uk:'Ox cheek',
+ x:'The same muscle everywhere.'},
+oxtail:{g:['de-schwanz'],de:'Ochsenschwanz',at:'Ochsenschlepp',fr:'Queue',it:'Coda',uk:'Oxtail',
+ x:'The same cut everywhere.'}};
+// Spain: USMEF international guide (2013) and the Spanish ministry's list. Greece: Greek butchers' guides that quote the national cutting rules
+Object.entries({ribeye:['Lomo alto, entrecot, chuletón (%bone)','Μπριζόλα, rib eye'],strip:['Lomo bajo','Κόντρα φιλέτο'],'t-bone':['T-bone','T-bone'],porterhouse:['Porterhouse'],tenderloin:['Solomillo','Φιλέτο'],sirloin:['Cadera','Κιλότο'],picanha:['Tapilla','Πικάνια'],'tri-tip':['Rabillo de cadera'],
+'chuck-eye':['Aguja','Σπαλομπριζόλα'],'flat-iron':['Llana','Χτένι σπάλας'],'mock-tender':['Pez','Νουά σπάλας, σπαλομίτα'],clod:['Espaldilla','Σπάλα'],neck:['Pescuezo','Λαιμός, ελιά'],brisket:['Pecho','Στήθος'],'short-ribs':['Costillar','Σιδηρόδρομος, στηθοπλευρές'],
+'outside-skirt':['Entraña'],hanger:['Solomillo de pulmón'],flank:['Falda','Λάπα'],bavette:['Falda','Λάπα'],'inside-skirt':['Falda','Λάπα'],'top-round':['Tapa','Τρανς'],'bottom-round':['Contra'],'eye-round':['Redondo','Νουά'],knuckle:['Babilla','Στρογγυλό'],
+shank:['Morcillo, osobuco (%sliced)','Κότσι, ποντίκι, οσομπούκο (%sliced)'],cheek:['Carrillera','Μάγουλα'],oxtail:['Rabo','Ουρά']}).forEach(([k,[es,gr]])=>{if(es)EU[k].es=es;if(gr)EU[k].gr=gr});
+const DE_GROUPS=['Back','Hind leg','Shoulder and neck','Breast and belly','Head, shank and tail'];
+// German cuts. us = matching US cuts; anything not given here (parts, view, texts) is taken from the first of them.
+// names = corrections where a German cut is bigger than that first US cut.
+const DE_CUTS=[
+{id:'de-fehlrippe',n:'Fehlrippe',g:0,us:['chuck-eye','ribeye'],p:'long_chuck spin_chuck comp_chuck mult_chuck ilio_chuck long_rib spin_rib comp_rib mult_rib ilio_rib'.split(' '),s:7.4,rg:[-2,8.5],rr:[1,8],v:[40,28,1.5,.3,.4],
+ sh:['Spinalis dorsi','Complexus','Longissimus thoracis','Longissimus (chuck end)'],
+ w:'The front of the back, from the neck to rib 8.',
+ l:'Several muscles with fat seams between them. Towards rib 8 it looks like a ribeye, because it is one.',
+ c:'Braise the front part. Slices from the rear end fry like an Entrecôte.',
+ x:'An American butcher cuts after rib 5. Ribs 6 to 8 are ribeye there and Fehlrippe in Germany.'},
+{id:'de-hochrippe',n:'Hochrippe',a:'Hohe Rippe',g:0,us:['ribeye'],p:B,s:10,rg:[8.5,11.5],rr:[9,11],
+ w:'The middle of the back, ribs 9 to 11. Many butchers start it a rib or two further forward.',
+ c:'As Entrecôte steaks from a hot pan, or whole as a roast.',
+ x:'The same meat as a ribeye, but the American version is longer. It runs from rib 6 to rib 12.'},
+{id:'de-roastbeef',n:'Roastbeef',g:0,names:{at:'Beiried'},us:['strip','t-bone','porterhouse'],p:['long_rib','mult_rib','ilio_rib','spin_rib','long_loin','mult_loin','ilio_loin'],s:14.1,rg:[11.5,19.2],rr:[12],sh:['Longissimus lumborum'],v:[140,28,1.55,-.2,.38],
+ w:'From rib 12 back to the hip.',
+ l:'One long muscle with a strip of fat along the edge. The first slices still carry the end of the ribeye cap.',
+ c:'Whole, roasted pink and sliced thin, or as Rumpsteak from a hot pan.',
+ x:'In German the word means the raw cut, not the finished dish. It starts one rib earlier than an American strip. Switch to bone-in and the filet comes with it: that slice is a T-bone.'},
+{id:'de-filet',n:'Filet',a:'Lende (%some)',g:0,us:['tenderloin']},
+{id:'de-huefte',n:'Hüfte',a:'Blume, Huft',g:1,us:['sirloin'],c:'As Hüftsteak, hot and fast, or whole as a lean roast.',
+ x:'The same muscle as an American top sirloin and a British rump. A German Rumpsteak normally comes from the Roastbeef instead.'},
+{id:'de-tafelspitz',n:'Tafelspitz',a:'Hüftdeckel',g:1,us:['picanha'],c:'Simmer it whole in broth and serve it with horseradish. With the fat left on, it grills like a picanha.'},
+{id:'de-buergermeister',n:'Bürgermeisterstück',a:'Pastorenstück',g:1,us:['tri-tip'],c:'Braise it, or roast it pink and turn the knife where the grain turns.'},
+{id:'de-oberschale',n:'Oberschale',g:1,us:['top-round'],c:'The classic for Rouladen and Schnitzel. Also a lean roast.'},
+{id:'de-unterschale',n:'Unterschale',g:1,names:{at:'Tafelstück, Weißes Scherzel',es:'Contra, redondo'},us:['bottom-round','eye-round'],p:['bicep_f','eye_round'],sh:['Biceps femoris','Semitendinosus'],
+ w:'The outside of the thigh and its back edge.',c:'Sauerbraten and pot roast. It needs time and liquid.',
+ x:'Often sold with the Schwanzrolle still attached. American butchers usually sell the two muscles apart.'},
+{id:'de-schwanzrolle',n:'Schwanzrolle',a:'Semerrolle',g:1,us:['eye-round'],c:'Braise it, or roast it gently and cut it paper thin.'},
+{id:'de-kugel',n:'Kugel',a:'Nuss',g:1,us:['knuckle'],c:'Roasts, Schnitzel, fondue and Geschnetzeltes.'},
+{id:'de-schaufel',n:'Schaufelstück',g:2,us:['flat-iron'],c:'Braise or simmer it whole until the gristle is soft. Cut along the gristle, it gives two flat iron steaks.'},
+{id:'de-bug',n:'Dickes Bugstück',a:'Dicker Bug',g:2,us:['clod'],c:'Sauerbraten, pot roast and Gulasch.'},
+{id:'de-falsches-filet',n:'Falsches Filet',a:'Schulterfilet, Buglende',g:2,us:['mock-tender']},
+{id:'de-kamm',n:'Kamm',a:'Nacken, Hals',g:2,us:['neck'],c:'Gulasch, long braises and soup.'},
+{id:'de-denver',n:'Denver Cut',g:2,us:['denver']},
+{id:'de-teres',n:'Teres Major',g:2,us:['teres-major']},
+{id:'de-brust',n:'Rinderbrust',a:'Brustspitze, Brustkern, Nachbrust',g:3,us:['brisket'],p:['brisket_fl','brisket_pt','brisket_nb'],c:'Simmer it for soup and serve it with horseradish sauce, or smoke it the American way.'},
+{id:'de-querrippe',n:'Querrippe',a:'Spannrippe, Leiter',g:3,us:['short-ribs'],c:'Soup and stews. Thick pieces braise or smoke like short ribs.'},
+{id:'de-duennung',n:'Dünnung',a:'Bauchlappen',g:3,names:{at:'Platte',fr:'Flanchet, bavette',it:'Pancia',uk:'Thin flank',es:'Falda',gr:'Λάπα'},us:['flank','bavette','inside-skirt'],p:['flank','bavette','skirt_in'],sh:['Obliquus internus abdominis','Rectus abdominis'],v:[15,-6,1.5,-.24,0],
+ w:'The whole belly wall, from the ribs to the hind leg.',j:'Holds the gut in, bends the trunk and helps to push air out.',
+ l:'Several thin, flat muscles in layers, each with long fibres.',
+ c:'Traditionally soup, rolled roast and mince. Taken apart, the single muscles make good steaks.',
+ x:'One German cut, three American steaks: flank, bavette and inside skirt.'},
+{id:'de-saumfleisch',n:'Saumfleisch',a:'Kronfleisch',g:3,us:['outside-skirt'],c:'Very hot and very short. In Munich it is simmered briefly and served with horseradish.'},
+{id:'de-nierenzapfen',n:'Nierenzapfen',a:'Onglet',g:3,us:['hanger']},
+{id:'de-hesse',n:'Hesse',a:'Wade, Beinscheibe (%sliced)',g:4,us:['shank'],c:'Braise for hours, for Gulasch or strong broth.'},
+{id:'de-backe',n:'Ochsenbacke',g:4,us:['cheek']},
+{id:'de-schwanz',n:'Ochsenschwanz',g:4,us:['oxtail'],c:'The classic Ochsenschwanzsuppe, or a long braise.'}
+];
+// the page language goes over the English texts, before German cuts inherit what they do not have themselves
+const plain=t=>typeof t==='string'?t.replace(/%(\w+)/g,(m,k)=>L.tok[k]):t;
+if(L.cuts){CUTS.forEach(c=>['w','j','l','c'].forEach((k,i)=>c[k]=L.cuts[c.id][i]));DE_CUTS.forEach(c=>Object.assign(c,L.decuts[c.id]||{}));for(const k in EU)EU[k].x=L.eu[k];
+  for(const k in FACE)[FACE[k].n,FACE[k].t]=L.face[k];for(const k in ORGANS)[ORGANS[k][0],ORGANS[k][2]]=L.organs[k];GROUPS.splice(0,9,...L.groups);DE_GROUPS.splice(0,9,...L.degroups)}
+for(const k in EU)for(const l in LANDS)EU[k][l]=plain(EU[k][l]);DE_CUTS.forEach(c=>{c.a=plain(c.a);for(const l in c.names)c.names[l]=plain(c.names[l])});
+DE_CUTS.forEach(c=>{const u=CUTS.find(k=>k.id===c.us[0]),e=EU[c.us[0]];for(const k of ['p','sh','v','w','j','l','c'])if(c[k]==null)c[k]=u[k];c.sys='de';c.x=c.x||e.x;c.eu=Object.assign({},e,c.names)});
+CUTS.forEach(c=>{c.sys='us';c.eu=EU[c.id];c.x=c.eu.x});
+
+function decodeCow(meta,B){
+  const u16=(o,n,k)=>B[o+k]|B[o+n+k]<<8, zz=x=>(x>>>1)^-(x&1);
+  return meta.parts.map(m=>{
+    const n=m.n,N3=n*3,position=new Float32Array(N3);
+    for(let a=0;a<3;a++){let v=0;for(let i=0;i<n;i++){v+=zz(u16(m.p,N3,a*n+i));position[i*3+a]=m.lo[a]+v*m.sc[a]}}
+    const T=m.t*3,index=new Uint16Array(T);let hi=0;for(let i=0;i<T;i++){const x=hi-u16(m.i,T,i);index[i]=x;if(x>=hi)hi=x+1}
+    const out={...m,position,index};
+    if(m.u!==undefined){const U=new Float32Array(n*2),K=new Uint8Array(n);let k=0;
+      for(let a=0;a<2;a++){let v=0;for(let i=0;i<n;i++){v+=zz(u16(m.u,n*2,a*n+i));U[i*2+a]=v/2000}}
+      for(let i=0;i<n;i++){k=(k+B[m.k+i])&255;K[i]=k*15}out.uv=U;out.tendon=K}
+    return out})}
+
+(function(){
+const $=q=>document.querySelector(q), stage=$('#stage'), cv=$('#gl');
+if(!window.THREE||!window.COW_DATA){stage.insertAdjacentHTML('beforeend',`<p class="err">${L.ui.err3d}</p>`);return}
+// unpack: base64, then deflate, then the decoder that comes with the cow model
+function inflate(s,size){const o=new Uint8Array(size);let p=0,b=0,n=0,q=0;
+  const need=k=>{while(n<k){b|=s[p++]<<n;n+=8}}, bits=k=>{need(k);const v=b&(1<<k)-1;b>>>=k;n-=k;return v};
+  const tree=L=>{let m=0;L.forEach(l=>{if(l>m)m=l});const c=new Uint16Array(17),x=new Uint16Array(18),t=new Uint16Array(1<<m);L.forEach(l=>c[l]++);c[0]=0;for(let i=1;i<=m;i++)x[i+1]=(x[i]+c[i])<<1;
+    L.forEach((l,y)=>{if(!l)return;let k=x[l]++,r=0;for(let i=0;i<l;i++)r|=(k>>i&1)<<(l-1-i);for(;r<1<<m;r+=1<<l)t[r]=y<<4|l});return{t,m}};
+  const sym=T=>{need(T.m);const e=T.t[b&(1<<T.m)-1],l=e&15;b>>>=l;n-=l;return e>>4};
+  const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+  for(let last=0;!last;){last=bits(1);const ty=bits(2);let A,Z;
+    if(ty===0){bits(n&7);p-=n>>3;b=n=0;const l=s[p]|s[p+1]<<8;p+=4;o.set(s.subarray(p,p+l),q);p+=l;q+=l;continue}
+    if(ty===1){const l=[];for(let i=0;i<288;i++)l.push(i<144?8:i<256?9:i<280?7:8);A=tree(l);Z=tree(Array(30).fill(5))}
+    else{const h=bits(5)+257,d=bits(5)+1,c=bits(4)+4,l=Array(19).fill(0);for(let i=0;i<c;i++)l[[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15][i]]=bits(3);const T=tree(l),a=[];while(a.length<h+d){const y=sym(T);if(y<16)a.push(y);else{const v=y===16?a[a.length-1]:0;let k=y===16?3+bits(2):y===17?3+bits(3):11+bits(7);while(k--)a.push(v)}}A=tree(a.slice(0,h));Z=tree(a.slice(h))}
+    for(;;){const y=sym(A);if(y<256){o[q++]=y;continue}if(y===256)break;let l=LB[y-257]+bits(LE[y-257]);const d=sym(Z),f=q-DB[d]-bits(d<4?0:(d>>1)-1);for(let i=0;i<l;i++)o[q+i]=o[f+i];q+=l}}
+  return o}
+const tr=(k,...a)=>L.ui[k].replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const D=COW_DATA, bin=atob(D.buf), Z8=new Uint8Array(bin.length);
+for(let i=0;i<bin.length;i++)Z8[i]=bin.charCodeAt(i);
+const COW=Object.fromEntries(decodeCow(D,inflate(Z8,D.raw)).map(p=>[p.id,p]));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, small=matchMedia('(max-width:860px)');
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:false})}catch(e){stage.insertAdjacentHTML('beforeend',`<p class="err">${L.ui.errgl}</p>`);return}
+R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.outputEncoding=THREE.LinearEncoding;
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(30,1,.05,20);
+// ---------- spine stations: 1..13 thoracic, 14..19 lumbar, measured on the skeleton
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const interp=(T,x)=>{for(let i=1;i<T.length;i++)if(x<=T[i][0])return lerp(T[i-1][1],T[i][1],clamp((x-T[i-1][0])/(T[i][0]-T[i-1][0]),0,1));return T[T.length-1][1]};
+const tab=(T,s)=>{const i=clamp(Math.floor(s),0,T.length-2);return lerp(T[i],T[i+1],s-i)}, Xs=s=>tab(D.st,s), Y0=s=>tab(D.canal,s);
+const sOf=x=>{const T=D.st;let i=0;while(i<T.length-2&&x<T[i+1])i++;return i+(T[i]-x)/(T[i]-T[i+1])};
+// ---------- geometry
+function geo(k){const m=COW[k],g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(m.position,3));g.setIndex(new THREE.BufferAttribute(m.index,1));
+  if(m.uv){g.setAttribute('fuv',new THREE.BufferAttribute(m.uv,2));g.setAttribute('tendon',new THREE.BufferAttribute(m.tendon,1,true))}
+  g.computeVertexNormals();g.computeBoundingSphere();g.computeBoundingBox();return g}
+const NOISE=`
+float h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
+float ns(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){return .5*ns(p)+.27*ns(p*2.03+7.)+.15*ns(p*4.1+3.)+.08*ns(p*8.3+1.);}
+`;
+const VS=`varying vec3 vP,vN,vE;varying vec2 vU;void main(){vP=position;vU=uv;vN=normalMatrix*normal;vec4 e=modelViewMatrix*vec4(position,1.);vE=e.xyz;gl_Position=projectionMatrix*e;}`;
+const LIT=`
+vec3 light(vec3 c,vec3 n,vec3 v,float gloss,float spec){
+ vec3 k=normalize(vec3(-.35,.75,.62)),f=normalize(vec3(.8,.1,.45));
+ float d=clamp(dot(n,k)*.62+.38,0.,1.),d2=clamp(dot(n,f)*.5+.5,0.,1.),up=n.y*.5+.5;
+ vec3 o=c*(d*d*.92+d2*.22+up*.14+.06);
+ vec3 h=normalize(k+v);o+=spec*pow(max(dot(n,h),0.),gloss)*vec3(1.,.97,.95);
+ return o;}
+`;
+const meatVS=`attribute vec2 fuv;attribute float tendon;varying vec3 vP,vN,vE;varying vec2 vF;varying float vK;void main(){vP=position;vF=fuv;vK=tendon;vN=normalMatrix*normal;vec4 e=modelViewMatrix*vec4(position,1.);vE=e.xyz;gl_Position=projectionMatrix*e;}`;
+const meatFS=`precision highp float;varying vec3 vP,vN,vE;varying vec2 vF;varying float vK;uniform vec3 uG,uTint;uniform float uSolid,uHov,uBand,uBandOn,uXray;uniform vec2 uRg;`+NOISE+LIT+`
+void main(){vec3 n=normalize(vN),v=normalize(-vE);if(dot(n,v)<0.)n=-n;
+ float fr=pow(1.-abs(dot(n,v)),2.2);
+ if(uXray>.5){if(vP.x<uRg.x||vP.x>uRg.y)discard;gl_FragColor=vec4(.80,.16,.18,.30+.25*fr);return;}
+ if(uSolid<.004){gl_FragColor=vec4(mix(uG,vec3(.72,.18,.2),uHov*.8),.028+.20*fr+uHov*.16);return;}
+ // vF: metres along and across the fibres. vK: share of tendon, or a cut face
+ float cut=step(.93,vK),ten=(1.-cut)*smoothstep(.12,.84,vK),fy=max(fwidth(vF.y),1e-6);
+ float s1=mix(.5,ns(vec3(vF.y*820.,1.5,vF.x*15.)),clamp(1.5-fy*820.,0.,1.)),s2=mix(.5,ns(vec3(vF.y*300.,5.5,vF.x*8.)),clamp(1.5-fy*300.,0.,1.)),s3=ns(vec3(vF.y*85.,9.5,vF.x*5.));
+ if(cut>.5){s1=ns(vP*430.);s2=ns(vP*170.);s3=ns(vP*55.);}
+ float big=fbm(vP*17.+4.),st=s1*.35+s2*.4+s3*.25;
+ vec3 c=mix(vec3(.40,.055,.075),vec3(.80,.24,.215),smoothstep(.2,.82,st));
+ c=mix(c,vec3(.93,.70,.62),smoothstep(.70,.92,s2*.6+s3*.5)*.55);
+ float film=smoothstep(.58,.80,big)*.24;c=mix(c,vec3(.90,.76,.70),film*(.35+.65*s2));
+ c=mix(c,vec3(.93,.88,.80)*(.86+.2*s2),ten*.9);
+ c*=uTint;
+ float in_=smoothstep(uRg.x-.004,uRg.x+.004,vP.x)*(1.-smoothstep(uRg.y-.004,uRg.y+.004,vP.x));
+ c=mix(mix(c,vec3(dot(c,vec3(.33)))*1.25+.12,.75),c,in_);
+ float bd=uBandOn*(1.-smoothstep(.0105,.0135,abs(vP.x-uBand)));
+ vec3 gv=normalize(dFdx(vE)*dFdy(vF.y)-dFdy(vE)*dFdx(vF.y)+1e-9);n=normalize(n+((s2-.5)*.20+(s1-.5)*.14)*gv*(1.-cut));
+ vec3 o=light(c,n,v,34.,.30*(.5+s2));
+ o=mix(o,o*1.15+vec3(.10,.09,.09),uHov);
+ o=mix(o,vec3(1.,.93,.88)*(.55+.45*n.y)+.12,bd*.72);
+ float ga=.028+.20*fr+uHov*.16;vec3 gc=mix(uG,vec3(.72,.18,.2),uHov*.8);
+ gl_FragColor=vec4(mix(gc,o,smoothstep(0.,.6,uSolid)),mix(ga,1.,uSolid)*mix(1.,in_*.62+.38,uSolid*step(-5.,uRg.x)));}`;
+const organFS=`precision highp float;varying vec3 vP,vN,vE;uniform vec3 uC;uniform float uHov,uA;`+NOISE+LIT+`
+void main(){vec3 n=normalize(vN),v=normalize(-vE);if(dot(n,v)<0.)n=-n;float g=fbm(vP*24.),h=ns(vP*150.);vec3 c=uC*mix(.80,1.14,g)*mix(.95,1.05,h);n=normalize(n+(h-.5)*.10);
+ vec3 o=light(c,n,v,40.,.34);o=mix(o,o*1.2+vec3(.12,.11,.11),uHov);gl_FragColor=vec4(o,uA);}`;
+const boneFS=`precision highp float;varying vec3 vP,vN,vE;uniform float uA,uHorn;uniform vec3 uC;`+NOISE+LIT+`
+void main(){vec3 n=normalize(vN),v=normalize(-vE);if(dot(n,v)<0.)n=-n;float g=fbm(vP*vec3(55.,55.,55.));
+ vec3 c=uC*mix(.86,1.06,g);if(uHorn>.5){float t=smoothstep(.10,.15,abs(vP.z))*step(.27,vP.y);c=mix(c,mix(vec3(.80,.73,.60),vec3(.13,.11,.10),smoothstep(.17,.285,abs(vP.z)))*mix(.9,1.05,g),t);}n=normalize(n+(g-.5)*.25);gl_FragColor=vec4(light(c,n,v,26.,.10),uA);}`;
+// hide: solid on head, feet and tail switch, peeled over the meat. uFull peels the rest too
+// uK 0: the skin, 1: ears and tail switch
+const PEEL=`float peel(vec3 p){float w=(ns(p*22.)-.5)*.022,all=step(ns(p*31.)*.98+.01,uFull);if(uK>.5)return all;
+ float front=.812+.07*max(.12-p.y,0.)+w;float t=1.-smoothstep(front-.001,front+.001,p.x);
+ float foot=mix(-.285,-.405,step(-.4,p.x))+w;t*=smoothstep(foot-.001,foot+.001,p.y);
+ t*=1.-step(p.x,-1.092)*step(abs(p.z),.05)*(1.-step(.055+w,p.y));
+ float ck=length((p.xy-vec2(.936,.232))*vec2(1.06,.96))-.108-w*.5;t=max(t,(1.-step(.0,ck))*step(.035,abs(p.z))*step(.5,uCheek));return max(t,all);}`;
+const hideFS=`precision highp float;varying vec3 vP,vN,vE;uniform float uPeel,uPass,uCheek,uFull,uK;uniform vec3 uG;`+NOISE+LIT+PEEL+`
+// coat: near black, warmer where the light catches it, a pale ring behind a dark wet muzzle, bare skin on the teats
+vec3 coat(vec3 p,out float gl){float az=abs(p.z),fur=.6*ns(p*vec3(70.,190.,190.)+3.*ns(p*20.))+.4*ns(p*vec3(170.,430.,430.)),big=fbm(p*6.);vec3 c=mix(vec3(.085,.070,.066),vec3(.205,.150,.122),smoothstep(.3,.75,big))*(.72+.5*fur);gl=.10;
+ float m=p.x-.12*(p.y-.12);float ring=smoothstep(1.085,1.125,m)*(1.-smoothstep(1.150,1.172,m));c=mix(c,vec3(.62,.52,.43)*(.8+.3*fur),ring*.85);
+ float nose=smoothstep(1.150,1.172,m);c=mix(c,vec3(.085,.075,.08)*(.8+.4*ns(p*260.)),nose);gl=mix(gl,.42,nose);
+ float ey=length(vec3(p.x-1.031,p.y-.319,az-.098));c=mix(c,vec3(.42,.32,.25)*(.75+.5*fur),smoothstep(.026,.034,ey)*(1.-smoothstep(.038,.062,ey))*.55);c*=mix(.4,1.,smoothstep(.020,.028,ey));
+ float bag=smoothstep(.155,.10,length(vec3((p.x+.75)*.9,p.y+.20,p.z)))*step(p.y,-.10);c=mix(c,vec3(.70,.47,.43)*(.9+.15*fur),bag*step(uK,.5));return c;}
+void main(){vec3 n=normalize(vN),v=normalize(-vE);float back=gl_FrontFacing?0.:1.;if(back>.5)n=-n;
+ float reach=smoothstep(0.,1.,clamp((uPeel*1.35-(1.2-vP.x)/2.4*.35),0.,1.));float pe=peel(vP)*step(.5,reach);
+ if(uPass<.5){if(pe>.5)discard;
+  if(back>.5){gl_FragColor=vec4(light(vP.x<-1.08?vec3(.10):vec3(.86,.76,.72),n,v,10.,.0),1.);return;}
+  float gl,fur=.6*ns(vP*vec3(70.,190.,190.)+3.*ns(vP*20.))+.4*ns(vP*vec3(170.,430.,430.));vec3 c=coat(vP,gl);
+  gl_FragColor=vec4(light(c,normalize(n+(fur-.5)*.14),v,gl>.2?30.:14.,gl),1.);
+ }else{if(pe<.5||back>.5)discard;float fr=pow(1.-abs(dot(n,v)),2.6);gl_FragColor=vec4(uG,.02+.42*fr);}}`;
+const hoofFS=`precision highp float;varying vec3 vP,vN,vE;`+NOISE+LIT+`void main(){vec3 n=normalize(vN),v=normalize(-vE);if(dot(n,v)<0.)n=-n;float b=ns(vec3(vP.x*30.,vP.y*260.,vP.z*30.));vec3 c=mix(vec3(.10,.085,.08),vec3(.23,.20,.18),b*.6+.3*ns(vP*60.));gl_FragColor=vec4(light(c,n,v,24.,.16),1.);}`;
+const eyeFS=`precision highp float;varying vec3 vP,vN,vE;`+LIT+`void main(){vec3 n=normalize(vN),v=normalize(-vE);gl_FragColor=vec4(light(vec3(.045,.03,.025),n,v,90.,.8),1.);}`;
+const G0=new THREE.Vector3(.36,.42,.52), root=new THREE.Group();scene.add(root);
+const mk=(fs,u,o)=>new THREE.ShaderMaterial(Object.assign({vertexShader:VS,fragmentShader:fs,uniforms:u,side:THREE.DoubleSide},o));
+const parts={}, pick=[], V=k=>({value:k});
+Object.keys(COW).filter(k=>k.startsWith('m:')).forEach((k,i)=>{const id=k.slice(2),g=geo(k),h=Math.sin(i*12.9898)*.5+.5,h2=Math.sin(i*78.233+1)*.5+.5;
+  const u={uG:V(G0),uTint:V(new THREE.Vector3(.90+.2*h,.88+.22*h2,.88+.2*h2)),uSolid:V(0),uHov:V(0),uBand:V(0),uBandOn:V(0),uXray:V(0),uRg:V(new THREE.Vector2(-9,9))};
+  const ux=Object.assign({},u,{uXray:V(1)}), mat=mk(meatFS,u,{vertexShader:meatVS,transparent:true,depthWrite:false,side:THREE.FrontSide}), xm=mk(meatFS,ux,{vertexShader:meatVS,transparent:true,depthWrite:false,depthFunc:THREE.GreaterDepth,side:THREE.FrontSide});
+  const p=parts[id]={id,g,u,mat,to:0,xr:[],ms:[],mus:COW[k].mus,loose:id==='rest'||id==='cover'};
+  (COW[k].mirror?[1,-1]:[1]).forEach(sg=>{const m=new THREE.Mesh(g,mat);m.scale.z=sg;m.userData.p=id;m.renderOrder=3;root.add(m);p.ms.push(m);pick.push(m);
+    if(p.loose)return;const x=new THREE.Mesh(g,xm);x.scale.z=sg;x.renderOrder=1;x.visible=false;root.add(x);p.xr.push(x)});
+});
+// everything drawn plainly: bones, cartilage, tendons, organs, hooves, eyes
+const both=(k,mat,order)=>{const g=geo(k);return(COW[k].mirror?[1,-1]:[1]).map(sg=>{const m=new THREE.Mesh(g,mat);m.scale.z=sg;m.renderOrder=order;root.add(m);return m})};
+const bones={};Object.keys(COW).filter(k=>/^[bct]:/.test(k)).forEach(k=>{const c={b:[.93,.89,.79],c:[.80,.84,.86],t:[.90,.87,.80]}[k[0]];bones[k]=both(k,mk(boneFS,{uA:V(1),uHorn:V(+(k==='b:skull')),uC:V(new THREE.Vector3(...c))},{}),1)});
+const organs={},pickO=[];Object.keys(ORGANS).forEach(id=>{const glass=id==='diaphragm',u={uC:V(new THREE.Vector3(...ORGANS[id][1])),uHov:V(0),uA:V(glass?.3:1)};const ms=both(id==='udder'?'h:udder':'o:'+id,mk(organFS,u,glass?{transparent:true,depthWrite:false,side:THREE.FrontSide}:{}),glass?4:1);ms.forEach(m=>{m.userData.o=id;m.visible=false;pickO.push(m)});organs[id]={u,ms}});
+both('h:hoof',mk(hoofFS,{},{}),1);both('h:eye',mk(eyeFS,{},{}),1);
+const peelU=V(1), fullU=V(0), hideU=(p,k)=>({uPeel:peelU,uFull:fullU,uK:V(k),uCheek:parts.cheek.u.uSolid,uPass:V(p),uG:V(G0)});
+[['h:skin',0],['h:ear',1],['h:switch',1]].forEach(([k,w])=>{both(k,mk(hideFS,hideU(0,w),{}),0);both(k,mk(hideFS,hideU(1,w),{transparent:true,depthWrite:false}),5)});
+// ground shadow
+const shU={uS:V(.2)};const sh=new THREE.Mesh(new THREE.PlaneGeometry(3.6,1.9),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:shU,vertexShader:VS,fragmentShader:`varying vec2 vU;uniform float uS;void main(){vec2 q=(vU-.5)*2.;float a=exp(-dot(q*vec2(1.5,2.),q*vec2(1.5,2.)));vec2 f=vec2(abs(q.y)-.22,0.);float l=0.;l+=exp(-(pow((q.x-.19)*9.,2.)+pow(f.x*9.,2.)));l+=exp(-(pow((q.x+.53)*9.,2.)+pow(f.x*9.,2.)));gl_FragColor=vec4(.05,.08,.14,uS*(a*.8+l*.9)*(1.-smoothstep(.8,1.,length(q))));}`}));
+sh.rotation.x=-Math.PI/2;sh.position.y=-.801;sh.renderOrder=-1;root.add(sh);
+// ---------- steak face
+const NM=['long','spin','comp','mult','ilio','psoas','glut'],NP=D.np;let WW=24,WH=18;
+function outline(k,s){const K=D.keys[k],S=K.s;if(s<S[0]||s>S[S.length-1])return null;let i=0;while(i<S.length-2&&s>=S[i+1])i++;const t=(s-S[i])/(S[i+1]-S[i]),a=K.p[i],b=K.p[i+1],o=[];for(let j=0;j<NP;j++)o.push([lerp(a[2*j],b[2*j],t),lerp(a[2*j+1],b[2*j+1],t)]);return o}
+function hull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const x=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const L=[],U=[];for(const p of P){while(L.length>1&&x(L[L.length-2],L[L.length-1],p)<=0)L.pop();L.push(p)}for(const p of P.reverse()){while(U.length>1&&x(U[U.length-2],U[U.length-1],p)<=0)U.pop();U.push(p)}U.pop();L.pop();return L.concat(U)}
+function resamp(P,n){const S=[0];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];S.push(S[i]+Math.hypot(b[0]-a[0],b[1]-a[1]))}const T=S[P.length],o=[];let i=0;for(let k=0;k<n;k++){const q=T*k/n;while(S[i+1]<q)i++;const a=P[i],b=P[(i+1)%P.length],t=(q-S[i])/((S[i+1]-S[i])||1);o.push([lerp(a[0],b[0],t),lerp(a[1],b[1],t)])}return o}
+const ROWS=11,tex=new Float32Array(NP*ROWS*4),dt=new THREE.DataTexture(tex,NP,ROWS,THREE.RGBAFormat,THREE.FloatType);dt.minFilter=dt.magFilter=THREE.NearestFilter;
+const FW=small.matches?800:1040,FH=FW*.75,mkRT=(w,h)=>new THREE.WebGLRenderTarget(w,h,{depthBuffer:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter}),rt=mkRT(FW,FH);
+const fU={uD:V(dt),uB:V(NM.concat('hull').map(()=>new THREE.Vector4())),uC:V(new THREE.Vector2()),uBone:V(0),uV:V(new THREE.Vector4()),uF:V(new THREE.Vector4()),uE:V(99),uGap:V(0),uT:V(0),uHl:V(-1),uPx:V(WW/FW),uW:V(new THREE.Vector2(24,18))};
+const faceM=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,uniforms:fU,depthTest:false,depthWrite:false,vertexShader:`out vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`precision highp float;in vec2 q;out vec4 oc;uniform sampler2D uD;uniform vec4 uB[8];uniform vec2 uC;uniform float uBone,uT,uHl,uPx;uniform vec4 uV,uF;uniform float uE,uGap;uniform vec2 uW;`+NOISE+`
+vec2 P(int r,int j){return texelFetch(uD,ivec2(j,r),0).xy;}
+float sd(int r,vec2 p){vec4 b=uB[r];if(b.z<0.)return 50.;vec2 z=abs(p-b.xy)-b.zw;float o=max(z.x,z.y);if(o>4.)return o;
+ vec2 v0=P(r,${NP-1});float d=1e9,s=1.;for(int j=0;j<${NP};j++){vec2 a=P(r,j),e=v0-a,w=p-a,c=w-e*clamp(dot(w,e)/max(dot(e,e),1e-9),0.,1.);d=min(d,dot(c,c));bvec3 k=bvec3(p.y>=a.y,p.y<v0.y,e.x*w.y>e.y*w.x);if(all(k)||all(not(k)))s=-s;v0=a;}return s*sqrt(d);}
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float cap(vec2 p,vec2 a,vec2 b,float r){vec2 e=b-a,w=p-a;return length(w-e*clamp(dot(w,e)/dot(e,e),0.,1.))-r;}
+// a bar along stored points, each with its own thickness
+float pl(int r,int n,vec2 p){float d=1e9;for(int j=1;j<n;j++){vec3 a=texelFetch(uD,ivec2(j-1,r),0).xyz,b=texelFetch(uD,ivec2(j,r),0).xyz;vec2 e=b.xy-a.xy,w=p-a.xy;float t=clamp(dot(w,e)/max(dot(e,e),1e-9),0.,1.);d=min(d,length(w-e*t)-mix(a.z,b.z,t));}return d;}
+vec2 cell(vec2 x){vec2 i=floor(x),f=fract(x);float a=8.,b=8.;for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){vec2 g=vec2(z,y);vec2 o=vec2(h3(vec3(i+g,1.)),h3(vec3(i+g,7.)));float d=length(g+o-f);if(d<a){b=a;a=d;}else if(d<b)b=d;}return vec2(a,b);}
+float vein(vec2 p,float f,float w){vec2 c=cell(p*f);return 1.-smoothstep(0.,w,c.y-c.x);}
+void main(){vec2 p=uC+(q-.5)*uW;
+ vec2 wob=vec2(fbm(vec3(p*.9,uT*.35))-.5,fbm(vec3(p*.9+9.,uT*.35))-.5);
+ vec2 pp=p+wob*.38+(vec2(ns(vec3(p*4.,3.)),ns(vec3(p*4.,8.)))-.5)*.05;
+ // uV: canal height, canal radius, half width of the body, share of disc in the cut
+ vec2 bq=p;float body=50.,canal=50.,bone=50.;if(uBone>.5){
+ bq=p+(vec2(fbm(vec3(p*1.4,uT*.6+3.)),fbm(vec3(p*1.4+5.,uT*.6)))-.5)*.22;
+ float bv=bq.y+3.12,bx=uV.z*mix(.70,1.,smoothstep(-1.7,.9,bv));
+ body=(pow(pow(abs(bq.x)/bx,2.5)+pow(abs(bv)/1.72,2.5),.4)-1.)*1.4;
+ canal=(length((p-vec2(0.,uV.x))/vec2(1.,.88))-uV.y)*.9;
+ float arch=smin(cap(bq,vec2(uV.y+.42,-2.),vec2(uV.y+.50,uV.x+.35),.50),cap(bq,vec2(uV.y+.46,uV.x+.35),vec2(.15,uV.x+uV.y+.62),.46),.5);
+ float wing=pl(8,12,bq),spine=pl(9,5,bq);
+ bone=smin(smin(smin(body,arch,1.1),wing,1.2),spine,.9);bone=max(bone,-canal);}
+ float md=50.,sm_=0.;int mi=-1;float fil=50.;bool loin=uT>13.4;for(int i=0;i<7;i++){float d=sd(i,pp);if(i==5&&uBone<.5)fil=d;else sm_+=exp(-d/.62);if(d<md){md=d;mi=i;}}
+ if(uBone>.5)sm_+=exp(-(bone-(loin?-.12:.15))/.62);
+ md-=.19;
+ float hu=sd(7,p+wob*.25)-.42;
+ float top=smoothstep(-.2,.7,(p.y-uB[7].y)/max(uB[7].w,1.));
+ float un=-.62*log(max(sm_,1e-9));float rim=loin?.36+top*.48+uGap*.45*(1.-top):.62+top*.25,cov=top*(loin?.32:.45);float g_=max(hu-cov,un-rim),e_=clamp(.5-.5*(hu-cov-un+rim)/.5,0.,1.);float out_=min(g_+.5*e_*(1.-e_),fil-.38);
+ float shape=out_;if(uBone>.5)shape=max(max(smin(uT<13.4?min(out_,md-.05):out_,bone-.10,uT<13.4?1.3:.8),bq.x-uE),-(canal+.09));
+ shape=max(shape,-(p.x+.02));
+ float al=1.-smoothstep(-uPx,uPx,shape);if(al<=0.){oc=vec4(0.);return;}
+ // fat
+ float fn=fbm(vec3(p*2.2,uT));vec3 fat=mix(vec3(.93,.84,.74),vec3(.985,.945,.885),fn);
+ fat=mix(fat,vec3(.93,.70,.62),smoothstep(.62,.8,fbm(vec3(p*3.7,uT+5.)))*.35);
+ fat*=.95+.07*ns(vec3(p*26.,2.));
+ vec3 col=fat;float isM=0.;
+ if(md<.0){isM=1.;
+  float coarse=mi==1?2.6:mi==5?6.2:mi==3?3.2:4.2, amt=mi==0?.52:mi==1?.80:mi==2?.60:mi==5?.12:mi==6?.32:.38;
+  vec3 dk=mi==1?vec3(.50,.065,.075):mi==5?vec3(.60,.095,.10):mi==2||mi==3?vec3(.52,.07,.08):vec3(.62,.10,.105);
+  vec3 lt=mi==1?vec3(.70,.14,.13):mi==5?vec3(.76,.19,.17):vec3(.80,.20,.18);
+  vec2 w2=p+wob*1.6;vec2 c=cell(w2*coarse);float gr=c.y-c.x;
+  float id=h3(vec3(floor(w2*coarse),3.));
+  col=mix(dk,lt,.35+.45*fbm(vec3(p*1.3,uT*.5+float(mi)))+.25*(fbm(vec3(p*7.,1.))-.4));
+  col=mix(col*1.13,col,smoothstep(0.,.16,gr));col*=.95+.10*ns(vec3(p*34.,4.));
+  // marbling: thin branching threads that fade in and out
+  vec2 m1=p*vec2(1.,1.12)+wob*2.6+float(mi)*3.;float z=uT*.55;
+  float th=smoothstep(.36,.66,fbm(vec3(p*.62+float(mi)*5.,z))+amt*.26);
+  float r1=1.-abs(2.*fbm(vec3(m1*.85,z))-.98);float r2=1.-abs(2.*fbm(vec3(m1*2.0+4.,z+2.))-.98);
+  float mv=smoothstep(.945,.985,r1)*th*1.0+smoothstep(.955,.99,r2)*th*(.45+amt*.6);
+  mv+=smoothstep(.80,.88,ns(vec3(m1*3.1,z*2.)))*th*amt*.75;
+  col=mix(col,vec3(.955,.86,.79),clamp(mv*(.35+amt*.8),0.,.93));
+  if(mi==1){float lm=smoothstep(.62,.92,vein(p*vec2(.55,1.6)+wob*1.4,1.25,.16));col=mix(col,vec3(.94,.82,.75),lm*.5);}
+  col=mix(col,col*.80,1.-smoothstep(0.,.22,-md));col=mix(col,vec3(.93,.80,.74),1.-smoothstep(0.,.055,-md));
+ }
+ if(uBone>.5&&bone<0.){isM=0.;float dp=-bone;
+  float inb=smoothstep(.25,-.35,body)*smoothstep(uV.x-.2,uV.x-1.1,p.y),ct=mix(.17,.10,inb);
+  float dense=exp(-dot((p-vec2(uV.y+.5,uV.x+.25))*vec2(.95,.75),(p-vec2(uV.y+.5,uV.x+.25))*vec2(.95,.75)));
+  // sponge: a pale net of fine struts with red marrow in the gaps
+  vec2 q1=p+wob*.5;vec2 k1=cell(q1*vec2(5.6,6.6)),k2=cell(q1*11.5+3.);
+  float net=max(1.-smoothstep(.05,.30,k1.y-k1.x),.8*(1.-smoothstep(.05,.34,k2.y-k2.x)));
+  float bl=fbm(vec3(p*1.25,uT+2.)),b2=fbm(vec3(p*3.1+7.,uT));
+  vec3 mar=mix(vec3(.50,.10,.11),vec3(.76,.34,.29),smoothstep(.30,.68,b2*.7+bl*.3));
+  vec3 str=mix(vec3(.95,.84,.73),vec3(.89,.69,.60),bl);
+  vec3 sc=mix(mar,str,clamp(net*.74+.06+.45*smoothstep(.48,.72,bl),0.,1.));
+  vec3 cb=mix(vec3(.95,.90,.80),vec3(.89,.80,.72),fbm(vec3(p*3.6,4.)));cb*=.96+.07*ns(vec3(p*22.,8.));
+  col=mix(cb,sc,smoothstep(ct*.8,ct*2.3,dp)*(1.-dense*.86));
+  // hard shell, brightest just under the surface, with a thin grey-blue skin
+  col=mix(col,vec3(.975,.945,.875),(1.-smoothstep(ct*.55,ct*1.25,dp))*.92);
+  col=mix(col,vec3(.66,.58,.62),(1.-smoothstep(.0,.08,dp))*.75);
+  // between two vertebrae the knife meets the disc: pale rings around a soft core
+  float ring=.5+.5*sin(body*34.+fbm(vec3(p*1.6,1.))*7.);vec3 dc=mix(mix(vec3(.87,.85,.81),vec3(.95,.93,.88),ring),vec3(.91,.82,.74),smoothstep(-.55,-1.1,body));dc*=.95+.08*fbm(vec3(p*5.,9.));
+  col=mix(col,dc,uV.w*smoothstep(.02,-.12,body));
+  col*=.965+.05*ns(vec3(p.x*1.5,p.y*26.,1.));}
+ // lining of the spinal canal
+ if(uBone>.5)col=mix(vec3(.86,.78,.76),col,smoothstep(-.09,.05,canal));
+ // the filet: fine even grain, short creases, a few thin threads, and a small side muscle behind a pale seam
+ if(mi==5&&isM>.5){vec2 q=vec2(p.x*.985+p.y*.17,p.y*.985-p.x*.17)+wob*.5;
+  vec2 e=uF.zw-uF.xy,n=normalize(vec2(-e.y,e.x));float t=dot(p-uF.xy,e)/max(dot(e,e),1e-4),ds=dot(p-uF.xy,n)+sin(clamp(t,0.,1.)*3.1416)*.30*length(e)*.3+(fbm(vec3(p*1.5,6.))-.5)*.35;
+  float side=smoothstep(-.03,.03,ds);
+  float tone=fbm(vec3(p*.9,uT*.4+11.))*.7+fbm(vec3(p*3.4,2.))*.3;
+  col=mix(vec3(.60,.095,.10),vec3(.82,.265,.225),smoothstep(.28,.72,tone)*.75+smoothstep(.1,1.3,-md)*.22);
+  col*=mix(.88,1.,side);
+  vec2 g1=cell(q*vec2(8.5,11.)),g2=cell(q*vec2(17.,21.)+5.);
+  col*=.90+.11*smoothstep(.02,.26,g1.y-g1.x);col*=.95+.06*smoothstep(.02,.3,g2.y-g2.x);col+=(ns(vec3(p*38.,4.))-.5)*.045;
+  float cr=smoothstep(.66,.84,ns(vec3(q.x*1.5+3.,q.y*8.5,uT*.7)))*smoothstep(.42,.62,fbm(vec3(p*1.1,uT+8.)));col*=1.-.17*cr;col+=vec3(.05,.03,.03)*smoothstep(.70,.86,ns(vec3(q.x*1.5+3.,q.y*8.5+.7,uT*.7)))*.8;
+  float br=smoothstep(.46,.66,ns(vec3(p*2.3,uT*.6+4.)));
+  float th=smoothstep(.952,.988,1.-abs(2.*ns(vec3(q*vec2(1.5,.55)+4.+wob*.8,uT*.5))-1.))*br;
+  th+=smoothstep(.80,.90,ns(vec3(q*vec2(7.5,3.),uT*1.3)))*smoothstep(.5,.66,fbm(vec3(p*.8+2.,uT)))*.55;
+  col=mix(col,vec3(.93,.76,.69),clamp(th,0.,1.)*.62);
+  float sw=.035+.17*pow(abs(clamp(t,0.,1.)*2.-1.),4.),sm2=1.-smoothstep(sw,sw+.05,abs(ds));col=mix(col,mix(vec3(.93,.80,.73),fat,.4),sm2*.92);
+  col=mix(col,col*.80,1.-smoothstep(0.,.20,-md));col=mix(col,vec3(.90,.80,.79),1.-smoothstep(0.,.06,-md));}
+ // shreds of meat left in the fat along the bone
+ if(isM<.5&&loin&&uBone>.5&&bone>0.){float sh_=smoothstep(.60,.74,fbm(vec3(p*vec2(4.6,7.5),uT*2.)))*smoothstep(.55,.12,bone);col=mix(col,vec3(.72,.24,.21),sh_*.6);}
+ // surface wetness
+ float hx=fbm(vec3(p*5.+vec2(.05,0.),2.))-fbm(vec3(p*5.-vec2(.05,0.),2.)),hy=fbm(vec3(p*5.+vec2(0.,.05),2.))-fbm(vec3(p*5.-vec2(0.,.05),2.));
+ float sp_=pow(clamp(.5+hx*3.2+hy*3.6,0.,1.),5.);col+=sp_*.16;
+ col*=.80+.20*smoothstep(0.,.30,-shape);
+ if(uHl>=0.){float on=(mi==int(uHl+.5)&&isM>.5)?1.:0.;col=mix(mix(vec3(dot(col,vec3(.33))),col,.35)*.55+.28,col*1.06,on);}
+ oc=vec4(clamp(col,0.,1.),al);}`});
+const fs=new THREE.Scene(),fc=new THREE.Camera();const fq=new THREE.Mesh(new THREE.PlaneGeometry(2,2),faceM);fq.frustumCulled=false;fs.add(fq);
+const fctx=$('#face').getContext('2d');$('#face').width=FW;$('#face').height=FH;const sized=(w,h,t)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');return{w,h,rt:t,c,x,px:new Uint8Array(w*h*4),img:x.createImageData(w,h)}},FINE=sized(FW,FH,rt),FAST=sized(FW/2.5|0,FH/2.5|0,mkRT(FW/2.5|0,FH/2.5|0)); // FAST: while the knife moves
+let cur={}, fcx=0,fcy=0;
+function setFace(){const s=S.s;cur={};let all=[],top=[];NM.forEach((k,i)=>{let P=outline(k,s);if(k==='comp'&&P&&s>8.4)P=null;if(k==='psoas'&&(s<13.4||S.cut==='de-roastbeef'&&!S.bone)||k==='glut'&&s<17.7||k==='spin'&&s>12.95||k==='ilio'&&s>15.1)P=null;const b=fU.uB.value[i];if(!P){b.set(0,0,-1,-1);return}
+    cur[k]=P;put(i,P,b);all=all.concat(P);if(k!=='psoas')top=top.concat(P)});
+  // rib or transverse process follows the underside of the top muscles
+  const L=[],n=12,gap=Math.abs(s-Math.round(s)),um=s<13.4?Math.max(...top.map(p=>p[0]))+.9:interp([[13.4,8],[16,11.5],[18.8,9.5]],s)*(1-.45*clamp((gap-.3)/.2,0,1));
+  for(let j=0;j<n;j++){const u=lerp(1.4,um,j/(n-1));let lo=9;for(let k=0;k<top.length;k++)if(Math.abs(top[k][0]-u)<1.3)lo=Math.min(lo,top[k][1]);L.push([u,lo===9?null:lo])}
+  for(let j=0;j<n;j++)if(L[j][1]===null)L[j][1]=j?L[j-1][1]:0;
+  for(let r=0;r<3;r++)for(let j=1;j<n-1;j++)L[j][1]=Math.min(L[j][1],(L[j-1][1]+L[j+1][1])/2+.05);
+  const loin=s>=13.4,mid=Math.abs(s-Math.round(s)),sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)},cy=loin?-.72:-.95,cr=loin?.98:.80;
+  // the wing or rib grows out of the arch, thins, and ends in a blunt, slightly wider tip
+  L.forEach((p,j)=>{const t=j/(n-1);p[1]=lerp(loin?-.62:-1.15,p[1]-(loin?.62:.74),sm(0,.36,t));const w=loin?lerp(.62,.43,sm(0,.45,t))+.13*sm(.72,.93,t):lerp(.66,.50,sm(0,.35,t));
+    const o=(8*NP+j)*4;tex[o]=p[0];tex[o+1]=p[1];tex[o+2]=w});
+  const near=top.filter(p=>p[0]<3.2).map(p=>p[1]),tip=Math.min(loin?99:interp([[5,16.2],[7,13.3],[9.5,11],[12,8.7],[13.4,7.6]],s),Math.max(...near)+(loin?.25:.5));
+  for(let j=0;j<5;j++){const t=j/4,o=(9*NP+j)*4;tex[o]=0;tex[o+1]=lerp(cy+cr+.55,tip-.3,t);tex[o+2]=lerp(.52,.34,sm(0,.5,t))+(loin?.12:.06)*sm(.7,1,t)}
+  if(cur.psoas){const P=cur.psoas,us=P.map(p=>p[0]),a=Math.min(...us),b=Math.max(...us),x=lerp(a,b,.31),hi=P.filter(p=>p[0]<a+.9).reduce((q,p)=>p[1]>q[1]?p:q),lo=P.filter(p=>Math.abs(p[0]-x)<.7).reduce((q,p)=>p[1]<q[1]?p:q);fU.uF.value.set(hi[0]+.1,hi[1]+.2,lo[0],lo[1]-.2)}
+  fU.uV.value.set(cy,cr,loin?2.45:2.05,sm(.38,.47,mid));fU.uGap.value=clamp((mid-.3)/.2,0,1);fU.uE.value=loin?99:um-.1; // a rib ends in a saw cut
+  let H=all.slice();H.push([.1,Math.min(...top.map(p=>p[1]))+.6],[.1,Math.max(...top.map(p=>p[1]))-.3]);H=resamp(hull(H),NP);for(let q=0;q<4;q++)H=H.map((p,j)=>{const a=H[(j+NP-1)%NP],b=H[(j+1)%NP];return[(a[0]+2*p[0]+b[0])/4,(a[1]+2*p[1]+b[1])/4]});put(7,H,fU.uB.value[7]);
+  if(S.bone)H=H.concat(L.map(p=>[p[0],p[1]-.6]),[[0,-4.9],[2,-4.9]]);
+  const xs=H.map(p=>p[0]),ys=H.map(p=>p[1]);fcx=(Math.min(...xs)+Math.max(...xs))/2-.6;fcy=(Math.min(...ys)+Math.max(...ys))/2;WH=Math.max(18,Math.max(...ys)-Math.min(...ys)+5.2);WW=WH*4/3;fcx=Math.min(fcx,WW*.3);fU.uW.value.set(WW,WH);
+  dt.needsUpdate=true;fU.uC.value.set(fcx,fcy);fU.uT.value=s;fU.uBone.value=S.bone;fU.uHl.value=S.mus?NM.indexOf(S.mus):-1;faceDirty=true;labels()}
+function put(r,P,b){let a=1e9,c=1e9,d=-1e9,e=-1e9;P.forEach((p,j)=>{const o=(r*NP+j)*4;tex[o]=p[0];tex[o+1]=p[1];a=Math.min(a,p[0]);d=Math.max(d,p[0]);c=Math.min(c,p[1]);e=Math.max(e,p[1])});b.set((a+d)/2,(c+e)/2,(d-a)/2,(e-c)/2)}
+let faceDirty=true;
+let sliding=0,settle=0;
+function drawFace(){faceDirty=false;const f=sliding?FAST:FINE,{w,h,px}=f;clearTimeout(settle);if(sliding)settle=setTimeout(()=>{sliding=0;faceDirty=true},140);
+  fU.uPx.value=WW/w;R.setRenderTarget(f.rt);R.setClearColor(0,0);R.clear();R.render(fs,fc);R.readRenderTargetPixels(f.rt,0,0,w,h,px);R.setRenderTarget(null);slabM.forEach(m=>m.material.uniforms.t.value=f.rt.texture);
+  const o=f.img.data,row=w*4;for(let y=0;y<h;y++)o.set(px.subarray((h-1-y)*row,(h-y)*row),y*row);if(f===FINE)fctx.putImageData(f.img,0,0);else{f.x.putImageData(f.img,0,0);fctx.clearRect(0,0,FW,FH);fctx.drawImage(f.c,0,0,FW,FH)}}
+const cen=P=>{let x=0,y=0;P.forEach(p=>{x+=p[0];y+=p[1]});return[x/P.length,y/P.length]};
+function labels(){const X=u=>200+(u-fcx)/WW*400,Y=v=>150-(v-fcy)/WH*300;let h='';const lab=(k,a,b,anc)=>{const t=FACE[k].n;h+=`<line x1="${X(a[0]).toFixed(1)}" y1="${Y(a[1]).toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/><text x="${(b[0]+(anc==='end'?-4:anc==='start'?4:0)).toFixed(1)}" y="${(b[1]+(anc==='middle'?-5:4)).toFixed(1)}" text-anchor="${anc}">${t}</text>`};
+  const c=cur;['long','psoas','glut'].forEach(k=>{if(!c[k])return;const m=cen(c[k]),w=fU.uB.value[NM.indexOf(k)];if(w.w>1.05)h+=`<text class="on" text-anchor="middle" x="${X(m[0]).toFixed(1)}" y="${(Y(m[1])+5).toFixed(1)}">${FACE[k].n}</text>`;else lab(k,m,[X(m[0])+58,Y(m[1])+24],'start')});
+  if(c.spin&&S.s<12.95){const P=c.spin,a=P.reduce((q,p)=>p[1]>q[1]?p:q),m=cen(P);const at=[lerp(a[0],m[0],.6),lerp(a[1],m[1],.55)];lab('spin',at,[X(at[0])+34,Y(a[1])-19],'start')}
+  const lx=X(0)-10;
+  if(c.mult){const m=cen(c.mult);lab('mult',m,[lx,Y(m[1])+(c.comp?30:8)],'end')}
+  if(c.comp){const m=cen(c.comp);lab('comp',m,[lx,Y(m[1])-6],'end')}
+  if(c.ilio&&S.s<15.2){const m=cen(c.ilio);lab('ilio',m,[Math.min(X(m[0])+16,338),Y(m[1])+(S.bone?52:36)],'middle0');}
+  h=h.replace(/text-anchor="middle0"/,'text-anchor="middle" dy="13"');
+  h+=`<line class="bar" x1="14" x2="${(14+5/WW*400).toFixed(1)}" y1="286" y2="286"/><text x="14" y="279">5 ${L.ui.cm}</text>`;$('#facel').innerHTML=h}
+function inside(P,x,y){let r=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>y)!==(P[j][1]>y)&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])r=!r;return r}
+// ---------- floating slice: real size, lifted out of the back
+const slab=new THREE.Group(),slabM=[];for(let i=0;i<15;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.24,.18),new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,uniforms:{t:V(rt.texture),k:V(i===14?1:.62+.02*i),o:V(1)},vertexShader:VS,fragmentShader:`varying vec2 vU;uniform sampler2D t;uniform float k,o;void main(){vec4 c=texture2D(t,vU);if(c.a<.5)discard;gl_FragColor=vec4(c.rgb*k,o);}`}));m.position.z=-.028+i*.002;m.renderOrder=8;slab.add(m);slabM.push(m)}
+slab.visible=false;scene.add(slab);
+// ---------- state
+const ALL=CUTS.concat(DE_CUTS), S={sys:'us',cut:'ribeye',view:'cut',s:9.2,bone:0,mus:null,hov:null,tip:'',org:null,cover:false}, byId=Object.fromEntries(ALL.map(c=>[c.id,c])), owner={}, ownerDe={backribs:'de-hochrippe'};
+CUTS.slice().reverse().forEach(c=>{if(c.id!=='t-bone'&&c.id!=='porterhouse')c.p.forEach(p=>owner[p]=c.id)});owner.long_loin=owner.mult_loin=owner.ilio_loin='strip';owner.psoas='tenderloin';
+DE_CUTS.forEach(c=>c.p.forEach(p=>ownerDe[p]=c.id));DE_CUTS.filter(c=>c.p.length===1).forEach(c=>ownerDe[c.p[0]]=c.id);
+const own=()=>S.sys==='de'?ownerDe:owner;
+const ZNS={de:BACK.de.map(b=>['de-'+b[0].toLowerCase(),b[1],b[2]]),us:[['chuck-eye',5,5.5],['ribeye',5.5,12.5],['strip',12.5,13.4],['t-bone',13.4,15.25],['porterhouse',15.25,18.8]]};
+const zoneIn=(k,s)=>ZNS[k].find(z=>s<z[2])||ZNS[k][ZNS[k].length-1], zone=s=>zoneIn(S.sys,s), onBack=()=>ZNS[S.sys].some(z=>z[0]===S.cut);
+const PM={long:s=>s<5.5?'long_chuck':s<12.5?'long_rib':'long_loin',spin:s=>s<5.5?'spin_chuck':'spin_rib',comp:s=>s<5.5?'comp_chuck':'comp_rib',mult:s=>s<5.5?'mult_chuck':s<12.5?'mult_rib':'mult_loin',ilio:s=>s<5.5?'ilio_chuck':s<12.5?'ilio_rib':'ilio_loin',psoas:()=>'psoas',glut:()=>'sirloin'};
+let dirty=true;const wake=()=>{dirty=true};
+function targets(){const c=byId[S.cut],sel=new Set(c.p.map(p=>p==='glut'?'sirloin':p));const only=S.mus&&onBack()?PM[S.mus](S.s):null;
+  for(const k in parts){const p=parts[k];let to=S.view==='hide'||S.view==='organs'?0:S.view==='all'?(k==='cover'?+S.cover:1):sel.has(k)?(only&&only!==k?.0:1):0;if(S.cut==='porterhouse'&&k==='sirloin'&&!only&&S.view==='cut')to=0;
+    p.to=to;const rg=c.rg&&S.view==='cut'&&sel.has(k)?[Xs(c.rg[1]),Xs(c.rg[0])]:[-9,9];p.u.uRg.value.set(...rg);p.xr.forEach(x=>x.visible=(S.view==='cut'||S.view==='hide')&&k!=='neck'&&k!=='cheek'&&sel.has(k)&&(!only||only===k)&&!(c.id==='porterhouse'&&k==='sirloin'));
+    p.vis=S.view==='hide'?sel.has(k):S.view==='organs'?false:!p.loose||S.view==='all'&&(k!=='cover'||S.cover);const b=onBack()&&S.view==='cut'&&sel.has(k);p.u.uBandOn.value=b?1:0;p.u.uBand.value=Xs(S.s)}
+  peelTo=S.view==='hide'?0:1;fullTo=S.view==='all'||S.view==='organs'?1:0;for(const k in organs)organs[k].ms.forEach(m=>m.visible=S.view==='organs'||S.view==='hide'&&k==='udder');if(S.view!=='organs')S.org=null;$('#cover').hidden=S.view!=='all';wake()}
+let peelTo=1,fullTo=0;
+// ---------- camera
+const C={az:38,el:24,d:3,t:new THREE.Vector3(.02,.1,0)},T={az:38,el:24,d:3,t:new THREE.Vector3(.02,.1,0)};
+// distance at which the whole animal fits beside the cut list, for a given turn
+function fit(az,el){const w=stage.clientWidth,h=stage.clientHeight,t=Math.tan(Math.PI/12),c=Math.abs(Math.cos(az*Math.PI/180)),s=Math.abs(Math.sin(az*Math.PI/180)),W=2.44*c+.84*s,H=(back()?2.08:1.62)+.35*Math.abs(Math.sin(el*Math.PI/180)),fw=small.matches?w-20:w-205,fh=small.matches?h-70:h-40;
+  return Math.max(W/(2*t*fw/h),H/(2*t*fh/h))+.34*c+.85*s}
+const back=()=>onBack()&&S.view==='cut';
+function flyTo(v){let az=v[0];while(az-C.az>180)az-=360;while(az-C.az<-180)az+=360;T.az=az;T.el=v[1];T.d=fit(v[0],v[1]);T.t.set(.02,back()?.12:-.04,0);wake()}
+function goView(){touched=false;if(S.view==='cut')flyTo(byId[S.cut].v);else flyTo([32,14])}
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;
+  const l=small.matches?0:Math.min(170,w*.2);cam.setViewOffset(w,h,-l*.56,0,w,h);cam.updateProjectionMatrix();wake()};
+let touched=false;new ResizeObserver(()=>{size();if(!touched)goView()}).observe(stage);
+const ptr=new Map();let moved=0,pinch=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=0;cv.classList.add('drag')});
+cv.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p){hover(e);return}const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);if(moved>6)touched=true;
+  if(ptr.size===2){const[a,b]=[...ptr.values()],q=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)T.d=clamp(T.d*pinch/q,.7,7);pinch=q}else{T.az-=dx*.32;T.el=clamp(T.el+dy*.28,-60,85)}wake()});
+const up=e=>{const had=ptr.delete(e.pointerId);pinch=0;if(!ptr.size)cv.classList.remove('drag');if(had&&moved<7&&e.type==='pointerup'){const h=ray(e);if(S.view==='organs'){S.org=h&&h.o!==S.org?h.o:null;S.at=h&&h.at;wake()}else if(h&&h.c){if(S.view==='hide')S.view='cut';choose(h.c,false)}}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{S.hov=null;S.tip='';S.ho=null;hovTag();wake()});
+cv.addEventListener('wheel',e=>{e.preventDefault();T.d=clamp(T.d*Math.exp(e.deltaY*.0012),.7,7);wake()},{passive:false});
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,6],ArrowDown:[0,-6]}[e.key];if(k){T.az+=k[0];T.el=clamp(T.el+k[1],-60,85);e.preventDefault();wake()}else if(e.key==='+'||e.key==='-'){T.d=clamp(T.d*(e.key==='+'?.9:1.1),.7,7);wake()}});
+const rc=new THREE.Raycaster(),mp=new THREE.Vector2();
+function ray(e){const r=cv.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);rc.setFromCamera(mp,cam);
+  if(S.view==='organs'){const a=rc.intersectObjects(pickO.filter(m=>m.visible),false),h=a.find(x=>x.object.userData.o!=='diaphragm')||a[0];return h?{o:h.object.userData.o,at:h.point.clone()}:null}
+  const h=rc.intersectObjects(pick.filter(m=>{const p=parts[m.userData.p];return!p.loose||S.view==='all'&&p.to>0}),false);if(!h.length)return null;
+  const c=byId[S.cut],de=S.sys==='de',s=S.view==='cut'&&h.find(x=>c.p.includes(x.object.userData.p)),q=s||h[0],p=q.object.userData.p,m=parts[p].mus.find(x=>q.faceIndex<x[1])[L.latin?2:0];
+  return{m,c:s&&!(de&&onBack())?S.cut:de&&/_(chuck|rib|loin)$/.test(p)?zone(clamp(sOf(q.point.x),5,18.7))[0]:own()[p]||null}}
+let hq=null;function hover(e){if(e.pointerType==='touch')return;hq=e;wake()}
+// ---------- tags
+const tags=$('#tags'),mkTag=c=>{const d=document.createElement('div');d.className='tag '+c;d.innerHTML='<span></span>';d.hidden=true;tags.append(d);return d},tCut=mkTag('cut'),tHov=mkTag('hov'),tA=mkTag(''),tB=mkTag(''),tOrg=mkTag('org'),v3=new THREE.Vector3();
+const proj=(x,y,z)=>{v3.set(x,y,z).project(cam);const w=stage.clientWidth,h=stage.clientHeight;return[(v3.x*.5+.5)*w,(.5-v3.y*.5)*h]};
+const place=(t,p,txt)=>{t.hidden=!p;if(p){t.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`;if(txt!=null&&t.firstChild.textContent!==txt)t.firstChild.textContent=txt}};
+// the point of a muscle nearest to its middle, so the line ends on meat even where the muscle is curved
+function anchor(p){if(p.at)return p.at;const c=p.g.boundingSphere.center,a=p.g.attributes.position,v=new THREE.Vector3();let d=9;p.at=c.clone();for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i);const q=Math.hypot(v.x-c.x,v.y-c.y)-.15*(v.z-c.z);if(q<d){d=q;p.at.copy(v)}}return p.at}
+let hxy=[0,0];function hovTag(){const c=S.hov&&byId[S.hov];const t=S.tip;place(tHov,t?hxy:null);if(t)tHov.firstChild.innerHTML=(c?`<b>${c.n}</b>`:'')+(c&&t===c.n?'':`<i>${t}</i>`);cv.style.cursor=t&&!ptr.size?'pointer':''}
+function overlay(){const g=S.org&&ORGANS[S.org];document.querySelectorAll('.brand,.lang').forEach(e=>e.classList.toggle('off',!!g&&small.matches));place(tOrg,g?proj(S.at.x,S.at.y,S.at.z):null);if(g&&tOrg.dataset.o!==S.org){tOrg.dataset.o=S.org;tOrg.firstChild.innerHTML=`<b>${g[0]}</b>${g[2]}`}
+  if(g){const w=stage.clientWidth,e=tOrg.firstChild,q=proj(S.at.x,S.at.y,S.at.z),hw=e.offsetWidth/2+8;if(small.matches){tOrg.style.transform='none'}else tOrg.style.transform=`translate(${clamp(q[0],hw,w-hw).toFixed(1)}px,${Math.max(q[1]-14,e.offsetHeight+8).toFixed(1)}px)`}
+  const back=onBack()&&S.view==='cut',ln=$('#leadl'),c=byId[S.cut],near=Math.cos(C.az*Math.PI/180)>=0?1:-1;
+  if(back){const a=proj(Xs(S.s),Y0(S.s)+.10,.02*near),b=proj(slab.position.x,slab.position.y,slab.position.z);
+    place(tCut,null);ln.style.display='';ln.setAttribute('x1',a[0]);ln.setAttribute('y1',a[1]);ln.setAttribute('x2',b[0]);ln.setAttribute('y2',b[1]+18);
+    const rr=S.cut==='ribeye'?[6,12]:S.cut==='chuck-eye'?[1,5]:c.rr;const f=(t,i)=>{const q=D.ribs[i];place(t,proj(q[0],q[1],(q[2]+.03)*near),tr('rib',i))};
+    if(rr&&!small.matches){f(tA,rr[0]);rr[1]?f(tB,rr[1]):place(tB,null)}else{place(tA,null);place(tB,null)}
+  }else{place(tA,null);place(tB,null);
+    if(S.view==='all'||S.view==='organs'){place(tCut,null);ln.style.display='none';return}
+    const bs=anchor(parts[c.p[0]]),a=proj(bs.x,bs.y,bs.z*near);const b=[a[0],Math.max(a[1]-stage.clientHeight*.27,small.matches?64:44)];
+    place(tCut,b,c.n);ln.style.display='';ln.setAttribute('x1',a[0]);ln.setAttribute('y1',a[1]);ln.setAttribute('x2',b[0]);ln.setAttribute('y2',b[1]+14)}}
+// ---------- frame loop, draws only when something changed
+let lt=0;function frame(t){requestAnimationFrame(frame);const dtm=Math.min((t-lt)/1000,.05);lt=t;if(document.hidden)return;
+  if(hq){const e=hq;hq=null;const r=cv.getBoundingClientRect();hxy=[e.clientX-r.left,e.clientY-r.top];const h=ptr.size?null:ray(e),id=h&&h.c||null;S.tip=!h?'':h.o?ORGANS[h.o][0]:h.m+(id?'':', '+L.ui.nocut);S.ho=h&&h.o;if(id!==S.hov||S.view==='organs'){S.hov=id;dirty=true}hovTag()}
+  if(!dirty&&!faceDirty)return;dirty=false;
+  if(faceDirty)drawFace();
+  const k=calm||BOOT?1:1-Math.exp(-dtm*6.5);let mv=0;const ap=(o,f,to,e)=>{const d=to-o[f];if(Math.abs(d)>e){o[f]+=d*k;mv=1}else o[f]=to};
+  ['az','el'].forEach(f=>ap(C,f,T[f],.02));ap(C,'d',T.d,.0008);['x','y','z'].forEach(f=>ap(C.t,f,T.t[f],.0003));
+  const hp=S.hov?byId[S.hov].p:[];$('#cover').setAttribute('aria-pressed',S.cover);
+  for(const n in parts){const p=parts[n],u=p.u;ap(u.uSolid,'value',p.to,.012);ap(u.uHov,'value',S.hov&&hp.includes(n)&&own()[n]===S.hov&&!(S.view==='cut'&&S.hov===S.cut)?1:0,.02);const so=u.uSolid.value>.45,vis=p.vis!==false||u.uSolid.value>.02;
+    p.mat.depthWrite=so;p.ms.forEach(m=>{m.visible=vis;m.renderOrder=so?2:4})}
+  ap(peelU,'value',peelTo,.004);ap(fullU,'value',fullTo,.004);for(const k in organs)ap(organs[k].u.uHov,'value',S.view==='organs'&&(S.org===k||S.ho===k)?1:0,.02);
+  const a=C.az*Math.PI/180,e=C.el*Math.PI/180,near=Math.cos(a)>=0?0:1,open=S.view==='organs';
+  for(const b in bones)bones[b].forEach((m,i)=>m.visible=b==='b:skull'||peelU.value>.03&&(b[0]!=='t'||S.view==='all')&&!(open&&/ribs$/.test(b)&&i===near));
+  cam.position.set(C.t.x+C.d*Math.cos(e)*Math.sin(a),C.t.y+C.d*Math.sin(e),C.t.z+C.d*Math.cos(e)*Math.cos(a));cam.lookAt(C.t);cam.updateMatrixWorld();
+  slab.visible=onBack()&&S.view==='cut';if(slab.visible){const x=Xs(S.s);slab.position.set(x+.02,Y0(S.s)+.36,0);const sc=small.matches?1.15:1.25;slab.scale.set(sc*WH/18,sc*WH/18,sc);slab.rotation.set(0,0,0);const w=((C.az%360)+360)%360,face=w>270?w-360:w;slab.rotation.order='YXZ';slab.rotation.y=(face+(Math.sin(a)>=0?-1:1)*-16)*Math.PI/180;slab.rotation.x=-(C.el*.55)*Math.PI/180}
+  R.render(scene,cam);overlay();if(mv)dirty=true}
+// ---------- panel
+const rn=s=>{const i=Math.round(s);return s<13.45?tr('rib',i):tr('lumbar',clamp(i-13,1,6))};
+function tell(){const s=S.s;if(!S.bone&&S.sys==='us'&&s>=13.4)return L.ui.off;if(S.bone&&Math.abs(s-Math.round(s))>.4)return L.ui.disc+(s>13.4?' '+L.ui.short:'');if(S.cut!=='ribeye')return'';return s<8?L.ui.yours1:s<10.7?L.ui.yours2:L.ui.yours3}
+function panel(full){const c=byId[S.cut],bk=onBack();$('#name').textContent=c.n;$('#name').lang=c.sys==='de'?'de':'en';$('#de').innerHTML=also(c,bk);
+  $('#steak').hidden=!bk;$('#tray').classList.toggle('onback',bk);$('#partsec').hidden=!bk;
+  if(bk){$('#so').textContent=rn(S.s);const ks=NM.filter(k=>cur[k]&&!(k==='ilio'&&S.s>15.2)&&!(k==='spin'&&S.s>12.95)),key=ks.join()+S.mus;if($('#parts').dataset.k!==key){$('#parts').dataset.k=key;const f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.m:null;$('#parts').innerHTML=ks.map(k=>`<li><button type="button" data-m="${k}" aria-pressed="${S.mus===k}"><span><b>${FACE[k].n}</b>${FACE[k].lat!==FACE[k].n?`<i>${FACE[k].lat}</i>`:''}</span><span>${FACE[k].t}</span></button></li>`).join('');if(f){const b=$(`#parts [data-m=${f}]`);b&&b.focus()}}
+    ruler()}
+  const t=tell();$('#tell').hidden=!t;$('#tell').innerHTML=t;
+  if(full){$('#facts').innerHTML=[[L.ui.where,c.w],[L.ui.job,c.j],[L.ui.plate,c.l],[L.ui.cook,c.c]].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');names(c);rank(c);list();
+    document.querySelectorAll('#cuts button').forEach(b=>{const on=b.dataset.c===c.id;b.setAttribute('aria-pressed',on);if(on&&(small.matches||BOOT)){const n=$('#cuts');small.matches?n.scrollTo({left:b.offsetLeft-60,behavior:BOOT||calm?'auto':'smooth'}):0}})}
+  document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view))}
+// ---------- other countries
+const link=id=>`<button type="button" class="lk" data-go="${id}"${byId[id].sys==='de'?' lang="de"':' lang="en"'}>${byId[id].n}</button>`, usAt=s=>S.sys==='de'&&!S.bone&&s>=13.4?'strip':zoneIn('us',s)[0], deAt=s=>zoneIn('de',s)[0];
+// German names of a US cut, the first one as a link when it is a German cut in the list
+const deNames=c=>{const n=c.eu.de,g=c.eu.g[0];if(!n)return'';const own=g&&byId[g].n;return n.split(', ')[0]===own?link(g)+(n.slice(own.length)?`<span lang="de">${n.slice(own.length)}</span>`:''):''};
+function also(c,bk){if(c.sys==='de'){const u=bk?[usAt(S.s)]:c.us;return(c.a?tr('also',`<b lang="de">${c.a}</b>`)+' ':'')+tr(bk?'slice_us':'in_us',u.map(link).join(', '))}
+  if(L.home!=='de'){const n=c.eu[L.home];return n?tr('butcher',`<b lang="${LANDS[L.home][1]}">${n}</b>`):L.ui.noname}
+  const g=bk?[deAt(S.s)]:c.eu.g,n=c.eu.de;if(!n)return g.length?tr('part',link(g[0])):L.ui.noname;
+  const own=byId[g[0]].n;return n.split(', ')[0]===own?tr('butcher',link(g[0])+(n.slice(own.length)?`<span lang="de">${n.slice(own.length)}</span>`:'')):tr('butcher_from',`<b lang="de">${n}</b>`,link(g[0]))}
+function names(c){const e=c.eu,us=c.sys==='us',all=['de','at','fr','it','es','gr','uk'],ks=[L.home,...all.filter(k=>k!==L.home)],rows=(us?ks:['us',...ks.filter(k=>k!=='de')]).map(k=>[k,k==='us'?c.us.map(link).join(', '):k==='de'&&L.home!=='de'&&deNames(c)||e[k]]).filter(r=>r[1]);
+  $('#eu').innerHTML=`<h3 class="h">${us?L.ui.europe:L.ui.other}</h3><p>${c.x}</p><dl>${rows.map(r=>`<dt>${LANDS[r[0]][0]}</dt><dd lang="${LANDS[r[0]][1]}">${r[1]}</dd>`).join('')}</dl>`}
+// one row per country, drawn to the same scale as the knife slider
+const pct=s=>(s-5)/13.8*100;
+$('#ruler').insertAdjacentHTML('beforeend',L.rows.map(k=>`<div class="land"><span>${(L.short||{})[k]||LANDS[k][0]}</span><div class="zs">${(k==='us'?ZNS.us.map(z=>[byId[z[0]].n,z[1],z[2],{'chuck-eye':'',strip:''}[z[0]],z[0]]):BACK[k].map((b,i)=>[b[0],b[1],b[2],b[3],k==='de'?ZNS.de[i][0]:null])).map(b=>{const at=`data-l="${k}" data-a="${b[1]}" data-b="${b[2]}" title="${b[0]}" lang="${LANDS[k][1]}" style="left:${pct(b[1])}%;width:calc(${pct(b[2])-pct(b[1])}% - 2px)"${b[2]-b[1]<2?` class="nar${b[2]-b[1]<1.6?' xs':''}"`:''}`,t=b[3]??b[0];return b[4]?`<button type="button" data-go="${b[4]}" aria-label="${b[0]}" ${at}>${t}</button>`:`<i ${at}>${t}</i>`}).join('')}</div></div>`).join(''));
+function ruler(){const on={};document.querySelectorAll('#ruler [data-l]').forEach(b=>{const d=b.dataset,h=S.s>=+d.a&&(S.s<+d.b||+d.b>18.7);b.classList.toggle('on',h);if(h)on[d.l]=b.title});
+  $('#kn').style.left=$('#knob').style.left=pct(S.s)+'%';const low=t=>L.lower?t.replace(/^[A-Z](?!-)/,m=>m.toLowerCase()):t;on.us=low(byId[usAt(S.s)].n);const w=k=>L.in[k].replace('{0}',`<b lang="${LANDS[k][1]}">${on[k]}</b>`);
+  const z=zoneIn('us',S.s)[0],alt=usAt(S.s)!==z?` (${tr('here_alt',low(byId[z].n))})`:'';
+  const it=L.rows.map(k=>w(k)+(k==='us'?alt:''));$('#here').innerHTML=tr('here',it.slice(0,-1).join(', ')+L.ui.and+it[it.length-1])}
+function rank(c){const el=$('#rank'),W=400,x=v=>6+(v-6.5)/(15-6.5)*(W-12),hit=SHEAR.map(r=>{const same=SHEAR.filter(q=>q[1]===r[1]);return[...r,tr(same.length>1?'tied':'rank',SHEAR.indexOf(same[0])+1)]}).filter(r=>c.sh.includes(r[0]));
+  if(!hit.length){el.innerHTML=`<h3 class="h">${L.ui.tender}</h3><p>${L.ui.unranked}</p>`;return}
+  let h='',y0=20;const pos=hit.map(r=>({t:r[0],x:x(r[1]),v:r[1]}));const rows=[];pos.forEach(p=>{const w=p.t.length*6.5;let a=clamp(p.x-w/2,0,W-w),r=0;while(rows[r]!=null&&a<rows[r]+10)r++;rows[r]=a+w;p.a=a;p.r=r;p.w=w});const nr=rows.length,base=nr*17+6;
+  SHEAR.forEach(r=>h+=`<line class="t" x1="${x(r[1])}" x2="${x(r[1])}" y1="${base+6}" y2="${base+20}"/>`);
+  pos.forEach(p=>{const y=base-(nr-1-p.r)*0-(p.r)*17;h+=`<line class="k" x1="${p.x}" x2="${p.x}" y1="${y+3}" y2="${base+22}" ${p.r?'style="stroke-width:1.2"':''}/><line class="k" x1="${p.x}" x2="${p.x}" y1="${base+4}" y2="${base+22}"/><text class="k" x="${p.a+p.w/2}" y="${y-2}" text-anchor="middle">${p.t}</text>`});
+  h+=`<text x="0" y="${base+38}">${L.ui.most}</text><text x="${W}" y="${base+38}" text-anchor="end">${L.ui.tough}</text>`;
+  el.innerHTML=`<h3 class="h">${L.ui.tender}</h3><svg viewBox="0 0 ${W} ${base+42}" role="img" aria-label="${hit.map(r=>r[0]+', '+r[2]).join('; ')}">${h}</svg><p>${hit.map(r=>`${r[0]}: ${(r[1]*(L.unit==='kg'?.45359:1)).toLocaleString(L.code,{minimumFractionDigits:2,maximumFractionDigits:2})} ${L.unit}, ${r[2]}`).join('. ')}. ${L.ui.tick}</p>`}
+function choose(id,setS=true,fly=true){const c=byId[id],same=S.cut===id;S.cut=id;S.sys=c.sys;S.mus=null;if(S.view!=='cut')S.view='cut';if(setS&&c.s||(!same&&c.s&&zone(S.s)[0]!==id)){S.s=c.s;if(id==='t-bone'||id==='porterhouse')setBone(1);else if(onBack())setBone(0)}$('#s').value=S.s;if(onBack())setFace();targets();if(fly&&!(same&&!setS))goView();panel(true);
+  if(!BOOT)try{history.replaceState(null,'','#'+id)}catch(e){}if(!small.matches&&!same)$('#tray').scrollTop=0}
+function setBone(b){S.bone=b;document.querySelectorAll('#bone button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.b===b))}
+let shown='';function list(){if(shown===S.sys)return;shown=S.sys;const de=shown==='de';$('#cuts').lang=de?'de':'en';$('#cuts').scrollTo(0,0);
+  $('#cuts').innerHTML=(de?DE_GROUPS:GROUPS).map((g,i)=>`<section><h2 lang="${L.code}">${g}</h2><ul>${(de?DE_CUTS:CUTS).filter(c=>c.g===i).map(c=>`<li><button type="button" data-c="${c.id}">${c.n}</button></li>`).join('')}</ul></section>`).join('');
+  document.querySelectorAll('#sys button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===shown))}
+// switching keeps the knife, or the muscle, where it is
+$('#sys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.s===S.sys)return;const c=byId[S.cut],v=S.view,to=b.dataset.s;
+  choose(onBack()?zoneIn(to,S.s)[0]:to==='us'?c.us[0]:c.eu.g[0]||'de-hochrippe',false,false);if(v!=='cut'){S.view=v;targets();panel(false)}});
+$('#tray').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const id=b.dataset.go,bk=onBack()&&zoneIn(byId[id].sys,S.s)[0]===id;choose(id,!bk);(bk?$('#s'):$('#name')).focus({preventScroll:true});if(!bk)toTop()});
+// phone: after picking a cut further down the page, bring its name up under the pinned strip
+function toTop(){if(!small.matches)return;const d=$('#tray').getBoundingClientRect().top-$('#picker').getBoundingClientRect().bottom;if(d<-2)scrollBy({top:d,behavior:calm?'auto':'smooth'})}
+$('#cuts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){choose(b.dataset.c);toTop()}});
+$('#cuts').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(e.pointerType!=='touch'&&S.view!=='hide'){S.hov=b?b.dataset.c:null;wake()}});$('#cuts').addEventListener('pointerleave',()=>{S.hov=null;wake()});
+// dragging: from the handle at once, from anywhere else on the slider or the country bars as soon as the finger moves sideways. A tap on the slider jumps there
+{const ru=$('#ruler'),sl=$('#s');let d=null,ate=false;
+  const at=x=>{const r=$('.kn').getBoundingClientRect();return 5+clamp((x-r.left)/r.width,0,1)*13.8}, go=x=>{const v=(Math.round(at(x)*20)/20).toFixed(2);if(+v===+sl.value)return;sl.value=v;sl.dispatchEvent(new Event('input'))};
+  const start=()=>{d.on=true;try{ru.setPointerCapture(d.id)}catch(e){}ru.classList.add('drag')};
+  ru.addEventListener('pointerdown',e=>{if(d||e.button)return;ate=false;const knob=e.target===$('#knob'),row=!!e.target.closest('.land'),k=$('#knob').getBoundingClientRect(),dx=e.clientX-(k.left+k.width/2);d={id:e.pointerId,x:e.clientX,off:Math.abs(dx)<28?dx:0,row,on:false}; // near the handle or its line, the handle keeps its place under the finger
+    if(knob||!row&&e.pointerType==='mouse'){start();if(!knob){d.off=0;go(e.clientX)}if(e.pointerType==='mouse'){e.preventDefault();sl.focus({preventScroll:true})}}});
+  ru.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;if(!d.on){if(Math.abs(e.clientX-d.x)<5)return;start()}ate=true;go(e.clientX-d.off)});
+  const end=e=>{if(!d||e.pointerId!==d.id)return;if(!d.on&&!d.row&&e.type==='pointerup')go(e.clientX);d=null;ru.classList.remove('drag')};
+  ru.addEventListener('pointerup',end);ru.addEventListener('pointercancel',end);
+  ru.addEventListener('click',e=>{if(ate){ate=false;e.stopPropagation();e.preventDefault()}},true)}
+$('#s').addEventListener('input',e=>{sliding=1;S.s=+e.target.value;const z=zone(S.s)[0],ch=z!==S.cut;if(ch){S.cut=z;S.mus=null;S.view='cut';if(z==='t-bone'||z==='porterhouse')setBone(1);try{history.replaceState(null,'','#'+z)}catch(e){}}setFace();targets();panel(ch)});
+$('#parts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)muscle(b.dataset.m)});
+function muscle(k){S.mus=S.mus===k?null:k;setFace();targets();panel(false)}
+$('#face').addEventListener('click',e=>{const r=e.target.getBoundingClientRect(),x=fcx+((e.clientX-r.left)/r.width-.5)*WW,y=fcy+(.5-(e.clientY-r.top)/r.height)*WH,k=NM.find(k=>cur[k]&&inside(cur[k],x,y));if(k)muscle(k);else if(S.mus)muscle(S.mus)});
+$('#bone').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setBone(+b.dataset.b);setFace();panel(false)}});
+$('#view').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.view=b.dataset.v;S.mus=null;if(onBack())setFace();targets();goView();panel(false)}});
+$('#cover').addEventListener('click',()=>{S.cover=!S.cover;targets()});
+function theme(){const c=getComputedStyle(document.documentElement);G0.set(...c.getPropertyValue('--ghost').split(',').map(Number));shU.uS.value=+c.getPropertyValue('--shadow');wake()}
+theme();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// ---------- language: a menu, and a hint when the browser prefers another one
+{const sel=$('#lang'),go=k=>{try{localStorage.setItem('lang',k)}catch(e){}const f=location.protocol==='file:'?'index.html':'';location.href=(L.code==='en'?'':'../')+(k==='en'?'':k+'/')+f+location.hash};
+  sel.addEventListener('change',()=>go(sel.value));let had=null;try{had=localStorage.getItem('lang')}catch(e){}
+  const want=(navigator.languages||[navigator.language||'']).map(x=>x.slice(0,2).toLowerCase()).find(x=>LANGS[x]);
+  if(!had&&want&&want!==L.code){const b=$('#langhint');b.textContent=LANGS[want];b.lang=want;b.hidden=false;b.addEventListener('click',()=>go(want))}}
+let BOOT=true;const hs=()=>decodeURIComponent(location.hash.slice(1));
+size();choose(byId[hs()]?hs():L.start);
+addEventListener('hashchange',()=>{const h=hs();if(byId[h]&&h!==S.cut)choose(h)});
+let n=0;(function b(){if(n++<3)requestAnimationFrame(b);else BOOT=false})();requestAnimationFrame(frame);
+})();
+
+</script>
+
+</body>
+</html>

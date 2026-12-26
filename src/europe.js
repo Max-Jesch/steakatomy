@@ -1,17 +1,19 @@
 // How the US cuts line up with Germany and its neighbours.
 // Names: AMA cut database (Austria) as the base, checked against AHDB (Britain), the French agriculture ministry and German sources.
 // A missing country means no reliable name was found, not that the cut does not exist there.
-const LANDS={us:['US','en'],de:['Germany','de'],at:['Austria','de'],fr:['France','fr'],it:['Italy','it'],uk:['Britain','en']};
+// L holds the page language, see lang/. LANDS: country name, language of its cut names
+const LANDS=Object.fromEntries(Object.entries({us:'en',de:'de',at:'de',fr:'fr',it:'it',es:'es',gr:'el',uk:'en'}).map(([k,l])=>[k,[L.lands[k],l]]));
 // Borders along the back, in ribs: 8.5 is the cut between ribs 8 and 9, 13.5 the step to the lumbar vertebrae.
 // [full name, start, end, short label for the ruler]
 const BACK={
 de:[['Fehlrippe',5,8.5],['Hochrippe',8.5,11.5],['Roastbeef',11.5,18.8]],
 at:[['Hinteres Ausgelöstes',5,6.5,''],['Rostbraten',6.5,13.5],['Beiried',13.5,18.8]],
 fr:[['basse côte',5,5.5,''],['entrecôte',5.5,10.5,'Entrecôte'],['faux-filet',10.5,18.8,'Faux-filet']],
-uk:[['chuck',5,6.5,'Chuck'],['fore rib',6.5,10.5,'Fore rib'],['sirloin',10.5,18.8,'Sirloin']]};
+uk:[['chuck',5,6.5,'Chuck'],['fore rib',6.5,10.5,'Fore rib'],['sirloin',10.5,18.8,'Sirloin']],
+gr:[['σπαλομπριζόλα',5,5.5,''],['μπριζόλα',5.5,11.5,'Μπριζόλα'],['κόντρα φιλέτο',11.5,18.8,'Κόντρα φιλέτο']]};
 // per US cut: g = German cut it belongs to, then the names, x = what is different
 const EU={
-ribeye:{g:['de-hochrippe'],de:'Entrecôte, Rib-Eye',at:'Rostbraten',fr:'Entrecôte, côte de bœuf on the bone',it:'Costata',uk:'Rib-eye, fore rib',
+ribeye:{g:['de-hochrippe'],de:'Entrecôte, Rib-Eye',at:'Rostbraten',fr:'Entrecôte, côte de bœuf (%bone)',it:'Costata',uk:'Rib-eye, fore rib',
  x:'The borders move. German cutting rules give ribs 6 to 8 to the Fehlrippe and rib 12 to the Roastbeef. Only ribs 9 to 11 are Hochrippe.'},
 'back-ribs':{g:[],uk:'Back ribs',
  x:'Germany has no fixed name for them. The bone usually stays on the meat there, and the steak is sold as Côte de Bœuf or Tomahawk.'},
@@ -65,12 +67,17 @@ bavette:{g:['de-duennung'],de:'Bavette',at:'Große Bavette',fr:'Bavette d’aloy
  x:'The same single muscle everywhere.'},
 knuckle:{g:['de-kugel'],de:'Kugel, Nuss',at:'Nuss, Zapfen',fr:'Tranche grasse',it:'Noce',uk:'Thick flank',
  x:'The same group of muscles. The British name is a trap: thick flank has nothing to do with flank steak.'},
-shank:{g:['de-hesse'],de:'Hesse, Wade, sliced as Beinscheibe',at:'Wadschinken',fr:'Gîte, jarret',it:'Geretto, sliced as ossobuco',uk:'Shin',
+shank:{g:['de-hesse'],de:'Hesse, Wade, Beinscheibe (%sliced)',at:'Wadschinken',fr:'Gîte, jarret',it:'Geretto, ossobuco (%sliced)',uk:'Shin',
  x:'The same legs. Hesse is the whole piece, Beinscheibe is the slice with the marrow bone.'},
 cheek:{g:['de-backe'],de:'Ochsenbacke',at:'Rindsbackerl',fr:'Joue',it:'Guancia',uk:'Ox cheek',
  x:'The same muscle everywhere.'},
 oxtail:{g:['de-schwanz'],de:'Ochsenschwanz',at:'Ochsenschlepp',fr:'Queue',it:'Coda',uk:'Oxtail',
  x:'The same cut everywhere.'}};
+// Spain: USMEF international guide (2013) and the Spanish ministry's list. Greece: Greek butchers' guides that quote the national cutting rules
+Object.entries({ribeye:['Lomo alto, entrecot, chuletón (%bone)','Μπριζόλα, rib eye'],strip:['Lomo bajo','Κόντρα φιλέτο'],'t-bone':['T-bone','T-bone'],porterhouse:['Porterhouse'],tenderloin:['Solomillo','Φιλέτο'],sirloin:['Cadera','Κιλότο'],picanha:['Tapilla','Πικάνια'],'tri-tip':['Rabillo de cadera'],
+'chuck-eye':['Aguja','Σπαλομπριζόλα'],'flat-iron':['Llana','Χτένι σπάλας'],'mock-tender':['Pez','Νουά σπάλας, σπαλομίτα'],clod:['Espaldilla','Σπάλα'],neck:['Pescuezo','Λαιμός, ελιά'],brisket:['Pecho','Στήθος'],'short-ribs':['Costillar','Σιδηρόδρομος, στηθοπλευρές'],
+'outside-skirt':['Entraña'],hanger:['Solomillo de pulmón'],flank:['Falda','Λάπα'],bavette:['Falda','Λάπα'],'inside-skirt':['Falda','Λάπα'],'top-round':['Tapa','Τρανς'],'bottom-round':['Contra'],'eye-round':['Redondo','Νουά'],knuckle:['Babilla','Στρογγυλό'],
+shank:['Morcillo, osobuco (%sliced)','Κότσι, ποντίκι, οσομπούκο (%sliced)'],cheek:['Carrillera','Μάγουλα'],oxtail:['Rabo','Ουρά']}).forEach(([k,[es,gr]])=>{if(es)EU[k].es=es;if(gr)EU[k].gr=gr});
 const DE_GROUPS=['Back','Hind leg','Shoulder and neck','Breast and belly','Head, shank and tail'];
 // German cuts. us = matching US cuts; anything not given here (parts, view, texts) is taken from the first of them.
 // names = corrections where a German cut is bigger than that first US cut.
@@ -90,13 +97,13 @@ const DE_CUTS=[
  l:'One long muscle with a strip of fat along the edge. The first slices still carry the end of the ribeye cap.',
  c:'Whole, roasted pink and sliced thin, or as Rumpsteak from a hot pan.',
  x:'In German the word means the raw cut, not the finished dish. It starts one rib earlier than an American strip. Switch to bone-in and the filet comes with it: that slice is a T-bone.'},
-{id:'de-filet',n:'Filet',a:'Lende in some regions',g:0,us:['tenderloin']},
+{id:'de-filet',n:'Filet',a:'Lende (%some)',g:0,us:['tenderloin']},
 {id:'de-huefte',n:'Hüfte',a:'Blume, Huft',g:1,us:['sirloin'],c:'As Hüftsteak, hot and fast, or whole as a lean roast.',
  x:'The same muscle as an American top sirloin and a British rump. A German Rumpsteak normally comes from the Roastbeef instead.'},
 {id:'de-tafelspitz',n:'Tafelspitz',a:'Hüftdeckel',g:1,us:['picanha'],c:'Simmer it whole in broth and serve it with horseradish. With the fat left on, it grills like a picanha.'},
 {id:'de-buergermeister',n:'Bürgermeisterstück',a:'Pastorenstück',g:1,us:['tri-tip'],c:'Braise it, or roast it pink and turn the knife where the grain turns.'},
 {id:'de-oberschale',n:'Oberschale',g:1,us:['top-round'],c:'The classic for Rouladen and Schnitzel. Also a lean roast.'},
-{id:'de-unterschale',n:'Unterschale',g:1,names:{at:'Tafelstück and Weißes Scherzel'},us:['bottom-round','eye-round'],p:['bicep_f','eye_round'],sh:['Biceps femoris','Semitendinosus'],
+{id:'de-unterschale',n:'Unterschale',g:1,names:{at:'Tafelstück, Weißes Scherzel',es:'Contra, redondo'},us:['bottom-round','eye-round'],p:['bicep_f','eye_round'],sh:['Biceps femoris','Semitendinosus'],
  w:'The outside of the thigh and its back edge.',c:'Sauerbraten and pot roast. It needs time and liquid.',
  x:'Often sold with the Schwanzrolle still attached. American butchers usually sell the two muscles apart.'},
 {id:'de-schwanzrolle',n:'Schwanzrolle',a:'Semerrolle',g:1,us:['eye-round'],c:'Braise it, or roast it gently and cut it paper thin.'},
@@ -109,16 +116,21 @@ const DE_CUTS=[
 {id:'de-teres',n:'Teres Major',g:2,us:['teres-major']},
 {id:'de-brust',n:'Rinderbrust',a:'Brustspitze, Brustkern, Nachbrust',g:3,us:['brisket'],p:['brisket_fl','brisket_pt','brisket_nb'],c:'Simmer it for soup and serve it with horseradish sauce, or smoke it the American way.'},
 {id:'de-querrippe',n:'Querrippe',a:'Spannrippe, Leiter',g:3,us:['short-ribs'],c:'Soup and stews. Thick pieces braise or smoke like short ribs.'},
-{id:'de-duennung',n:'Dünnung',a:'Bauchlappen',g:3,names:{at:'Platte',fr:'Flanchet, bavette',it:'Pancia',uk:'Thin flank'},us:['flank','bavette','inside-skirt'],p:['flank','bavette','skirt_in'],sh:['Obliquus internus abdominis','Rectus abdominis'],v:[15,-6,1.5,-.24,0],
+{id:'de-duennung',n:'Dünnung',a:'Bauchlappen',g:3,names:{at:'Platte',fr:'Flanchet, bavette',it:'Pancia',uk:'Thin flank',es:'Falda',gr:'Λάπα'},us:['flank','bavette','inside-skirt'],p:['flank','bavette','skirt_in'],sh:['Obliquus internus abdominis','Rectus abdominis'],v:[15,-6,1.5,-.24,0],
  w:'The whole belly wall, from the ribs to the hind leg.',j:'Holds the gut in, bends the trunk and helps to push air out.',
  l:'Several thin, flat muscles in layers, each with long fibres.',
  c:'Traditionally soup, rolled roast and mince. Taken apart, the single muscles make good steaks.',
  x:'One German cut, three American steaks: flank, bavette and inside skirt.'},
 {id:'de-saumfleisch',n:'Saumfleisch',a:'Kronfleisch',g:3,us:['outside-skirt'],c:'Very hot and very short. In Munich it is simmered briefly and served with horseradish.'},
 {id:'de-nierenzapfen',n:'Nierenzapfen',a:'Onglet',g:3,us:['hanger']},
-{id:'de-hesse',n:'Hesse',a:'Wade, Beinscheibe when sliced',g:4,us:['shank'],c:'Braise for hours, for Gulasch or strong broth.'},
+{id:'de-hesse',n:'Hesse',a:'Wade, Beinscheibe (%sliced)',g:4,us:['shank'],c:'Braise for hours, for Gulasch or strong broth.'},
 {id:'de-backe',n:'Ochsenbacke',g:4,us:['cheek']},
 {id:'de-schwanz',n:'Ochsenschwanz',g:4,us:['oxtail'],c:'The classic Ochsenschwanzsuppe, or a long braise.'}
 ];
+// the page language goes over the English texts, before German cuts inherit what they do not have themselves
+const plain=t=>typeof t==='string'?t.replace(/%(\w+)/g,(m,k)=>L.tok[k]):t;
+if(L.cuts){CUTS.forEach(c=>['w','j','l','c'].forEach((k,i)=>c[k]=L.cuts[c.id][i]));DE_CUTS.forEach(c=>Object.assign(c,L.decuts[c.id]||{}));for(const k in EU)EU[k].x=L.eu[k];
+  for(const k in FACE)[FACE[k].n,FACE[k].t]=L.face[k];for(const k in ORGANS)[ORGANS[k][0],ORGANS[k][2]]=L.organs[k];GROUPS.splice(0,9,...L.groups);DE_GROUPS.splice(0,9,...L.degroups)}
+for(const k in EU)for(const l in LANDS)EU[k][l]=plain(EU[k][l]);DE_CUTS.forEach(c=>{c.a=plain(c.a);for(const l in c.names)c.names[l]=plain(c.names[l])});
 DE_CUTS.forEach(c=>{const u=CUTS.find(k=>k.id===c.us[0]),e=EU[c.us[0]];for(const k of ['p','sh','v','w','j','l','c'])if(c[k]==null)c[k]=u[k];c.sys='de';c.x=c.x||e.x;c.eu=Object.assign({},e,c.names)});
 CUTS.forEach(c=>{c.sys='us';c.eu=EU[c.id];c.x=c.eu.x});

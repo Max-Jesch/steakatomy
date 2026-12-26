@@ -61,10 +61,10 @@ CUTS={
 'cover':'trapezius_cerv trapezius_thor deltoideus_scap latissimus obliquus_ext cutaneus_omobr cutaneus_trunci'.split()}
 # ---------- shapes the model does not hold as separate muscles
 def field_mesh(f,lo,h): v,t,_,_=marching_cubes(np.pad(f,1,constant_values=-.01),0); return v*h+lo-h,t[:,::-1]
-def extra(id,name,v,f,fib,w,mirror=True):
+def extra(id,name,latin,v,f,fib,w,mirror=True):
     a,b,c=v[f[:,0]],v[f[:,1]],v[f[:,2]]
     if np.einsum('ij,ij->i',a-v.mean(0),np.cross(b-v.mean(0),c-v.mean(0))).sum()<0: f=f[:,::-1]
-    W[id]=dict(id=id,en=name,system='muscle',v=v,f=f.astype(np.int64),mirror=mirror,w=w,uv=fib,ten=np.zeros(len(v)))
+    W[id]=dict(id=id,en=name,latin=latin,system='muscle',v=v,f=f.astype(np.int64),mirror=mirror,w=w,uv=fib,ten=np.zeros(len(v)))
 def tube(P,ra,rb,up,h=.003):
     """solid along points P with half axes ra (along up) and rb"""
     T=np.gradient(P,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]; U=up-(T@up)[:,None]*T; U/=np.linalg.norm(U,axis=1)[:,None]; S=np.cross(T,U); m=max(ra.max(),rb.max())+.01
@@ -80,18 +80,18 @@ def skirts():
     g=dijkstra(coo_matrix((l,(e[:,0],e[:,1])),shape=(len(v),)*2).tocsr(),directed=False,indices=np.where(rim)[0],min_only=True,limit=.14); g[~np.isfinite(g)]=.14
     keep=(mid[:,2]>.004)&~((mid[:,2]<.07)&(mid[:,1]>.17)); M,gm=mid[keep],g[keep]; h=.0025; lo=M.min(0)-.012; N=np.ceil((M.max(0)+.012-lo)/h).astype(int)+1
     G=np.stack(np.meshgrid(*[lo[i]+h*np.arange(N[i]) for i in range(3)],indexing='ij'),-1).reshape(-1,3); d,j=cKDTree(M).query(G,distance_upper_bound=.014); F=np.full(len(G),-.01); ok=np.isfinite(d); F[ok]=.0056*np.clip((.098-gm[j[ok]])/.03,-1,1)-d[ok]+.001; F=ndi.gaussian_filter(F.reshape(N),.9)
-    lab,c=ndi.label(F>0); s=np.bincount(lab.ravel()); s[0]=0; F[(lab>0)&(lab!=s.argmax())]=-.004; sv,sf=field_mesh(F,lo,h); _,j=cKDTree(M).query(sv); a=np.arctan2(sv[:,1]-sv[:,1].mean(),sv[:,2]-.02); extra('+skirt','Diaphragm, rib part',sv,sf,np.c_[gm[j],a*.24],W['diaphragm']['w']*.8)
+    lab,c=ndi.label(F>0); s=np.bincount(lab.ravel()); s[0]=0; F[(lab>0)&(lab!=s.argmax())]=-.004; sv,sf=field_mesh(F,lo,h); _,j=cKDTree(M).query(sv); a=np.arctan2(sv[:,1]-sv[:,1].mean(),sv[:,2]-.02); extra('+skirt','Diaphragm, rib part','Diaphragma, pars costalis',sv,sf,np.c_[gm[j],a*.24],W['diaphragm']['w']*.8)
     mm=mid[np.abs(mid[:,2])<.02]; ys=np.linspace(.385,.15,24); L=np.array([[mm[np.abs(mm[:,1]-y)<.008][:,0].mean(),y,0] for y in ys]); top=np.array([[st(15.2),canal(15)-.075,0],[st(14.3),canal(14)-.078,0]]); P=np.r_[top,L[2:]]; s=along(P); u=np.linspace(0,s[-1],140); P=np.stack([ndi.gaussian_filter1d(np.interp(u,s,P[:,k]),5,mode='nearest') for k in range(3)],1); P[:,2]=.017; q=u/u[-1]
-    P[:,0]+=.006; ra=np.interp(q,[0,.2,.5,.8,1],[.006,.012,.017,.015,.006]); rb=np.interp(q,[0,.2,.5,.8,1],[.009,.018,.026,.024,.008]); f3,lo,h=tube(P,ra,rb,np.array([1.,.35,0])); z=lo[2]+h*np.arange(f3.shape[2]); f3=np.minimum(f3,z-.0025); hv,hf=field_mesh(f3,lo,h); extra('+hanger','Diaphragm, pillars',hv,hf,curve_uv(hv,P,np.array([0,0,1.])),40**.72*.012)
+    P[:,0]+=.006; ra=np.interp(q,[0,.2,.5,.8,1],[.006,.012,.017,.015,.006]); rb=np.interp(q,[0,.2,.5,.8,1],[.009,.018,.026,.024,.008]); f3,lo,h=tube(P,ra,rb,np.array([1.,.35,0])); z=lo[2]+h*np.arange(f3.shape[2]); f3=np.minimum(f3,z-.0025); hv,hf=field_mesh(f3,lo,h); extra('+hanger','Diaphragm, pillars','Diaphragma, pars lumbalis',hv,hf,curve_uv(hv,P,np.array([0,0,1.])),40**.72*.012)
 def oxtail():
     c=np.array([V(f'Ca{i}').mean(0) for i in range(3,19)]); s=along(c); u=np.linspace(0,s[-1]-.012,260); P=np.stack([ndi.gaussian_filter1d(np.interp(u,s,c[:,k]),4,mode='nearest') for k in range(3)],1); P[:,2]=0
     r=np.interp(u,s,[max(.0125,.8*np.linalg.norm(V('skin')-q,axis=1).min()) for q in c]); mids=(s[1:]+s[:-1])/2; r=ndi.gaussian_filter1d(r,6)*(1-.13*np.exp(-(np.abs(u[:,None]-mids[None]).min(1)/.0045)**2)); r*=np.clip((u[-1]-u)/.02+.35,0,1)
-    f,lo,h=tube(P,r,r,np.array([0,0,1.]),.0022); v,t=field_mesh(f,lo,h); T=np.gradient(P,axis=0); _,j=cKDTree(P).query(v); x=v-P[j]; extra('+oxtail','Tail muscles',v,t,np.c_[u[j],np.arctan2(x[:,2],(x*np.cross(T[j]/np.linalg.norm(T[j],axis=1)[:,None],[0,0,1.])).sum(1))*.02],.12**.72*1.3,False)
+    f,lo,h=tube(P,r,r,np.array([0,0,1.]),.0022); v,t=field_mesh(f,lo,h); T=np.gradient(P,axis=0); _,j=cKDTree(P).query(v); x=v-P[j]; extra('+oxtail','Tail muscles','Musculi caudae',v,t,np.c_[u[j],np.arctan2(x[:,2],(x*np.cross(T[j]/np.linalg.norm(T[j],axis=1)[:,None],[0,0,1.])).sum(1))*.02],.12**.72*1.3,False)
     end=Cut((1,0,0),(V('Ca3')[:,0].max(),0,0)); W['+tail_d'],W['+tail_v']=(dict(W[n]) for n in ('sacrocaudalis_dors','sacrocaudalis_ventr')); return end
 def multifidus_front():
     """the model's multifidus stops at rib 6. In a chuck eye it goes on beside the spines of vertebrae 2 to 5, as a strip seen on the labelled sections"""
     q=np.linspace(0,1,70); a=5.5-3.6*q; P=np.stack([[st(x) for x in a],[canal(x)+.040 for x in a],np.full(70,.0095)],1); P[0,0]-=KNIFE; e=np.clip(q/.04,.35,1)*np.clip((1-q)/.2,.3,1)
-    f,lo,h=tube(P,np.interp(a,[1.9,5,5.5],[.026,.036,.034])*e,np.full(70,.0046)*e,np.array([0,1.,0]),.0018); v,t=field_mesh(f,lo,h); extra('+mult','Multifidus',v,t,curve_uv(v,P,np.array([0,1.,0])),.03**.72)
+    f,lo,h=tube(P,np.interp(a,[1.9,5,5.5],[.026,.036,.034])*e,np.full(70,.0046)*e,np.array([0,1.,0]),.0018); v,t=field_mesh(f,lo,h); extra('+mult','Multifidus','multifidus',v,t,curve_uv(v,P,np.array([0,1.,0])),.03**.72)
 skirts(); multifidus_front(); TAIL=oxtail(); CUTS['rest'].pop(); CUTS['rest']+=[(n,TAIL.front) for n in ('sacrocaudalis_dors','sacrocaudalis_ventr')]
 # ---------- budget, simplify, cut
 SKULL='skull mandible hyoid'.split(); GRP={}
@@ -125,10 +125,10 @@ def join(id,ps,sys,mirror):
     v=[];f=[];uv=[];ten=[];mus=[];o=0;t=0
     for k,p in enumerate(ps):
         if p is None: continue
-        v.append(p['v']); f.append(p['f']+o); o+=len(p['v']); t+=len(p['f']); name=re.sub(r'\s*\(.*\)','',p['en'])
+        v.append(p['v']); f.append(p['f']+o); o+=len(p['v']); t+=len(p['f']); name=re.sub(r'\s*\(.*\)','',p['en']); latin=re.sub(r'^Mm?\. ','',p['latin']); latin=latin[0].upper()+latin[1:]
         if 'uv' in p: uv.append(p['uv']+[0,k*.731]); ten.append(p['ten'])
         if mus and mus[-1][0]==name: mus[-1][1]=t
-        else: mus.append([name,t])
+        else: mus.append([name,t,latin])
     if not v: print('EMPTY',id); return None
     q=dict(id=id,system=sys,mirror=mirror,v=np.vstack(v),f=np.vstack(f),mus=mus)
     if uv: q['uv']=np.vstack(uv); q['ten']=np.concatenate(ten); q['uv']-=q['uv'].min(0)

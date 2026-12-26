@@ -1,6 +1,6 @@
 (function(){
 const $=q=>document.querySelector(q), stage=$('#stage'), cv=$('#gl');
-if(!window.THREE){stage.insertAdjacentHTML('beforeend','<p class="err">The 3D library did not load. Check the connection and reload.</p>');return}
+if(!window.THREE||!window.COW_DATA){stage.insertAdjacentHTML('beforeend',`<p class="err">${L.ui.err3d}</p>`);return}
 // unpack: base64, then deflate, then the decoder that comes with the cow model
 function inflate(s,size){const o=new Uint8Array(size);let p=0,b=0,n=0,q=0;
   const need=k=>{while(n<k){b|=s[p++]<<n;n+=8}}, bits=k=>{need(k);const v=b&(1<<k)-1;b>>>=k;n-=k;return v};
@@ -14,11 +14,12 @@ function inflate(s,size){const o=new Uint8Array(size);let p=0,b=0,n=0,q=0;
     else{const h=bits(5)+257,d=bits(5)+1,c=bits(4)+4,l=Array(19).fill(0);for(let i=0;i<c;i++)l[[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15][i]]=bits(3);const T=tree(l),a=[];while(a.length<h+d){const y=sym(T);if(y<16)a.push(y);else{const v=y===16?a[a.length-1]:0;let k=y===16?3+bits(2):y===17?3+bits(3):11+bits(7);while(k--)a.push(v)}}A=tree(a.slice(0,h));Z=tree(a.slice(h))}
     for(;;){const y=sym(A);if(y<256){o[q++]=y;continue}if(y===256)break;let l=LB[y-257]+bits(LE[y-257]);const d=sym(Z),f=q-DB[d]-bits(d<4?0:(d>>1)-1);for(let i=0;i<l;i++)o[q+i]=o[f+i];q+=l}}
   return o}
-const D=JSON.parse($('#data').textContent), bin=atob(D.buf), Z8=new Uint8Array(bin.length);
+const tr=(k,...a)=>L.ui[k].replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const D=COW_DATA, bin=atob(D.buf), Z8=new Uint8Array(bin.length);
 for(let i=0;i<bin.length;i++)Z8[i]=bin.charCodeAt(i);
 const COW=Object.fromEntries(decodeCow(D,inflate(Z8,D.raw)).map(p=>[p.id,p]));
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, small=matchMedia('(max-width:860px)');
-let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:false})}catch(e){stage.insertAdjacentHTML('beforeend','<p class="err">This browser has 3D graphics switched off, so the cow cannot be drawn.</p>');return}
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:false})}catch(e){stage.insertAdjacentHTML('beforeend',`<p class="err">${L.ui.errgl}</p>`);return}
 R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.outputEncoding=THREE.LinearEncoding;
 const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(30,1,.05,20);
 // ---------- spine stations: 1..13 thoracic, 14..19 lumbar, measured on the skeleton
@@ -50,6 +51,7 @@ const meatFS=`precision highp float;varying vec3 vP,vN,vE;varying vec2 vF;varyin
 void main(){vec3 n=normalize(vN),v=normalize(-vE);if(dot(n,v)<0.)n=-n;
  float fr=pow(1.-abs(dot(n,v)),2.2);
  if(uXray>.5){if(vP.x<uRg.x||vP.x>uRg.y)discard;gl_FragColor=vec4(.80,.16,.18,.30+.25*fr);return;}
+ if(uSolid<.004){gl_FragColor=vec4(mix(uG,vec3(.72,.18,.2),uHov*.8),.028+.20*fr+uHov*.16);return;}
  // vF: metres along and across the fibres. vK: share of tendon, or a cut face
  float cut=step(.93,vK),ten=(1.-cut)*smoothstep(.12,.84,vK),fy=max(fwidth(vF.y),1e-6);
  float s1=mix(.5,ns(vec3(vF.y*820.,1.5,vF.x*15.)),clamp(1.5-fy*820.,0.,1.)),s2=mix(.5,ns(vec3(vF.y*300.,5.5,vF.x*8.)),clamp(1.5-fy*300.,0.,1.)),s3=ns(vec3(vF.y*85.,9.5,vF.x*5.));
@@ -124,7 +126,7 @@ function outline(k,s){const K=D.keys[k],S=K.s;if(s<S[0]||s>S[S.length-1])return 
 function hull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const x=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const L=[],U=[];for(const p of P){while(L.length>1&&x(L[L.length-2],L[L.length-1],p)<=0)L.pop();L.push(p)}for(const p of P.reverse()){while(U.length>1&&x(U[U.length-2],U[U.length-1],p)<=0)U.pop();U.push(p)}U.pop();L.pop();return L.concat(U)}
 function resamp(P,n){const S=[0];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];S.push(S[i]+Math.hypot(b[0]-a[0],b[1]-a[1]))}const T=S[P.length],o=[];let i=0;for(let k=0;k<n;k++){const q=T*k/n;while(S[i+1]<q)i++;const a=P[i],b=P[(i+1)%P.length],t=(q-S[i])/((S[i+1]-S[i])||1);o.push([lerp(a[0],b[0],t),lerp(a[1],b[1],t)])}return o}
 const ROWS=11,tex=new Float32Array(NP*ROWS*4),dt=new THREE.DataTexture(tex,NP,ROWS,THREE.RGBAFormat,THREE.FloatType);dt.minFilter=dt.magFilter=THREE.NearestFilter;
-const FW=small.matches?800:1040,FH=FW*.75,rt=new THREE.WebGLRenderTarget(FW,FH,{depthBuffer:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter});
+const FW=small.matches?800:1040,FH=FW*.75,mkRT=(w,h)=>new THREE.WebGLRenderTarget(w,h,{depthBuffer:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter}),rt=mkRT(FW,FH);
 const fU={uD:V(dt),uB:V(NM.concat('hull').map(()=>new THREE.Vector4())),uC:V(new THREE.Vector2()),uBone:V(0),uV:V(new THREE.Vector4()),uF:V(new THREE.Vector4()),uE:V(99),uGap:V(0),uT:V(0),uHl:V(-1),uPx:V(WW/FW),uW:V(new THREE.Vector2(24,18))};
 const faceM=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,uniforms:fU,depthTest:false,depthWrite:false,vertexShader:`out vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`precision highp float;in vec2 q;out vec4 oc;uniform sampler2D uD;uniform vec4 uB[8];uniform vec2 uC;uniform float uBone,uT,uHl,uPx;uniform vec4 uV,uF;uniform float uE,uGap;uniform vec2 uW;`+NOISE+`
 vec2 P(int r,int j){return texelFetch(uD,ivec2(j,r),0).xy;}
@@ -226,7 +228,7 @@ void main(){vec2 p=uC+(q-.5)*uW;
  if(uHl>=0.){float on=(mi==int(uHl+.5)&&isM>.5)?1.:0.;col=mix(mix(vec3(dot(col,vec3(.33))),col,.35)*.55+.28,col*1.06,on);}
  oc=vec4(clamp(col,0.,1.),al);}`});
 const fs=new THREE.Scene(),fc=new THREE.Camera();const fq=new THREE.Mesh(new THREE.PlaneGeometry(2,2),faceM);fq.frustumCulled=false;fs.add(fq);
-const fctx=$('#face').getContext('2d');$('#face').width=FW;$('#face').height=FH;const px=new Uint8Array(FW*FH*4),img=fctx.createImageData(FW,FH);
+const fctx=$('#face').getContext('2d');$('#face').width=FW;$('#face').height=FH;const sized=(w,h,t)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');return{w,h,rt:t,c,x,px:new Uint8Array(w*h*4),img:x.createImageData(w,h)}},FINE=sized(FW,FH,rt),FAST=sized(FW/2.5|0,FH/2.5|0,mkRT(FW/2.5|0,FH/2.5|0)); // FAST: while the knife moves
 let cur={}, fcx=0,fcy=0;
 function setFace(){const s=S.s;cur={};let all=[],top=[];NM.forEach((k,i)=>{let P=outline(k,s);if(k==='comp'&&P&&s>8.4)P=null;if(k==='psoas'&&(s<13.4||S.cut==='de-roastbeef'&&!S.bone)||k==='glut'&&s<17.7||k==='spin'&&s>12.95||k==='ilio'&&s>15.1)P=null;const b=fU.uB.value[i];if(!P){b.set(0,0,-1,-1);return}
     cur[k]=P;put(i,P,b);all=all.concat(P);if(k!=='psoas')top=top.concat(P)});
@@ -245,22 +247,24 @@ function setFace(){const s=S.s;cur={};let all=[],top=[];NM.forEach((k,i)=>{let P
   fU.uV.value.set(cy,cr,loin?2.45:2.05,sm(.38,.47,mid));fU.uGap.value=clamp((mid-.3)/.2,0,1);fU.uE.value=loin?99:um-.1; // a rib ends in a saw cut
   let H=all.slice();H.push([.1,Math.min(...top.map(p=>p[1]))+.6],[.1,Math.max(...top.map(p=>p[1]))-.3]);H=resamp(hull(H),NP);for(let q=0;q<4;q++)H=H.map((p,j)=>{const a=H[(j+NP-1)%NP],b=H[(j+1)%NP];return[(a[0]+2*p[0]+b[0])/4,(a[1]+2*p[1]+b[1])/4]});put(7,H,fU.uB.value[7]);
   if(S.bone)H=H.concat(L.map(p=>[p[0],p[1]-.6]),[[0,-4.9],[2,-4.9]]);
-  const xs=H.map(p=>p[0]),ys=H.map(p=>p[1]);fcx=(Math.min(...xs)+Math.max(...xs))/2-.6;fcy=(Math.min(...ys)+Math.max(...ys))/2;WH=Math.max(18,Math.max(...ys)-Math.min(...ys)+5.2);WW=WH*4/3;fcx=Math.min(fcx,WW*.3);fU.uW.value.set(WW,WH);fU.uPx.value=WW/FW;
+  const xs=H.map(p=>p[0]),ys=H.map(p=>p[1]);fcx=(Math.min(...xs)+Math.max(...xs))/2-.6;fcy=(Math.min(...ys)+Math.max(...ys))/2;WH=Math.max(18,Math.max(...ys)-Math.min(...ys)+5.2);WW=WH*4/3;fcx=Math.min(fcx,WW*.3);fU.uW.value.set(WW,WH);
   dt.needsUpdate=true;fU.uC.value.set(fcx,fcy);fU.uT.value=s;fU.uBone.value=S.bone;fU.uHl.value=S.mus?NM.indexOf(S.mus):-1;faceDirty=true;labels()}
 function put(r,P,b){let a=1e9,c=1e9,d=-1e9,e=-1e9;P.forEach((p,j)=>{const o=(r*NP+j)*4;tex[o]=p[0];tex[o+1]=p[1];a=Math.min(a,p[0]);d=Math.max(d,p[0]);c=Math.min(c,p[1]);e=Math.max(e,p[1])});b.set((a+d)/2,(c+e)/2,(d-a)/2,(e-c)/2)}
 let faceDirty=true;
-function drawFace(){faceDirty=false;R.setRenderTarget(rt);R.setClearColor(0,0);R.clear();R.render(fs,fc);R.readRenderTargetPixels(rt,0,0,FW,FH,px);R.setRenderTarget(null);
-  const o=img.data,row=FW*4;for(let y=0;y<FH;y++)o.set(px.subarray((FH-1-y)*row,(FH-y)*row),y*row);fctx.putImageData(img,0,0)}
+let sliding=0,settle=0;
+function drawFace(){faceDirty=false;const f=sliding?FAST:FINE,{w,h,px}=f;clearTimeout(settle);if(sliding)settle=setTimeout(()=>{sliding=0;faceDirty=true},140);
+  fU.uPx.value=WW/w;R.setRenderTarget(f.rt);R.setClearColor(0,0);R.clear();R.render(fs,fc);R.readRenderTargetPixels(f.rt,0,0,w,h,px);R.setRenderTarget(null);slabM.forEach(m=>m.material.uniforms.t.value=f.rt.texture);
+  const o=f.img.data,row=w*4;for(let y=0;y<h;y++)o.set(px.subarray((h-1-y)*row,(h-y)*row),y*row);if(f===FINE)fctx.putImageData(f.img,0,0);else{f.x.putImageData(f.img,0,0);fctx.clearRect(0,0,FW,FH);fctx.drawImage(f.c,0,0,FW,FH)}}
 const cen=P=>{let x=0,y=0;P.forEach(p=>{x+=p[0];y+=p[1]});return[x/P.length,y/P.length]};
-function labels(){const X=u=>200+(u-fcx)/WW*400,Y=v=>150-(v-fcy)/WH*300;let h='';const L=(k,a,b,anc)=>{const t=FACE[k].n;h+=`<line x1="${X(a[0]).toFixed(1)}" y1="${Y(a[1]).toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/><text x="${(b[0]+(anc==='end'?-4:anc==='start'?4:0)).toFixed(1)}" y="${(b[1]+(anc==='middle'?-5:4)).toFixed(1)}" text-anchor="${anc}">${t}</text>`};
-  const c=cur;['long','psoas','glut'].forEach(k=>{if(!c[k])return;const m=cen(c[k]),w=fU.uB.value[NM.indexOf(k)];if(w.w>1.05)h+=`<text class="on" text-anchor="middle" x="${X(m[0]).toFixed(1)}" y="${(Y(m[1])+5).toFixed(1)}">${FACE[k].n}</text>`;else L(k,m,[X(m[0])+58,Y(m[1])+24],'start')});
-  if(c.spin&&S.s<12.95){const P=c.spin,a=P.reduce((q,p)=>p[1]>q[1]?p:q),m=cen(P);const at=[lerp(a[0],m[0],.6),lerp(a[1],m[1],.55)];L('spin',at,[X(at[0])+34,Y(a[1])-19],'start')}
+function labels(){const X=u=>200+(u-fcx)/WW*400,Y=v=>150-(v-fcy)/WH*300;let h='';const lab=(k,a,b,anc)=>{const t=FACE[k].n;h+=`<line x1="${X(a[0]).toFixed(1)}" y1="${Y(a[1]).toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/><text x="${(b[0]+(anc==='end'?-4:anc==='start'?4:0)).toFixed(1)}" y="${(b[1]+(anc==='middle'?-5:4)).toFixed(1)}" text-anchor="${anc}">${t}</text>`};
+  const c=cur;['long','psoas','glut'].forEach(k=>{if(!c[k])return;const m=cen(c[k]),w=fU.uB.value[NM.indexOf(k)];if(w.w>1.05)h+=`<text class="on" text-anchor="middle" x="${X(m[0]).toFixed(1)}" y="${(Y(m[1])+5).toFixed(1)}">${FACE[k].n}</text>`;else lab(k,m,[X(m[0])+58,Y(m[1])+24],'start')});
+  if(c.spin&&S.s<12.95){const P=c.spin,a=P.reduce((q,p)=>p[1]>q[1]?p:q),m=cen(P);const at=[lerp(a[0],m[0],.6),lerp(a[1],m[1],.55)];lab('spin',at,[X(at[0])+34,Y(a[1])-19],'start')}
   const lx=X(0)-10;
-  if(c.mult){const m=cen(c.mult);L('mult',m,[lx,Y(m[1])+(c.comp?30:8)],'end')}
-  if(c.comp){const m=cen(c.comp);L('comp',m,[lx,Y(m[1])-6],'end')}
-  if(c.ilio&&S.s<15.2){const m=cen(c.ilio);L('ilio',m,[Math.min(X(m[0])+16,338),Y(m[1])+(S.bone?52:36)],'middle0');}
+  if(c.mult){const m=cen(c.mult);lab('mult',m,[lx,Y(m[1])+(c.comp?30:8)],'end')}
+  if(c.comp){const m=cen(c.comp);lab('comp',m,[lx,Y(m[1])-6],'end')}
+  if(c.ilio&&S.s<15.2){const m=cen(c.ilio);lab('ilio',m,[Math.min(X(m[0])+16,338),Y(m[1])+(S.bone?52:36)],'middle0');}
   h=h.replace(/text-anchor="middle0"/,'text-anchor="middle" dy="13"');
-  h+=`<line class="bar" x1="14" x2="${(14+5/WW*400).toFixed(1)}" y1="286" y2="286"/><text x="14" y="279">5 cm</text>`;$('#facel').innerHTML=h}
+  h+=`<line class="bar" x1="14" x2="${(14+5/WW*400).toFixed(1)}" y1="286" y2="286"/><text x="14" y="279">5 ${L.ui.cm}</text>`;$('#facel').innerHTML=h}
 function inside(P,x,y){let r=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>y)!==(P[j][1]>y)&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])r=!r;return r}
 // ---------- floating slice: real size, lifted out of the back
 const slab=new THREE.Group(),slabM=[];for(let i=0;i<15;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.24,.18),new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,uniforms:{t:V(rt.texture),k:V(i===14?1:.62+.02*i),o:V(1)},vertexShader:VS,fragmentShader:`varying vec2 vU;uniform sampler2D t;uniform float k,o;void main(){vec4 c=texture2D(t,vU);if(c.a<.5)discard;gl_FragColor=vec4(c.rgb*k,o);}`}));m.position.z=-.028+i*.002;m.renderOrder=8;slab.add(m);slabM.push(m)}
@@ -303,7 +307,7 @@ const rc=new THREE.Raycaster(),mp=new THREE.Vector2();
 function ray(e){const r=cv.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);rc.setFromCamera(mp,cam);
   if(S.view==='organs'){const a=rc.intersectObjects(pickO.filter(m=>m.visible),false),h=a.find(x=>x.object.userData.o!=='diaphragm')||a[0];return h?{o:h.object.userData.o,at:h.point.clone()}:null}
   const h=rc.intersectObjects(pick.filter(m=>{const p=parts[m.userData.p];return!p.loose||S.view==='all'&&p.to>0}),false);if(!h.length)return null;
-  const c=byId[S.cut],de=S.sys==='de',s=S.view==='cut'&&h.find(x=>c.p.includes(x.object.userData.p)),q=s||h[0],p=q.object.userData.p,m=parts[p].mus.find(x=>q.faceIndex<x[1])[0];
+  const c=byId[S.cut],de=S.sys==='de',s=S.view==='cut'&&h.find(x=>c.p.includes(x.object.userData.p)),q=s||h[0],p=q.object.userData.p,m=parts[p].mus.find(x=>q.faceIndex<x[1])[L.latin?2:0];
   return{m,c:s&&!(de&&onBack())?S.cut:de&&/_(chuck|rib|loin)$/.test(p)?zone(clamp(sOf(q.point.x),5,18.7))[0]:own()[p]||null}}
 let hq=null;function hover(e){if(e.pointerType==='touch')return;hq=e;wake()}
 // ---------- tags
@@ -313,12 +317,12 @@ const place=(t,p,txt)=>{t.hidden=!p;if(p){t.style.transform=`translate(${p[0].to
 // the point of a muscle nearest to its middle, so the line ends on meat even where the muscle is curved
 function anchor(p){if(p.at)return p.at;const c=p.g.boundingSphere.center,a=p.g.attributes.position,v=new THREE.Vector3();let d=9;p.at=c.clone();for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i);const q=Math.hypot(v.x-c.x,v.y-c.y)-.15*(v.z-c.z);if(q<d){d=q;p.at.copy(v)}}return p.at}
 let hxy=[0,0];function hovTag(){const c=S.hov&&byId[S.hov];const t=S.tip;place(tHov,t?hxy:null);if(t)tHov.firstChild.innerHTML=(c?`<b>${c.n}</b>`:'')+(c&&t===c.n?'':`<i>${t}</i>`);cv.style.cursor=t&&!ptr.size?'pointer':''}
-function overlay(){const g=S.org&&ORGANS[S.org];$('.brand').classList.toggle('off',!!g&&small.matches);place(tOrg,g?proj(S.at.x,S.at.y,S.at.z):null);if(g&&tOrg.dataset.o!==S.org){tOrg.dataset.o=S.org;tOrg.firstChild.innerHTML=`<b>${g[0]}</b>${g[2]}`}
+function overlay(){const g=S.org&&ORGANS[S.org];document.querySelectorAll('.brand,.lang').forEach(e=>e.classList.toggle('off',!!g&&small.matches));place(tOrg,g?proj(S.at.x,S.at.y,S.at.z):null);if(g&&tOrg.dataset.o!==S.org){tOrg.dataset.o=S.org;tOrg.firstChild.innerHTML=`<b>${g[0]}</b>${g[2]}`}
   if(g){const w=stage.clientWidth,e=tOrg.firstChild,q=proj(S.at.x,S.at.y,S.at.z),hw=e.offsetWidth/2+8;if(small.matches){tOrg.style.transform='none'}else tOrg.style.transform=`translate(${clamp(q[0],hw,w-hw).toFixed(1)}px,${Math.max(q[1]-14,e.offsetHeight+8).toFixed(1)}px)`}
   const back=onBack()&&S.view==='cut',ln=$('#leadl'),c=byId[S.cut],near=Math.cos(C.az*Math.PI/180)>=0?1:-1;
   if(back){const a=proj(Xs(S.s),Y0(S.s)+.10,.02*near),b=proj(slab.position.x,slab.position.y,slab.position.z);
     place(tCut,null);ln.style.display='';ln.setAttribute('x1',a[0]);ln.setAttribute('y1',a[1]);ln.setAttribute('x2',b[0]);ln.setAttribute('y2',b[1]+18);
-    const rr=S.cut==='ribeye'?[6,12]:S.cut==='chuck-eye'?[1,5]:c.rr;const f=(t,i)=>{const q=D.ribs[i];place(t,proj(q[0],q[1],(q[2]+.03)*near),'Rib '+i)};
+    const rr=S.cut==='ribeye'?[6,12]:S.cut==='chuck-eye'?[1,5]:c.rr;const f=(t,i)=>{const q=D.ribs[i];place(t,proj(q[0],q[1],(q[2]+.03)*near),tr('rib',i))};
     if(rr&&!small.matches){f(tA,rr[0]);rr[1]?f(tB,rr[1]):place(tB,null)}else{place(tA,null);place(tB,null)}
   }else{place(tA,null);place(tB,null);
     if(S.view==='all'||S.view==='organs'){place(tCut,null);ln.style.display='none';return}
@@ -326,7 +330,7 @@ function overlay(){const g=S.org&&ORGANS[S.org];$('.brand').classList.toggle('of
     place(tCut,b,c.n);ln.style.display='';ln.setAttribute('x1',a[0]);ln.setAttribute('y1',a[1]);ln.setAttribute('x2',b[0]);ln.setAttribute('y2',b[1]+14)}}
 // ---------- frame loop, draws only when something changed
 let lt=0;function frame(t){requestAnimationFrame(frame);const dtm=Math.min((t-lt)/1000,.05);lt=t;if(document.hidden)return;
-  if(hq){const e=hq;hq=null;const r=cv.getBoundingClientRect();hxy=[e.clientX-r.left,e.clientY-r.top];const h=ptr.size?null:ray(e),id=h&&h.c||null;S.tip=!h?'':h.o?ORGANS[h.o][0]:h.m+(id?'':', no cut of its own');S.ho=h&&h.o;if(id!==S.hov||S.view==='organs'){S.hov=id;dirty=true}hovTag()}
+  if(hq){const e=hq;hq=null;const r=cv.getBoundingClientRect();hxy=[e.clientX-r.left,e.clientY-r.top];const h=ptr.size?null:ray(e),id=h&&h.c||null;S.tip=!h?'':h.o?ORGANS[h.o][0]:h.m+(id?'':', '+L.ui.nocut);S.ho=h&&h.o;if(id!==S.hov||S.view==='organs'){S.hov=id;dirty=true}hovTag()}
   if(!dirty&&!faceDirty)return;dirty=false;
   if(faceDirty)drawFace();
   const k=calm||BOOT?1:1-Math.exp(-dtm*6.5);let mv=0;const ap=(o,f,to,e)=>{const d=to-o[f];if(Math.abs(d)>e){o[f]+=d*k;mv=1}else o[f]=to};
@@ -341,42 +345,45 @@ let lt=0;function frame(t){requestAnimationFrame(frame);const dtm=Math.min((t-lt
   slab.visible=onBack()&&S.view==='cut';if(slab.visible){const x=Xs(S.s);slab.position.set(x+.02,Y0(S.s)+.36,0);const sc=small.matches?1.15:1.25;slab.scale.set(sc*WH/18,sc*WH/18,sc);slab.rotation.set(0,0,0);const w=((C.az%360)+360)%360,face=w>270?w-360:w;slab.rotation.order='YXZ';slab.rotation.y=(face+(Math.sin(a)>=0?-1:1)*-16)*Math.PI/180;slab.rotation.x=-(C.el*.55)*Math.PI/180}
   R.render(scene,cam);overlay();if(mv)dirty=true}
 // ---------- panel
-const rn=s=>{const i=Math.round(s);return s<13.45?'Rib '+i:'Lumbar vertebra '+clamp(i-13,1,6)};
-function tell(){const s=S.s;if(!S.bone&&S.sys==='us'&&s>=13.4)return'<b>Off the bone</b> this is no longer one steak. The top piece is a strip steak, the lower one a filet.';if(S.bone&&Math.abs(s-Math.round(s))>.4)return'<b>Between two vertebrae.</b> The pale rings are the disc.'+(s>13.4?' The side wing is short here, so the T is small.':'');if(S.cut!=='ribeye')return'';return s<8?'<b>Is this yours?</b> A big cap, a small extra muscle near the spine and a rounder eye point to the <b>shoulder end</b>, ribs 6 to 8. It is the fattier, more varied end.':s<10.7?'<b>Is this yours?</b> A clear cap, a wide eye and no extra muscle near the spine point to the <b>middle</b>, around ribs 8 to 10.':'<b>Is this yours?</b> A long eye with only a thin cap left on top points to the <b>loin end</b>, ribs 11 and 12. It is leaner and close to a strip steak.'}
+const rn=s=>{const i=Math.round(s);return s<13.45?tr('rib',i):tr('lumbar',clamp(i-13,1,6))};
+function tell(){const s=S.s;if(!S.bone&&S.sys==='us'&&s>=13.4)return L.ui.off;if(S.bone&&Math.abs(s-Math.round(s))>.4)return L.ui.disc+(s>13.4?' '+L.ui.short:'');if(S.cut!=='ribeye')return'';return s<8?L.ui.yours1:s<10.7?L.ui.yours2:L.ui.yours3}
 function panel(full){const c=byId[S.cut],bk=onBack();$('#name').textContent=c.n;$('#name').lang=c.sys==='de'?'de':'en';$('#de').innerHTML=also(c,bk);
-  $('#steak').hidden=!bk;$('#partsec').hidden=!bk;
+  $('#steak').hidden=!bk;$('#tray').classList.toggle('onback',bk);$('#partsec').hidden=!bk;
   if(bk){$('#so').textContent=rn(S.s);const ks=NM.filter(k=>cur[k]&&!(k==='ilio'&&S.s>15.2)&&!(k==='spin'&&S.s>12.95)),key=ks.join()+S.mus;if($('#parts').dataset.k!==key){$('#parts').dataset.k=key;const f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.m:null;$('#parts').innerHTML=ks.map(k=>`<li><button type="button" data-m="${k}" aria-pressed="${S.mus===k}"><span><b>${FACE[k].n}</b>${FACE[k].lat!==FACE[k].n?`<i>${FACE[k].lat}</i>`:''}</span><span>${FACE[k].t}</span></button></li>`).join('');if(f){const b=$(`#parts [data-m=${f}]`);b&&b.focus()}}
     ruler()}
   const t=tell();$('#tell').hidden=!t;$('#tell').innerHTML=t;
-  if(full){$('#facts').innerHTML=[['Where',c.w],['Its job',c.j],['On the plate',c.l],['Cook it',c.c]].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');names(c);rank(c);list();
+  if(full){$('#facts').innerHTML=[[L.ui.where,c.w],[L.ui.job,c.j],[L.ui.plate,c.l],[L.ui.cook,c.c]].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');names(c);rank(c);list();
     document.querySelectorAll('#cuts button').forEach(b=>{const on=b.dataset.c===c.id;b.setAttribute('aria-pressed',on);if(on&&(small.matches||BOOT)){const n=$('#cuts');small.matches?n.scrollTo({left:b.offsetLeft-60,behavior:BOOT||calm?'auto':'smooth'}):0}})}
   document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view))}
 // ---------- other countries
-const link=id=>`<button type="button" class="lk" data-go="${id}"${byId[id].sys==='de'?' lang="de"':''}>${byId[id].n}</button>`, usAt=s=>S.sys==='de'&&!S.bone&&s>=13.4?'strip':zoneIn('us',s)[0], deAt=s=>zoneIn('de',s)[0];
-function also(c,bk){if(c.sys==='de'){const u=bk?[usAt(S.s)]:c.us;return(c.a?`Also called <b lang="de">${c.a}</b>. `:'')+(bk?'This slice in the US: ':'In the US: ')+u.map(link).join(', ')}
-  const g=bk?[deAt(S.s)]:c.eu.g,n=c.eu.de;if(!n)return g.length?'No name of its own in Germany, part of the '+link(g[0]):'No fixed name at a German butcher';
-  const own=byId[g[0]].n;return n.split(', ')[0]===own?`At a German butcher: ${link(g[0])}${n.slice(own.length)?`<span lang="de">${n.slice(own.length)}</span>`:''}`:`At a German butcher: <b lang="de">${n}</b>, from the ${link(g[0])}`}
-function names(c){const e=c.eu,us=c.sys==='us',rows=(us?['de','at','fr','it','uk']:['us','at','fr','it','uk']).map(k=>[k,k==='us'?c.us.map(link).join(', '):e[k]]).filter(r=>r[1]);
-  $('#eu').innerHTML=`<h3 class="h">${us?'In Europe':'In other countries'}</h3><p>${c.x}</p><dl>${rows.map(r=>`<dt>${LANDS[r[0]][0]}</dt><dd lang="${LANDS[r[0]][1]}">${r[1]}</dd>`).join('')}</dl>`}
+const link=id=>`<button type="button" class="lk" data-go="${id}"${byId[id].sys==='de'?' lang="de"':' lang="en"'}>${byId[id].n}</button>`, usAt=s=>S.sys==='de'&&!S.bone&&s>=13.4?'strip':zoneIn('us',s)[0], deAt=s=>zoneIn('de',s)[0];
+// German names of a US cut, the first one as a link when it is a German cut in the list
+const deNames=c=>{const n=c.eu.de,g=c.eu.g[0];if(!n)return'';const own=g&&byId[g].n;return n.split(', ')[0]===own?link(g)+(n.slice(own.length)?`<span lang="de">${n.slice(own.length)}</span>`:''):''};
+function also(c,bk){if(c.sys==='de'){const u=bk?[usAt(S.s)]:c.us;return(c.a?tr('also',`<b lang="de">${c.a}</b>`)+' ':'')+tr(bk?'slice_us':'in_us',u.map(link).join(', '))}
+  if(L.home!=='de'){const n=c.eu[L.home];return n?tr('butcher',`<b lang="${LANDS[L.home][1]}">${n}</b>`):L.ui.noname}
+  const g=bk?[deAt(S.s)]:c.eu.g,n=c.eu.de;if(!n)return g.length?tr('part',link(g[0])):L.ui.noname;
+  const own=byId[g[0]].n;return n.split(', ')[0]===own?tr('butcher',link(g[0])+(n.slice(own.length)?`<span lang="de">${n.slice(own.length)}</span>`:'')):tr('butcher_from',`<b lang="de">${n}</b>`,link(g[0]))}
+function names(c){const e=c.eu,us=c.sys==='us',all=['de','at','fr','it','es','gr','uk'],ks=[L.home,...all.filter(k=>k!==L.home)],rows=(us?ks:['us',...ks.filter(k=>k!=='de')]).map(k=>[k,k==='us'?c.us.map(link).join(', '):k==='de'&&L.home!=='de'&&deNames(c)||e[k]]).filter(r=>r[1]);
+  $('#eu').innerHTML=`<h3 class="h">${us?L.ui.europe:L.ui.other}</h3><p>${c.x}</p><dl>${rows.map(r=>`<dt>${LANDS[r[0]][0]}</dt><dd lang="${LANDS[r[0]][1]}">${r[1]}</dd>`).join('')}</dl>`}
 // one row per country, drawn to the same scale as the knife slider
 const pct=s=>(s-5)/13.8*100;
-$('#ruler').insertAdjacentHTML('beforeend',['us','de','at','fr','uk'].map(k=>`<div class="land"><span>${LANDS[k][0]}</span><div class="zs">${(k==='us'?ZNS.us.map(z=>[byId[z[0]].n,z[1],z[2],{'chuck-eye':'',strip:''}[z[0]],z[0]]):BACK[k].map((b,i)=>[b[0],b[1],b[2],b[3],k==='de'?ZNS.de[i][0]:null])).map(b=>{const at=`data-l="${k}" data-a="${b[1]}" data-b="${b[2]}" title="${b[0]}" lang="${LANDS[k][1]}" style="left:${pct(b[1])}%;width:calc(${pct(b[2])-pct(b[1])}% - 2px)"${b[2]-b[1]<2?` class="nar${b[2]-b[1]<1.6?' xs':''}"`:''}`,t=b[3]??b[0];return b[4]?`<button type="button" data-go="${b[4]}" aria-label="${b[0]}" ${at}>${t}</button>`:`<i ${at}>${t}</i>`}).join('')}</div></div>`).join(''));
+$('#ruler').insertAdjacentHTML('beforeend',L.rows.map(k=>`<div class="land"><span>${(L.short||{})[k]||LANDS[k][0]}</span><div class="zs">${(k==='us'?ZNS.us.map(z=>[byId[z[0]].n,z[1],z[2],{'chuck-eye':'',strip:''}[z[0]],z[0]]):BACK[k].map((b,i)=>[b[0],b[1],b[2],b[3],k==='de'?ZNS.de[i][0]:null])).map(b=>{const at=`data-l="${k}" data-a="${b[1]}" data-b="${b[2]}" title="${b[0]}" lang="${LANDS[k][1]}" style="left:${pct(b[1])}%;width:calc(${pct(b[2])-pct(b[1])}% - 2px)"${b[2]-b[1]<2?` class="nar${b[2]-b[1]<1.6?' xs':''}"`:''}`,t=b[3]??b[0];return b[4]?`<button type="button" data-go="${b[4]}" aria-label="${b[0]}" ${at}>${t}</button>`:`<i ${at}>${t}</i>`}).join('')}</div></div>`).join(''));
 function ruler(){const on={};document.querySelectorAll('#ruler [data-l]').forEach(b=>{const d=b.dataset,h=S.s>=+d.a&&(S.s<+d.b||+d.b>18.7);b.classList.toggle('on',h);if(h)on[d.l]=b.title});
-  $('#kn').style.left=pct(S.s)+'%';on.us=byId[usAt(S.s)].n.replace(/^[A-Z](?!-)/,m=>m.toLowerCase());const w=(k,t)=>`<b lang="${LANDS[k][1]}">${on[k]}</b> in ${t}`;
-  const z=zoneIn('us',S.s)[0],alt=usAt(S.s)!==z?` (${byId[z].n.replace(/^P/,'p')} with the bone and filet left on)`:'';
-  $('#here').innerHTML=`This slice is ${w('us','the US')}${alt}, ${w('de','Germany')}, ${w('at','Austria')}, ${w('fr','France')} and ${w('uk','Britain')}.`}
-function rank(c){const el=$('#rank'),W=400,x=v=>6+(v-6.5)/(15-6.5)*(W-12),hit=SHEAR.map(r=>{const same=SHEAR.filter(q=>q[1]===r[1]);return[...r,(same.length>1?'tied for rank ':'rank ')+(SHEAR.indexOf(same[0])+1)+' of 40']}).filter(r=>c.sh.includes(r[0]));
-  if(!hit.length){el.innerHTML='<h3 class="h">Tenderness</h3><p>This cut was not part of the 40-muscle tenderness ranking.</p>';return}
+  $('#kn').style.left=$('#knob').style.left=pct(S.s)+'%';const low=t=>L.lower?t.replace(/^[A-Z](?!-)/,m=>m.toLowerCase()):t;on.us=low(byId[usAt(S.s)].n);const w=k=>L.in[k].replace('{0}',`<b lang="${LANDS[k][1]}">${on[k]}</b>`);
+  const z=zoneIn('us',S.s)[0],alt=usAt(S.s)!==z?` (${tr('here_alt',low(byId[z].n))})`:'';
+  const it=L.rows.map(k=>w(k)+(k==='us'?alt:''));$('#here').innerHTML=tr('here',it.slice(0,-1).join(', ')+L.ui.and+it[it.length-1])}
+function rank(c){const el=$('#rank'),W=400,x=v=>6+(v-6.5)/(15-6.5)*(W-12),hit=SHEAR.map(r=>{const same=SHEAR.filter(q=>q[1]===r[1]);return[...r,tr(same.length>1?'tied':'rank',SHEAR.indexOf(same[0])+1)]}).filter(r=>c.sh.includes(r[0]));
+  if(!hit.length){el.innerHTML=`<h3 class="h">${L.ui.tender}</h3><p>${L.ui.unranked}</p>`;return}
   let h='',y0=20;const pos=hit.map(r=>({t:r[0],x:x(r[1]),v:r[1]}));const rows=[];pos.forEach(p=>{const w=p.t.length*6.5;let a=clamp(p.x-w/2,0,W-w),r=0;while(rows[r]!=null&&a<rows[r]+10)r++;rows[r]=a+w;p.a=a;p.r=r;p.w=w});const nr=rows.length,base=nr*17+6;
   SHEAR.forEach(r=>h+=`<line class="t" x1="${x(r[1])}" x2="${x(r[1])}" y1="${base+6}" y2="${base+20}"/>`);
   pos.forEach(p=>{const y=base-(nr-1-p.r)*0-(p.r)*17;h+=`<line class="k" x1="${p.x}" x2="${p.x}" y1="${y+3}" y2="${base+22}" ${p.r?'style="stroke-width:1.2"':''}/><line class="k" x1="${p.x}" x2="${p.x}" y1="${base+4}" y2="${base+22}"/><text class="k" x="${p.a+p.w/2}" y="${y-2}" text-anchor="middle">${p.t}</text>`});
-  h+=`<text x="0" y="${base+38}">Most tender</text><text x="${W}" y="${base+38}" text-anchor="end">Toughest</text>`;
-  el.innerHTML=`<h3 class="h">Tenderness</h3><svg viewBox="0 0 ${W} ${base+42}" role="img" aria-label="${hit.map(r=>r[0]+', '+r[2]).join('; ')}">${h}</svg><p>${hit.map(r=>`${r[0]}: ${r[1].toFixed(2)} lb, ${r[2]}`).join('. ')}. Each tick is one beef muscle, placed by the force needed to cut through it after dry cooking. Slow braising changes the picture for tough cuts.</p>`}
+  h+=`<text x="0" y="${base+38}">${L.ui.most}</text><text x="${W}" y="${base+38}" text-anchor="end">${L.ui.tough}</text>`;
+  el.innerHTML=`<h3 class="h">${L.ui.tender}</h3><svg viewBox="0 0 ${W} ${base+42}" role="img" aria-label="${hit.map(r=>r[0]+', '+r[2]).join('; ')}">${h}</svg><p>${hit.map(r=>`${r[0]}: ${(r[1]*(L.unit==='kg'?.45359:1)).toLocaleString(L.code,{minimumFractionDigits:2,maximumFractionDigits:2})} ${L.unit}, ${r[2]}`).join('. ')}. ${L.ui.tick}</p>`}
 function choose(id,setS=true,fly=true){const c=byId[id],same=S.cut===id;S.cut=id;S.sys=c.sys;S.mus=null;if(S.view!=='cut')S.view='cut';if(setS&&c.s||(!same&&c.s&&zone(S.s)[0]!==id)){S.s=c.s;if(id==='t-bone'||id==='porterhouse')setBone(1);else if(onBack())setBone(0)}$('#s').value=S.s;if(onBack())setFace();targets();if(fly&&!(same&&!setS))goView();panel(true);
   if(!BOOT)try{history.replaceState(null,'','#'+id)}catch(e){}if(!small.matches&&!same)$('#tray').scrollTop=0}
 function setBone(b){S.bone=b;document.querySelectorAll('#bone button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.b===b))}
 let shown='';function list(){if(shown===S.sys)return;shown=S.sys;const de=shown==='de';$('#cuts').lang=de?'de':'en';$('#cuts').scrollTo(0,0);
-  $('#cuts').innerHTML=(de?DE_GROUPS:GROUPS).map((g,i)=>`<section><h2 lang="en">${g}</h2><ul>${(de?DE_CUTS:CUTS).filter(c=>c.g===i).map(c=>`<li><button type="button" data-c="${c.id}">${c.n}</button></li>`).join('')}</ul></section>`).join('');
+  $('#cuts').innerHTML=(de?DE_GROUPS:GROUPS).map((g,i)=>`<section><h2 lang="${L.code}">${g}</h2><ul>${(de?DE_CUTS:CUTS).filter(c=>c.g===i).map(c=>`<li><button type="button" data-c="${c.id}">${c.n}</button></li>`).join('')}</ul></section>`).join('');
   document.querySelectorAll('#sys button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===shown))}
 // switching keeps the knife, or the muscle, where it is
 $('#sys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.s===S.sys)return;const c=byId[S.cut],v=S.view,to=b.dataset.s;
@@ -386,7 +393,17 @@ $('#tray').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if
 function toTop(){if(!small.matches)return;const d=$('#tray').getBoundingClientRect().top-$('#picker').getBoundingClientRect().bottom;if(d<-2)scrollBy({top:d,behavior:calm?'auto':'smooth'})}
 $('#cuts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){choose(b.dataset.c);toTop()}});
 $('#cuts').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(e.pointerType!=='touch'&&S.view!=='hide'){S.hov=b?b.dataset.c:null;wake()}});$('#cuts').addEventListener('pointerleave',()=>{S.hov=null;wake()});
-$('#s').addEventListener('input',e=>{S.s=+e.target.value;const z=zone(S.s)[0],ch=z!==S.cut;if(ch){S.cut=z;S.mus=null;S.view='cut';if(z==='t-bone'||z==='porterhouse')setBone(1);try{history.replaceState(null,'','#'+z)}catch(e){}}setFace();targets();panel(ch)});
+// dragging: from the handle at once, from anywhere else on the slider or the country bars as soon as the finger moves sideways. A tap on the slider jumps there
+{const ru=$('#ruler'),sl=$('#s');let d=null,ate=false;
+  const at=x=>{const r=$('.kn').getBoundingClientRect();return 5+clamp((x-r.left)/r.width,0,1)*13.8}, go=x=>{const v=(Math.round(at(x)*20)/20).toFixed(2);if(+v===+sl.value)return;sl.value=v;sl.dispatchEvent(new Event('input'))};
+  const start=()=>{d.on=true;try{ru.setPointerCapture(d.id)}catch(e){}ru.classList.add('drag')};
+  ru.addEventListener('pointerdown',e=>{if(d||e.button)return;ate=false;const knob=e.target===$('#knob'),row=!!e.target.closest('.land'),k=$('#knob').getBoundingClientRect(),dx=e.clientX-(k.left+k.width/2);d={id:e.pointerId,x:e.clientX,off:Math.abs(dx)<28?dx:0,row,on:false}; // near the handle or its line, the handle keeps its place under the finger
+    if(knob||!row&&e.pointerType==='mouse'){start();if(!knob){d.off=0;go(e.clientX)}if(e.pointerType==='mouse'){e.preventDefault();sl.focus({preventScroll:true})}}});
+  ru.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;if(!d.on){if(Math.abs(e.clientX-d.x)<5)return;start()}ate=true;go(e.clientX-d.off)});
+  const end=e=>{if(!d||e.pointerId!==d.id)return;if(!d.on&&!d.row&&e.type==='pointerup')go(e.clientX);d=null;ru.classList.remove('drag')};
+  ru.addEventListener('pointerup',end);ru.addEventListener('pointercancel',end);
+  ru.addEventListener('click',e=>{if(ate){ate=false;e.stopPropagation();e.preventDefault()}},true)}
+$('#s').addEventListener('input',e=>{sliding=1;S.s=+e.target.value;const z=zone(S.s)[0],ch=z!==S.cut;if(ch){S.cut=z;S.mus=null;S.view='cut';if(z==='t-bone'||z==='porterhouse')setBone(1);try{history.replaceState(null,'','#'+z)}catch(e){}}setFace();targets();panel(ch)});
 $('#parts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)muscle(b.dataset.m)});
 function muscle(k){S.mus=S.mus===k?null:k;setFace();targets();panel(false)}
 $('#face').addEventListener('click',e=>{const r=e.target.getBoundingClientRect(),x=fcx+((e.clientX-r.left)/r.width-.5)*WW,y=fcy+(.5-(e.clientY-r.top)/r.height)*WH,k=NM.find(k=>cur[k]&&inside(cur[k],x,y));if(k)muscle(k);else if(S.mus)muscle(S.mus)});
@@ -395,8 +412,13 @@ $('#view').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $('#cover').addEventListener('click',()=>{S.cover=!S.cover;targets()});
 function theme(){const c=getComputedStyle(document.documentElement);G0.set(...c.getPropertyValue('--ghost').split(',').map(Number));shU.uS.value=+c.getPropertyValue('--shadow');wake()}
 theme();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// ---------- language: a menu, and a hint when the browser prefers another one
+{const sel=$('#lang'),go=k=>{try{localStorage.setItem('lang',k)}catch(e){}const f=location.protocol==='file:'?'index.html':'';location.href=(L.code==='en'?'':'../')+(k==='en'?'':k+'/')+f+location.hash};
+  sel.addEventListener('change',()=>go(sel.value));let had=null;try{had=localStorage.getItem('lang')}catch(e){}
+  const want=(navigator.languages||[navigator.language||'']).map(x=>x.slice(0,2).toLowerCase()).find(x=>LANGS[x]);
+  if(!had&&want&&want!==L.code){const b=$('#langhint');b.textContent=LANGS[want];b.lang=want;b.hidden=false;b.addEventListener('click',()=>go(want))}}
 let BOOT=true;const hs=()=>decodeURIComponent(location.hash.slice(1));
-size();choose(byId[hs()]?hs():'ribeye');/*DEBUG*/
+size();choose(byId[hs()]?hs():L.start);/*DEBUG*/
 addEventListener('hashchange',()=>{const h=hs();if(byId[h]&&h!==S.cut)choose(h)});
 let n=0;(function b(){if(n++<3)requestAnimationFrame(b);else BOOT=false})();requestAnimationFrame(frame);
 })();
