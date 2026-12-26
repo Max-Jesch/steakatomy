@@ -41,7 +41,7 @@ const CUTS=[
 {id:'tri-tip',n:'Tri-tip',g:1,p:['tritip'],sh:['Tensor fasciae latae'],v:[62,10,1.4,-.42,.2],
  w:'In front of the thigh, from the hip bone down towards the knee.',j:'Tightens the sheet of tissue around the thigh and helps lift the leg.',
  l:'A small triangle. The grain changes direction halfway across.',c:'Roast or reverse sear whole. Turn the knife where the grain turns.'},
-{id:'chuck-eye',n:'Chuck eye',g:2,p:['long_chuck','spin_chuck','comp_chuck'],s:5.1,sh:['Spinalis dorsi','Complexus','Longissimus (chuck end)'],v:[40,30,1.45,.42,.42],
+{id:'chuck-eye',n:'Chuck eye',g:2,p:['long_chuck','spin_chuck','comp_chuck','mult_chuck','ilio_chuck'],s:5.1,sh:['Spinalis dorsi','Complexus','Longissimus (chuck end)'],v:[40,30,1.45,.42,.42],
  w:'Directly in front of the ribeye, under the shoulder blade, ribs 1 to 5.',j:'The same back muscles as in a ribeye. Here they also help carry the neck.',
  l:'Close to a ribeye, with a smaller eye and more seams. The slice next to rib 6 is nearly identical.',c:'First slices like a ribeye. The rest braises well.'},
 {id:'flat-iron',n:'Flat iron',g:2,p:['infra'],sh:['Infraspinatus'],v:[25,12,1.4,.43,.26],

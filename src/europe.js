@@ -75,7 +75,7 @@ const DE_GROUPS=['Back','Hind leg','Shoulder and neck','Breast and belly','Head,
 // German cuts. us = matching US cuts; anything not given here (parts, view, texts) is taken from the first of them.
 // names = corrections where a German cut is bigger than that first US cut.
 const DE_CUTS=[
-{id:'de-fehlrippe',n:'Fehlrippe',g:0,us:['chuck-eye','ribeye'],p:'long_chuck spin_chuck comp_chuck long_rib spin_rib comp_rib mult_rib ilio_rib'.split(' '),s:7.4,rg:[-2,8.5],rr:[1,8],v:[40,28,1.5,.3,.4],
+{id:'de-fehlrippe',n:'Fehlrippe',g:0,us:['chuck-eye','ribeye'],p:'long_chuck spin_chuck comp_chuck mult_chuck ilio_chuck long_rib spin_rib comp_rib mult_rib ilio_rib'.split(' '),s:7.4,rg:[-2,8.5],rr:[1,8],v:[40,28,1.5,.3,.4],
  sh:['Spinalis dorsi','Complexus','Longissimus thoracis','Longissimus (chuck end)'],
  w:'The front of the back, from the neck to rib 8.',
  l:'Several muscles with fat seams between them. Towards rib 8 it looks like a ribeye, because it is one.',
@@ -107,7 +107,7 @@ const DE_CUTS=[
 {id:'de-kamm',n:'Kamm',a:'Nacken, Hals',g:2,us:['neck'],c:'Gulasch, long braises and soup.'},
 {id:'de-denver',n:'Denver Cut',g:2,us:['denver']},
 {id:'de-teres',n:'Teres Major',g:2,us:['teres-major']},
-{id:'de-brust',n:'Rinderbrust',a:'Brustspitze, Brustkern, Nachbrust',g:3,us:['brisket'],c:'Simmer it for soup and serve it with horseradish sauce, or smoke it the American way.'},
+{id:'de-brust',n:'Rinderbrust',a:'Brustspitze, Brustkern, Nachbrust',g:3,us:['brisket'],p:['brisket_fl','brisket_pt','brisket_nb'],c:'Simmer it for soup and serve it with horseradish sauce, or smoke it the American way.'},
 {id:'de-querrippe',n:'Querrippe',a:'Spannrippe, Leiter',g:3,us:['short-ribs'],c:'Soup and stews. Thick pieces braise or smoke like short ribs.'},
 {id:'de-duennung',n:'Dünnung',a:'Bauchlappen',g:3,names:{at:'Platte',fr:'Flanchet, bavette',it:'Pancia',uk:'Thin flank'},us:['flank','bavette','inside-skirt'],p:['flank','bavette','skirt_in'],sh:['Obliquus internus abdominis','Rectus abdominis'],v:[15,-6,1.5,-.24,0],
  w:'The whole belly wall, from the ribs to the hind leg.',j:'Holds the gut in, bends the trunk and helps to push air out.',

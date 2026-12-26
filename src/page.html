@@ -41,10 +41,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .seg button:hover{color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--stamp-soft);color:var(--stamp);font-weight:600}
 .seg button:focus-visible{outline-offset:-3px}
+.chip{background:var(--tray);border:1px solid var(--line);border-radius:7px;padding:7px 13px;font-size:14px;font-weight:500;color:var(--mute)}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--stamp-soft);color:var(--stamp);font-weight:600}
 .tag{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;will-change:transform}
 .tag span{display:block;transform:translate(-50%,-50%);font-size:12.5px;font-weight:600;padding:2px 7px;border-radius:4px;background:var(--tray);border:1px solid var(--line);color:var(--ink)}
 .tag.cut span{font:800 21px/1 var(--display);padding:5px 9px 4px;background:var(--stamp);color:var(--tray);border-color:transparent;letter-spacing:.015em}
-.tag.hov span{background:var(--ink);color:var(--tray);border-color:transparent;transform:translate(-50%,-190%)}
+.tag.hov span{background:var(--ink);color:var(--tray);border-color:transparent;transform:translate(-50%,calc(-100% - 14px))}
+.tag.hov i{font-style:normal;font-weight:500}.tag.hov b+i:before{content:"  ";white-space:pre;opacity:.6}.tag.hov b+i{opacity:.8}
+.tag.org span{white-space:normal;width:max-content;max-width:250px;transform:translate(-50%,-100%);font-size:13.5px;font-weight:400;line-height:1.4;padding:8px 11px 9px;border-radius:7px}
+.tag.org b{display:block;font-size:15px}
 #lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #lead line{stroke:var(--stamp);stroke-width:1.5}
 .tray{min-width:0;min-height:0;overflow-y:auto;background:var(--tray);border-left:1px solid var(--line);padding-block:22px 34px;padding-left:26px;padding-right:max(26px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
@@ -122,6 +128,8 @@ details a{color:var(--stamp)}
   .cuts section,.cuts ul{display:contents}.cuts h2{display:none}
   .cuts li{flex:none}
   .cuts button{margin:0;background:var(--tray);border:1px solid var(--line);padding:6px 12px;white-space:nowrap}
+  .brand.off{visibility:hidden}
+  .tag.org{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:10px}.tag.org span{transform:none;width:auto;max-width:none;font-size:13px}
   .tools{right:max(12px,env(safe-area-inset-right,0px));bottom:10px}
   .tools .seg button{padding:6px 10px;font-size:13px}
   .tray{position:relative;z-index:2;border-left:0;min-height:calc(100vh - 54px);min-height:calc(100svh - 54px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:visible}
@@ -134,8 +142,9 @@ details a{color:var(--stamp)}
     <div id="tags"></div>
     <div class="brand"><h1>{{NAME}}</h1><p>Pick a cut, or click the animal. Drag to turn it.</p></div>
     <div class="tools">
+      <button type="button" class="chip" id="cover" aria-pressed="false" hidden>Thin cover muscles</button>
       <div class="seg" role="group" aria-label="View" id="view">
-        <button type="button" data-v="cut" aria-pressed="true">This cut</button><button type="button" data-v="all" aria-pressed="false">All muscles</button><button type="button" data-v="hide" aria-pressed="false">Live cow</button>
+        <button type="button" data-v="cut" aria-pressed="true">This cut</button><button type="button" data-v="all" aria-pressed="false">All muscles</button><button type="button" data-v="organs" aria-pressed="false">Organs</button><button type="button" data-v="hide" aria-pressed="false">Live cow</button>
       </div>
     </div>
   </main>
@@ -162,10 +171,12 @@ details a{color:var(--stamp)}
     <section class="eu" id="eu"></section>
     <section class="rank" id="rank"></section>
     <details><summary>How accurate is this?</summary>
-      <p>The skeleton has the real counts: 13 pairs of ribs, 6 lumbar vertebrae, 18 tail vertebrae. The rib cuts start and end where the USDA specification puts them, between ribs 5 and 6 and between ribs 12 and 13. The steak outlines were traced by eye from labelled Texas A&amp;M teaching sections at four points along the back and blended in between.</p>
-      <p>Muscle shapes elsewhere are simplified, and thin cover muscles are left out so that you can see the cuts below them. Use it to learn where things are, not for surgery. Cattle and butchers both vary.</p>
+      <p>The body is an anatomical model built from 3D scans of real bones and from published weights. Skull, jaw, thigh bone, upper arm and forearm are scanned cattle bones. Shoulder blade, hip and lower legs are water buffalo bones, and most vertebrae in the neck and chest are deer bones, all fitted to the proportions of a cow. Ribs and tail are drawn from an anatomical atlas of 1898. Each muscle runs between its real attachment points and was grown until it reached its weight. Of 117 muscles, 39 weights come from published cutting tests, the rest are estimates.</p>
+      <p>The rib cuts start and end where the USDA specification puts them, between ribs 5 and 6 and between ribs 12 and 13. The other cutting lines follow the same specification as closely as a standing animal allows. The steak outlines were traced by eye from labelled Texas A&amp;M teaching sections at four points along the back and blended in between, and the back muscles in the cow follow them.</p>
+      <p>No vet has checked the model, and it is one plausible cow, not a scan of one animal. Fat and glands are missing and the small intestine is shorter than in real life. Use it to learn where things are, not for surgery. Cattle and butchers both vary.</p>
       <p>The country borders on the ruler are the textbook ones: the DLG cutting rules for Germany, the ministry's definition for Austria, the ministry's cut list and butcher training notes for France, and the AHDB guide for Britain. Real shops move them by a rib or two, and names change from region to region. The names are the common ones, not every one. If in doubt, show your butcher the picture.</p>
-      <p>Sources: <a href="https://meat.tamu.edu/meat-science/teaching/ansc-307-meats/">Texas A&amp;M steak sections</a>, <a href="https://www.ams.usda.gov/sites/default/files/media/IMPS100SeriesDraft2020.pdf">USDA beef cut specification</a>, <a href="https://meat.tamu.edu/?p=4435">tenderness ranking (University of Nebraska, NCBA)</a>, <a href="https://www.fleisch-teilstuecke.at/de-at">AMA cut names in Austrian, German, British, Italian and French</a>, <a href="https://de.wikipedia.org/wiki/Roastbeef">DLG borders for Germany</a>, <a href="https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/speisen/rostbraten.html">Rostbraten in Austria</a>, <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-d6f82b4e-054e-4a1a-95a7-789a1e46213c/telechargement">French cut list</a>, <a href="https://projectblue.blob.core.windows.net/media/Default/Trade/MPG/Meat_Purchasing_Guide_2019.pdf">AHDB guide for Britain</a>. Hide model: <a href="https://mint.gg/free-3d-models/black-angus-cow">Mint, CC0</a>.</p>
+      <p>Sources: <a href="https://meat.tamu.edu/meat-science/teaching/ansc-307-meats/">Texas A&amp;M steak sections</a>, <a href="https://www.ams.usda.gov/sites/default/files/media/IMPS100SeriesDraft2020.pdf">USDA beef cut specification</a>, <a href="https://meat.tamu.edu/?p=4435">tenderness ranking (University of Nebraska, NCBA)</a>, <a href="https://www.fleisch-teilstuecke.at/de-at">AMA cut names in Austrian, German, British, Italian and French</a>, <a href="https://de.wikipedia.org/wiki/Roastbeef">DLG borders for Germany</a>, <a href="https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/speisen/rostbraten.html">Rostbraten in Austria</a>, <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-d6f82b4e-054e-4a1a-95a7-789a1e46213c/telechargement">French cut list</a>, <a href="https://projectblue.blob.core.windows.net/media/Default/Trade/MPG/Meat_Purchasing_Guide_2019.pdf">AHDB guide for Britain</a>.</p>
+      <p>Scans: Mammal Research Institute PAS (skull), spogna (upper arm), ravi.dhoni.dsvrr (forearm), RISD Nature Lab (loin vertebra), Visible Heart Laboratories (heart), Piotr Osypiński (water buffalo), msorrel, ebauer4 and khiggins (deer vertebrae), all <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a> and reshaped to fit. Thigh bone: Smithsonian, CC0. Vessels, brain and some organs: Leo White for Google, Apache 2.0. <a href="https://github.com/Max-Jesch/steaks-anatomy#cow-model">Links to all of them</a>.</p>
     </details>
   </aside>
 </div>
@@ -173,5 +184,6 @@ details a{color:var(--stamp)}
 <script type="application/json" id="data">/*DATA*/</script>
 <script>
 /*CUTS*/
+/*DECODE*/
 /*APP*/
 </script>
